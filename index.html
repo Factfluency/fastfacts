@@ -1,3 +1,6 @@
+<!-- Sandy Fast Facts · v113 (Laura, 21 Dec 2026). 🎓 YEAR 8 SEAL (8MAS) GAP LEVELS, Topics 3 to 7: 86 new levels (19 new skills, 14 skills with levels appended), one map (V113_APPEND, V113_SKILLS) and one dispatcher (genV113Level). Algebra: fractions in front, two-variable / fractional / disguised perfect squares, HCF first, difference of two squares (and with surds), non-monic, rate problems, literal equations, inequalities both sides, elimination after multiplying. Trigonometry: ratios, angles, unit circle, exact values, elevation, depression and bearings. Measurement: open and composite cylinders, very small and large units, cones and pyramids. Coordinate geometry: distance and midpoint, equation of a line, parallel and perpendicular, geometry of simultaneous equations, circles, simultaneous equations from a graph. Quadratics: completing the square, word problems, graphing parabolas, image rule. Statistics and probability: probability tables, three steps and at least one, summary statistics, back-to-back stem plots, segmented bar charts, parallel box plots, bivariate data, discrete distributions. Geometry: unknowns in congruent and isosceles triangles, equations from quadrilateral properties, altitude to the hypotenuse. Standard deviation, families of lines and Enrichment ECs left out (Laura). All added to 8 SEAL ALTs 3 to 7. The 1 Times Table card is removed (× 1 stays in every table; Tables So Far starts at the 2s and 10s). Placeholder bands. The .bas must be redeployed. -->
+<!-- Sandy Fast Facts · v112 (Laura, 21 Dec 2026). ✖️ TIMES TABLES AND DIVISION FACTS: a new home-screen section (straight after Number) for students learning one table at a time. Thirteen cards in teaching order: 1, 2, 10, 5, 3, 4, 8, 6, 9, 7, 11 and 12 Times Table (L1 In Order, L2 Mixed Up, L3 Division Facts, L4 Missing Numbers, L5 × and ÷ Mixed) and Tables So Far (ten levels, adding one table at a time). New skill ids and lvKeys (tfx…), recall skills, placeholder bands copied from Times Tables L1. The cards join the Year 9 Core prerequisites. 🎓 YEAR 8 SEAL ALTs 3 TO 7 on existing levels (Release 1): Algebra & Equations, Measurement & Trigonometry, Coordinate Geometry & Quadratics, Probability & Statistics, Geometry (taught after the exam). Gap levels follow topic by topic. Built on v111 (the Networks rework, never deployed). 893 → 963 rows; the .bas must be redeployed. -->
+<!-- Sandy Fast Facts · v111 (Laura, 3 Nov 2026). 🕸️ NETWORKS REWORKED: Planar Graphs & Euler’s Formula (was Euler’s Formula) is L1 Check Euler’s Formula (count v, e, f from a network and fill in v − e + f), L2 Planar or Not Planar? (graphs drawn with crossings; planar ones show an untangled redraw in the worked step), L3 Euler’s Formula. Features of Networks is L1 Vertices, Edges and Faces (moved; no hint about the outside face) and L2 Degree (diagram questions only; the degree-list question is gone). Year 9 SEAL ALT 1 is 48 levels. 893 rows; the .bas must be redeployed. -->
 <!-- Sandy Fast Facts · v110 (Laura, 3 Nov 2026). 🕸️ NETWORKS BECOMES ITS OWN CATEGORY (General Maths will join it later). The v109 Networks skill (6 levels, never assessed) is split into four skills in the new category: Euler’s Formula (L1, L2), Features of Networks (L1), Walks (L1, L2), Problems in Networks (L1). Same generators, same questions; new lvKeys neul, nfea, nwlk, nprb. Year 9 SEAL ALT 1 points at the new skills (still 46 levels). 891 rows; the .bas changes only in the six Networks rows. -->
 <!-- Sandy Fast Facts · v109 (Laura, 2 Nov 2026). 🎯 YEAR 9 SEAL GAP LEVELS (Release 2), from the 9 SEAL Topic 1 course map: Angles in Polygons L5 Number of Sides and L6 Exterior Angles; Congruence & Similarity L5 Scale Factor and L6 Parallel Lines and Shadows; six new skills (22 levels): Properties of Quadrilaterals, Congruence & Similarity Statements, Reasons in Geometric Proofs, Chords & Parts of a Circle, Circle Theorems, Networks. One map (V109_APPEND, V109_SKILLS), one dispatcher (genV109Level). Placeholder bands (V109_LION). Year 9 SEAL ALT 1 grows from 20 to 46 levels. 865 → 891 rows; the .bas must be redeployed. -->
 <!-- Sandy Fast Facts · v108 (Laura, 2 Nov 2026). 🎯 YEAR 9 SEAL ON THE EXAM / ALT SCREEN, Release 1: a seventh course, Year 9 SEAL Mathematics ("Year 9 SEAL"), with ALT 1 Geometry & Networks mapped from the 9 SEAL Topic 1 booklet onto 20 levels that already exist. Metadata only: no new level, band, ff_ key, lvKey or share-line change; the .bas is unchanged (865 rows). Gap levels (circle parts, chord and circle theorems, networks, congruence and similarity statements) follow in Release 2 once signed off. -->
@@ -2087,6 +2090,11 @@ body {
       <span class="cat-icon">🔢</span>
       <div class="cat-name">Number</div>
       <div class="cat-desc">Times tables, ×÷ +−, BODMAS &amp; significant figures</div>
+    </div>
+    <div class="cat-card" onclick="openCat('ttfacts')">
+      <span class="cat-icon">✖️</span>
+      <div class="cat-name">Times Tables and Division Facts</div>
+      <div class="cat-desc">One table at a time: in order, mixed up, division and missing numbers</div>
     </div>
     <div class="cat-card" onclick="openCat('integers')">
       <span class="cat-icon">±</span>
@@ -5761,7 +5769,8 @@ const COURSES = {
      and tools/gen_new.js prints this block from it. */
   y9c: {
     label: "Year 9 Core Mathematics", short: "Year 9 Core",
-    prereq: [["timesTables",[1,2,3]], ["division",[1,2,3]]],
+    /* v112 (Laura, 21 Dec 2026): the Times Tables and Division Facts cards join the prerequisites */
+    prereq: [["timesTables",[1,2,3]], ["division",[1,2,3]], ["tfx2",[5]], ["tfx10",[5]], ["tfx5",[5]], ["tfx3",[5]], ["tfx4",[5]], ["tfx8",[5]], ["tfx6",[5]], ["tfx9",[5]], ["tfx7",[5]], ["tfx11",[5]], ["tfx12",[5]], ["tfxSoFar",[10]]],
     alts: [
       { n: 1, title: "Number, Algebra & Equations", exam: true, skills: [["intAddSub",[1,2,3,4]], ["intMultDiv",[1,2,4,3,5,6]], ["intSquareCube",[1,2,3]], ["intOrderOps",[1,2,3,4]], ["decRound",[1,2]], ["sigFigs",[1,2]], ["roundEst",[3]], ["numClass",[1]], ["roots",[1,4]], ["mixedToImp",[1,2,3]], ["impToMixed",[1,2,3]], ["fracToDec",[1,2,3]], ["decToFrac",[1,2,3]], ["compareDec",[3,4]], ["fracSimplify",[5]], ["fracAddSub",[1,2,3,4]], ["fracMultiply",[1,2,3,4]], ["fracOfAmount",[1,2,3]], ["fracDivide",[1,2,3,4]], ["ratioEquiv",[1]], ["ratioSimplify",[1,4,6,2,5,3]], ["ratioShare",[1,2,7,5]], ["bestBuy",[1,2,3]], ["algParts",[4,1,2,3]], ["algEquiv",[1]], ["algWords",[1,2,3,5,6]], ["algSub",[1,2,3,4,6,5,7]], ["algLikeTerms",[1,2,3,4,5]], ["algMultiply",[1,2,5,3,4]], ["algDivide",[1,2,5,3,4]], ["indexMult",[1,2]], ["indexDiv",[1,2]], ["algExpand",[1,2,4,5]], ["algExpandTwo",[1,2,3]], ["eqOneStepAddSub",[1,2]], ["eqOneStepMulDiv",[1,2]], ["eqTwoStep",[1,2,4]], ["eqTwoStepFrac",[1,2]], ["eqBothSides",[1,2]], ["eqMulti",[1,2,3]], ["eqWord",[1,2]]] },
     ],
@@ -5779,6 +5788,12 @@ const COURSES = {
     alts: [
       { n: 1, title: "Pythagoras, Surds & Exponents", exam: true, skills: [["quadSolve",[1,5]], ["pythagoras",[1,2,5,3,4]], ["pythApply",[1,2,3]], ["numClass",[1,2]], ["decRecurring",[1,3]], ["squares",[4]], ["surdSimplify",[1,2,3]], ["surdAddSub",[1,2,3,4]], ["surdMultiply",[1,2,3,4,5]], ["surdDivide",[1,2,3]], ["surdExpand",[1,2,3]], ["surdRational",[1,2,3]], ["primeFactor",[1,2,4]], ["indexMult",[1,4,2,3]], ["indexDiv",[1,2,3,4]], ["indexPow",[1,2,3,4]], ["negIndices",[1,2,3,4,5]], ["fracIndices",[1,2,3,4]], ["sciTo",[1,2,3]], ["sciFrom",[1,2,3]], ["sciCalc",[1,2,3]], ["sigFigs",[1,2]], ["decRound",[2]]] },
       { n: 2, title: "Finance & Rates", exam: true, prereq: [["pctOfAmount",[1,2]], ["decPow10",[1,2,3]], ["fracPctConv",[1,3]]], skills: [["pctFDP",[1,2,3,4]], ["fracPctConv",[1,2,3,4]], ["pctDecConv",[1,2,3]], ["pctOfAmount",[1,2,3,4,5]], ["pctExpress",[2]], ["pctProfitLoss",[1,2]], ["commission",[1,2,3]], ["incomeTax",[1,2,3,4]], ["recurrence",[1,2]], ["simpleInterest",[1,2,3,4,5,6,7]], ["pctChange",[1,2,3,5,6,7]], ["gst",[1,2,3]], ["pctReverse",[1,2,3]], ["flatDep",[1,2,3,4,5,6]], ["reducingDep",[1,2,3]], ["speedDistTime",[1,2,3,4]], ["rateConvert",[1,2,3,5]], ["rateSimplify",[3]], ["distTime",[1,2,3,4]], ["linearApps",[1,2,3]], ["proportion",[1,2,3]]] },
+      /* v112 (Laura, 21 Dec 2026): Topics 3 to 7 on existing levels; v113 adds the 86 gap levels */
+      { n: 3, title: "Algebra & Equations", exam: true, skills: [["algSub",[1,2,3,6,7]], ["algFrac",[1,2,3,4,5,6]], ["algMultiply",[1,2,5,3,4]], ["algDivide",[1,2,5,3,4]], ["algExpand",[1,2,3,4,6]], ["algExpandBinom",[1,2,3,4,5]], ["algExpandTwo",[1,2,3]], ["algFactorHCF",[1,2,3,4]], ["algFactorMonic",[1,2,3,4,5,6,7]], ["eqBothSides",[1,2,3]], ["eqMulti",[1,2,3,4]], ["eqTwoStepFrac",[1,2,3]], ["eqWord",[1,2,3]], ["algWords",[4,5,6]], ["rearrange",[1,2,3,4]], ["numLine",[4,5]], ["ineqLinear",[1,2,3,4,5]], ["simEq",[1,2,3,4,5,6]], ["factorDops",[1,2,3]]] },
+      { n: 4, title: "Measurement & Trigonometry", exam: true, prereq: [["pythagoras",[1,2]], ["measArea",[1,3]]], skills: [["trigExactDeg",[1]], ["measPerim",[2,4]], ["measCirc",[3,4,5,6]], ["measArc",[4,5,6]], ["measComposite",[1,2,3,4]], ["measCircArea",[1,2,3,4]], ["netsViews",[1,2]], ["measSA",[1,2,4,5,6]], ["measSACyl",[1,2,3,4,5,6]], ["measVolPrism",[1,2,3,4,5]], ["measVolCyl",[1,2,3,4,5]], ["measCompSolid",[1,2,3]], ["measAreaUnits",[2,3]], ["measVolUnits",[3,4,5,6,8]], ["trigRatios",[1,2,3,4,5]], ["trigAngles",[1,2,3]], ["trigExactTri",[1,2]], ["trigBearings",[1,2,3,4]], ["conePyramid",[1,2,3,4,5]]] },
+      { n: 5, title: "Coordinate Geometry & Quadratics", exam: true, prereq: [["cartesian",[2]], ["gradientSeg",[1]]], skills: [["gradientSeg",[2,3,4]], ["gradEqn",[1,2]], ["intercepts",[3,4,5]], ["eqnGraph",[3]], ["sketchLinear",[2,4]], ["algFactorGroup",[1,2]], ["algFrac",[1,2,3,4,5,6,7]], ["quadVerify",[1,2,3]], ["quadSolve",[3,4,5,6,7]], ["tableValues",[3,4]], ["translate",[1,2,3,4,5,6]], ["reflect",[1,2,3,4,5,6]], ["dilate",[1,2,3,4,5]], ["combine",[1,2,3,4,5,6]], ["distMid",[1,2,3,4,5]], ["lineEqn",[1,2,3,4]], ["simEq",[7]], ["parPerp",[1,2,3,4]], ["simGeom",[1,2,3]], ["circleGraph",[1,2,3]], ["factorNonMonic",[1,2]], ["completeSq",[1,2,3]], ["graphQuad",[1,2,3,4]]] },
+      { n: 6, title: "Probability & Statistics", exam: true, prereq: [["fracSimplify",[1,3]], ["pctFDP",[1]]], skills: [["probSample",[5,6]], ["probTheory",[4,5,6,7,8,9]], ["probComp",[1,4,5]], ["probNotate",[1,2,3,4]], ["probVenn",[1,2,3,4,5,6]], ["probAddRule",[1,2,3,4]], ["probMutEx",[1,2,3,4]], ["probTwoWay",[1,2,3,4,5,6]], ["probCond",[1,2,3,4,5]], ["probExp",[1,2,4,5,6]], ["probExpect",[1,4,5,6]], ["probTwoStep",[2,4,5,6,7]], ["probTree",[3,4,5,6,7]], ["dataMean",[1,2,3,5,6]], ["dataMedian",[1,2,3,4]], ["dataMode",[1,2,3,6]], ["dataRange",[1,2,3,5,6]], ["dataQuartiles",[1,2,3,4,5,6]], ["dataClassify",[1,2,3,4]], ["dataRead",[1,2,3,4]], ["freqTables",[3,4]], ["dataOutliers",[1,2,3,4,5,6]], ["dataShape",[3,4]], ["summaryStats",[1,2]], ["compareDisp",[1,2,3,4]], ["bivariate",[1,2,3,4,5]], ["probDist",[1,2,3,4]]] },
+      { n: 7, title: "Geometry", exam: false, note: "This topic is taught after the exam, so it is never on the exam.", prereq: [["interiorAngles",[1,2]], ["angleQuad",[1,2]]], skills: [["anglePoly",[1,2,3,4,5,6]], ["angleRel",[1,2,3,4]], ["angleParallel",[1,2,5,3,4]], ["congStatements",[1,2,3]], ["congruSimilar",[1,2,3,4,5,6,7]], ["proofReasons",[1,2,3]], ["quadProps",[1,2,3]], ["angleQuad",[3,4]], ["congUnknowns",[1,2]]] },
     ],
   },
   /* v108 (Laura, 2 Nov 2026): YEAR 9 SEAL, Release 1 (existing levels only), from the
@@ -5792,7 +5807,7 @@ const COURSES = {
     label: "Year 9 SEAL Mathematics", short: "Year 9 SEAL",
     prereq: [["squares",[1,2,3]], ["roots",[1,2,3]], ["intMultDiv",[1,2]]],
     alts: [
-      { n: 1, title: "Geometry & Networks", exam: true, prereq: [["interiorAngles",[1,2]], ["angleRel",[2,3]], ["angleQuad",[1,2]]], skills: [["anglePoly",[1,2,3,4,5,6]], ["angleRel",[4]], ["angleParallel",[1,2,5,3,4]], ["angleQuad",[3,4]], ["proofReasons",[1,2,3]], ["congruSimilar",[1,2,3,4,5,6]], ["congStatements",[1,2,3]], ["quadProps",[1,2]], ["measCirc",[1]], ["pythApply",[1,2]], ["chordThm",[1,2,3,4]], ["circleThm",[1,2,3,4]], ["eulerRule",[2]], ["netEuler",[1,2]], ["netFeatures",[1]], ["netWalks",[1,2]], ["netProblems",[1]]] },
+      { n: 1, title: "Geometry & Networks", exam: true, prereq: [["interiorAngles",[1,2]], ["angleRel",[2,3]], ["angleQuad",[1,2]]], skills: [["anglePoly",[1,2,3,4,5,6]], ["angleRel",[4]], ["angleParallel",[1,2,5,3,4]], ["angleQuad",[3,4]], ["proofReasons",[1,2,3]], ["congruSimilar",[1,2,3,4,5,6]], ["congStatements",[1,2,3]], ["quadProps",[1,2]], ["measCirc",[1]], ["pythApply",[1,2]], ["chordThm",[1,2,3,4]], ["circleThm",[1,2,3,4]], ["eulerRule",[2]], ["netEuler",[1,2,3]], ["netFeatures",[1,2]], ["netWalks",[1,2]], ["netProblems",[1]]] },
     ],
   },
 };
@@ -8060,7 +8075,7 @@ const V109_SKILLS = [
   { cat:'geometry', after:'proofReasons',  meta:{ id:'chordThm',       name:'Chords &amp; Parts of a Circle',          inputMode:'number', lvKey:'chth', levelModes:{ 1:'choice' } }, year:'Yr 10' },
   { cat:'geometry', after:'chordThm',      meta:{ id:'circleThm',      name:'Circle Theorems',                         inputMode:'number', lvKey:'cith' }, year:'Yr 10' },
   /* v110 (Laura, 3 Nov): Networks is its own category (General Maths will join it later), split into four skills */
-  { cat:'networks', after:null,           meta:{ id:'netEuler',       name:"Euler's Formula",                inputMode:'number', lvKey:'neul' }, year:'Yr 10–11' },
+  { cat:'networks', after:null,           meta:{ id:'netEuler',       name:"Planar Graphs &amp; Euler's Formula",                inputMode:'number', lvKey:'neul', levelModes:{ 1:'gapFill', 2:'choice' } }, year:'Yr 10–11' },
   { cat:'networks', after:'netEuler',     meta:{ id:'netFeatures',    name:'Features of Networks',                    inputMode:'number', lvKey:'nfea' }, year:'Yr 10–11' },
   { cat:'networks', after:'netFeatures',  meta:{ id:'netWalks',       name:'Walks',                                   inputMode:'choice', lvKey:'nwlk' }, year:'Yr 10–11' },
   { cat:'networks', after:'netWalks',     meta:{ id:'netProblems',    name:'Problems in Networks',                    inputMode:'number', lvKey:'nprb' }, year:'Yr 10–11' }
@@ -8095,11 +8110,13 @@ const V109_SKILL_DEFS = {
     { title:'Level 4 — Solve for x', desc:'Choose the theorem, write an equation, then solve it for x.', examples:['centre (3x)°, circumference 51° → 3x = 102, x = 34', 'opposite angles (4x − 10)° and (2x + 40)° → x = 25'] }
   ],
   neul: [
-    { title:'Level 1 — Vertices, Edges and Faces', desc:'Vertices are the dots, edges are the lines. Faces are the regions the edges cut the page into, and the outside counts as one face.', examples:['a square with one diagonal → 4 vertices, 5 edges, 3 faces'] },
-    { title:'Level 2 — Euler’s Formula', desc:'For a connected planar graph: v − e + f = 2. Put in the two numbers you know and solve for the third.', examples:['v = 7, e = 10 → f = 5', 'e = 15, f = 7 → v = 10'] }
+    { title:'Level 1 — Check Euler’s Formula', desc:'Count the vertices (v), edges (e) and faces (f) of the network, then work out v − e + f. For any connected planar graph it is always 2.', examples:['v = 5, e = 7, f = 4 → 5 − 7 + 4 = 2'] },
+    { title:'Level 2 — Planar or Not Planar?', desc:'A graph is planar if it CAN be redrawn with no edges crossing, even if this drawing has crossings. Try moving a vertex or bending an edge round the outside. K5 and K3,3 can never be untangled.', examples:['a square with both diagonals → planar', 'K5 (five vertices all joined) → not planar'] },
+    { title:'Level 3 — Euler’s Formula', desc:'For a connected planar graph: v − e + f = 2. Put in the two numbers you know and solve for the third.', examples:['v = 7, e = 10 → f = 5', 'e = 15, f = 7 → v = 10'] }
   ],
   nfea: [
-    { title:'Level 1 — Degree and the Degree Sum', desc:'The degree of a vertex is the number of edge ends at it. Every edge has two ends, so the degree sum is always 2 × the number of edges.', examples:['degrees 1, 2, 2, 3, 3, 5 → 16 ÷ 2 = 8 edges'] }
+    { title:'Level 1 — Vertices, Edges and Faces', desc:'Vertices are the dots, edges are the lines. Faces are the regions the edges cut the page into.', examples:['a square with one diagonal → 4 vertices, 5 edges, 3 faces'] },
+    { title:'Level 2 — Degree and the Degree Sum', desc:'The degree of a vertex is the number of edge ends at it. Every edge has two ends, so the degree sum is always 2 × the number of edges.', examples:['degrees 1, 2, 2, 3, 3, 5 → 16 ÷ 2 = 8 edges'] }
   ],
   nwlk: [
     { title:'Level 1 — Walk, Trail, Path, Circuit or Cycle?', desc:'Trail: no edge repeated. Path: no vertex repeated. Circuit: a trail that ends where it starts. Cycle: a circuit with no vertex repeated (apart from the start). Pick the most exact name.', examples:['A-B-C-F → path', 'A-B-E-D-A → cycle', 'B-E-F-E-D → walk only'] },
@@ -8114,7 +8131,7 @@ const V109_LION = {
   anglePoly:{ 5:8, 6:6 }, congruSimilar:{ 5:8, 6:4 },
   quadProps:{ 1:12, 2:10 }, congStatements:{ 1:12, 2:8, 3:6 }, proofReasons:{ 1:9, 2:6, 3:8 },
   chordThm:{ 1:12, 2:6, 3:4, 4:6 }, circleThm:{ 1:9, 2:8, 3:8, 4:5 },
-  netEuler:{ 1:9, 2:9 }, netFeatures:{ 1:6 }, netWalks:{ 1:6, 2:8 }, netProblems:{ 1:3 }
+  netEuler:{ 1:6, 2:10, 3:9 }, netFeatures:{ 1:9, 2:6 }, netWalks:{ 1:6, 2:8 }, netProblems:{ 1:3 }
 };
 
 (function v109Register(){
@@ -8736,15 +8753,18 @@ function v109GraphSvg(g, weights){
     s += v109Txt(out, g.L[i], { size: 16, halo: true }); });
   return v109Svg(s, 225);
 }
-const V110_NET_LV = { netEuler:[1, 2], netFeatures:[3], netWalks:[4, 5], netProblems:[6] };
+/* v111: Planar Graphs & Euler L1 check v − e + f (7), L2 planar or not (8), L3 Euler's formula (2); Features L1 v, e, f (1), L2 degree (3) */
+const V110_NET_LV = { netEuler:[7, 8, 2], netFeatures:[1, 3], netWalks:[4, 5], netProblems:[6] };
 function v109NetLevel(el){ return v109Networks(el, V110_NET_LV[skill][level - 1]); }
 function v109Networks(el, lv){
   el.style.fontSize = '1.05rem';
+  if (lv === 7) return v111Verify(el);
+  if (lv === 8) return v111Planar(el);
   if (lv === 1) {
     const g = v109Graph(), v = g.n, e = g.E.length, f = e - v + 2, t = ri(3), what = ['vertices', 'edges', 'faces'][t], ans = [v, e, f][t];
     qData.v109 = { v: v, e: e, f: f, t: t, g: g };
     v109AnsN(ans, String(ans), (t === 2 ? 'Count the regions inside, then add 1 for the outside: ' + (f - 1) + ' + 1 = <b>' + f + '</b>.<br>Check with Euler: ' + v + ' − ' + e + ' + ' + f + ' = 2.' : 'Count the ' + what + ': <b>' + ans + '</b>.'));
-    el.innerHTML = '<div style="' + A_LBL + '">How many ' + what + ' does this graph have?' + (t === 2 ? ' (Count the outside too.)' : '') + '</div>' + v109GraphSvg(g);
+    el.innerHTML = '<div style="' + A_LBL + '">How many ' + what + ' does this graph have?</div>' + v109GraphSvg(g);
     return;
   }
   if (lv === 2) {
@@ -8755,13 +8775,7 @@ function v109Networks(el, lv){
     return v109Story(el, 'A connected planar graph has ' + shown.join(', ') + '. Find the missing value.');
   }
   if (lv === 3) {
-    const t = ri(3);
-    if (t === 2) { let d, g = 0; do { d = [0, 0, 0, 0, 0, 0].slice(0, rr(4, 7)).map(function(){ return rr(1, 5); }); g++; } while (d.reduce(function(a, b){ return a + b; }, 0) % 2 && g < 100);
-      if (d.reduce(function(a, b){ return a + b; }, 0) % 2) d[0]++;
-      d.sort(function(a, b){ return a - b; }); const S = d.reduce(function(a, b){ return a + b; }, 0);
-      qData.v109 = { t: t, d: d };
-      v109AnsN(S / 2, String(S / 2), 'Degree sum = ' + d.join(' + ') + ' = ' + S + '.<br>Edges = ' + S + ' ÷ 2 = <b>' + (S / 2) + '</b>.');
-      return v109Story(el, 'A graph has ' + d.length + ' vertices with degrees ' + d.join(', ') + '. How many edges does it have?'); }
+    const t = ri(2);   /* v111: the degree-list question (no diagram) is gone, Laura's call */
     const g = v109Graph(), D = v109Deg(g);
     if (t === 0) { const i = ri(g.n);
       qData.v109 = { t: t, g: g, i: i, D: D };
@@ -8848,7 +8862,1436 @@ function v109Shortest(el){
   v109AnsN(ans, String(ans), 'Shortest route: ' + ptxt + ' = ' + parts.join(' + ') + ' = <b>' + ans + '</b>.<br>Check the other sensible routes: none is shorter.');
   el.innerHTML = '<div style="' + A_LBL + '">The numbers are distances. Find the length of the shortest path from ' + g.L[s] + ' to ' + g.L[t] + '.</div>' + v109GraphSvg(g, w);
 }
+/* ── v111: planar graphs ─────────────────────────────────────────── */
+/* v111: Planar or not? Each template is drawn WITH crossings. Planar ones carry a crossing-free
+   redraw (straight lines) that the worked step shows; non-planar ones contain K5 or K3,3. */
+const V111_PLANAR = [
+  { name:'K4', planar:true,                      /* a square with both diagonals */
+    E:[[0,1],[1,2],[2,3],[3,0],[0,2],[1,3]],
+    draw:[[70,40],[230,40],[230,190],[70,190]],
+    redraw:[[150,25],[45,200],[255,200],[150,135]] },
+  { name:'K4 plus a vertex', planar:true,
+    E:[[0,1],[1,2],[2,3],[3,0],[0,2],[1,3],[0,4],[1,4]],
+    draw:[[80,80],[220,80],[220,200],[80,200],[150,20]],
+    redraw:[[150,95],[40,205],[260,205],[150,165],[150,20]] },
+  { name:'a pentagon with two crossing diagonals', planar:true,
+    E:[[0,1],[1,2],[2,3],[3,4],[4,0],[0,2],[1,3]],
+    draw:[[150,20],[250,95],[210,205],[90,205],[50,95]],
+    redraw:[[150,20],[260,200],[175,145],[115,175],[40,200]] },
+  { name:'a cube', planar:true,                  /* the 3D-style drawing has crossings */
+    E:[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]],
+    draw:[[50,80],[180,80],[180,205],[50,205],[120,25],[250,25],[250,150],[120,150]],
+    redraw:[[30,20],[270,20],[270,210],[30,210],[100,80],[200,80],[200,150],[100,150]] },
+  { name:'a hexagon with two crossing diagonals', planar:true,
+    E:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[0,3],[1,4]],
+    draw:[[100,25],[200,25],[255,115],[200,205],[100,205],[45,115]],
+    redraw:[[110,50],[230,50],[160,105],[110,165],[230,165],[40,215]] },
+  { name:'K5', planar:false, why:'This is K5: five vertices, each joined to every other. It has 10 edges, more than 3v − 6 = 9, so it can never be drawn without a crossing.',
+    E:[[0,1],[1,2],[2,3],[3,4],[4,0],[0,2],[0,3],[1,3],[1,4],[2,4]],
+    draw:[[150,20],[250,95],[210,205],[90,205],[50,95]] },
+  { name:'K3,3 (hexagon)', planar:false, why:'This is K3,3 (the three houses and three utilities puzzle): it cannot be drawn without a crossing.',
+    E:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[0,3],[1,4],[2,5]],
+    draw:[[100,25],[200,25],[255,115],[200,205],[100,205],[45,115]] },
+  { name:'K3,3 (rows)', planar:false, why:'This is K3,3 (every top vertex joined to every bottom vertex): it cannot be drawn without a crossing.',
+    E:[[0,3],[0,4],[0,5],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5]],
+    draw:[[50,40],[150,40],[250,40],[50,190],[150,190],[250,190]] },
+  { name:'K5 plus a vertex', planar:false, why:'Inside it is K5 (five vertices all joined to each other), which can never be drawn without a crossing.',
+    E:[[0,1],[1,2],[2,3],[3,4],[4,0],[0,2],[0,3],[1,3],[1,4],[2,4],[2,5]],
+    draw:[[150,45],[240,105],[205,205],[95,205],[60,105],[270,215]] }
+];
+function v111Cross(P, Q, R, S){
+  const o = function(A, B, C){ return Math.sign((B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0])); };
+  return o(P, Q, R) * o(P, Q, S) < 0 && o(R, S, P) * o(R, S, Q) < 0;
+}
+function v111Crossings(E, V){ let c = 0;
+  E.forEach(function(e, i){ E.forEach(function(f, j){ if (j <= i || e[0] === f[0] || e[0] === f[1] || e[1] === f[0] || e[1] === f[1]) return; if (v111Cross(V[e[0]], V[e[1]], V[f[0]], V[f[1]])) c++; }); });
+  return c; }
+function v111GraphSvg(E, V, L, h){
+  let s = '';
+  E.forEach(function(e){ s += v109Ln(V[e[0]], V[e[1]]); });
+  const cx = V.reduce(function(a, p){ return a + p[0]; }, 0) / V.length, cy = V.reduce(function(a, p){ return a + p[1]; }, 0) / V.length;
+  V.forEach(function(p, i){ s += v109Dot(p, 5); const u = pgU([cx, cy], p); s += v109Txt([p[0] + u[0] * 16, p[1] + u[1] * 16], L[i], { size: 15, halo: true }); });
+  return '<svg width="300" height="' + (h || 230) + '" viewBox="-10 -5 320 ' + ((h || 230) + 10) + '" role="img" style="display:block;margin:6px auto 0;max-width:100%">' + s + '</svg>';
+}
+function v111Planar(el){
+  const T = v105Pick(V111_PLANAR), flip = Math.random() < 0.5, L = 'ABCDEFGH'.slice(0, T.draw.length).split('');
+  const fx = function(V){ return V.map(function(p){ return flip ? [300 - p[0], p[1]] : p.slice(); }); };
+  const D = fx(T.draw), R = T.redraw ? fx(T.redraw) : null;
+  qData.v109 = { name: T.name, planar: T.planar, E: T.E, D: D, R: R };
+  qData.workSteps = T.planar
+    ? 'It can be redrawn with no edges crossing (same vertices, same edges), so it is <b>planar</b>.' + v111GraphSvg(T.E, R, L)
+    : T.why + '<br>Answer: <b>Not planar</b>.';
+  el.style.fontSize = '1.05rem';
+  decSetChoice(el, '<div style="' + A_LBL + '">Is this graph planar? (Could it be redrawn with no edges crossing?)</div>' + v111GraphSvg(T.E, D, L), ['Planar', 'Not planar'], T.planar ? 'Planar' : 'Not planar', true);
+}
+function v111Verify(el){
+  const g = v109Graph(), v = g.n, e = g.E.length, f = e - v + 2;
+  qData.v109 = { g: g, v: v, e: e, f: f };
+  v107Gap(['v = ', 0, '&nbsp;&nbsp; e = ', 1, '&nbsp;&nbsp; f = ', 2, '<br>v − e + f = ', 3], [v, e, f, 2], 'Count, then work out v − e + f.',
+    'v = ' + v + ', e = ' + e + ', f = ' + f + ', v − e + f = 2',
+    v + ' vertices, ' + e + ' edges and ' + f + ' faces (' + (f - 1) + ' inside, plus the outside).<br>v − e + f = ' + v + ' − ' + e + ' + ' + f + ' = <b>2</b>, so Euler’s formula checks out.');
+  el.style.fontSize = '1.05rem';
+  el.innerHTML = '<div style="' + A_LBL + '">Count the vertices, edges and faces, then check Euler’s formula.</div>' + v109GraphSvg(g);
+}
 /* ═══ end v109 ═══ */
+
+/* ═══════════════════════════════════════════════════════════════════
+   v112 (Laura, 21 Dec 2026) · ✖️ TIMES TABLES AND DIVISION FACTS
+   -------------------------------------------------------------------
+   A new section for students who are learning their facts one table at
+   a time and are not ready for the mixed Times Tables / Division levels.
+   One card per table in teaching order (1, 2, 10, 5, 3, 4, 8, 6, 9, 7,
+   11, 12), five levels each, plus a Tables So Far review card whose ten
+   levels add one table at a time.
+   Storage-safe: new skill ids and new lvKeys only (checked against every
+   key that existed before this block); the existing Times Tables and
+   Division skills are untouched. Recall skills (Fluent-eligible). Every
+   band is a PLACEHOLDER copied from Times Tables L1 (9/19/29/44) until
+   class data comes in.
+═══════════════════════════════════════════════════════════════════ */
+const V112_PRE_KEYS = Object.keys(LEVEL_DEFS);
+const V112_ORDER = [2, 10, 5, 3, 4, 8, 6, 9, 7, 11, 12];   /* v113 (Laura): no 1s card; × 1 stays inside every table */
+const V112_BAND = [9, 19, 29, 44];
+const V112_TARGET = 30;
+
+function v112Defs(n){
+  const ex = function(k){ return n + ' × ' + k + ' = ' + (n * k); };
+  return [
+    { title:'Level 1 — In Order', desc:'The ' + n + ' times table from ' + n + ' × 1 up to ' + n + ' × 12, in order, then round again. Say each fact in your head as you type.', examples:[ex(1), ex(2), ex(3)] },
+    { title:'Level 2 — Mixed Up', desc:'The same ' + n + ' times table facts in any order, and turned around too (' + n + ' × 4 is the same as 4 × ' + n + ').', examples:[n + ' × 7', '6 × ' + n, n + ' × 11'] },
+    { title:'Level 3 — Division Facts', desc:'Read the ' + n + ' times table backwards. Think: ' + n + ' times what makes this number?', examples:[(n * 6) + ' ÷ ' + n + ' → 6', (n * 9) + ' ÷ ' + n + ' → 9'] },
+    { title:'Level 4 — Missing Numbers', desc:'Find the number in the box. Use the ' + n + ' times table forwards or backwards.', examples:[n + ' × ☐ = ' + (n * 8) + ' → 8', '☐ × ' + n + ' = ' + (n * 5) + ' → 5', '☐ ÷ ' + n + ' = 4 → ' + (n * 4)] },
+    { title:'Level 5 — × and ÷ Mixed', desc:'Times and divide questions for the ' + n + ' times table, all mixed together. This is the fluency check for the ' + n + 's.', examples:[n + ' × 8', (n * 7) + ' ÷ ' + n, '3 × ' + n] }
+  ];
+}
+function v112StageName(i){
+  const t = V112_ORDER.slice(0, i + 2);
+  if (i === 9) return 'Adding the 12s (All the Tables)';
+  return 'Adding the ' + t[t.length - 1] + 's';
+}
+function v112StageDefs(){
+  const out = [];
+  for (let i = 0; i < 10; i++) {
+    const t = V112_ORDER.slice(0, i + 2);
+    out.push({ title:'Level ' + (i + 1) + ' — ' + (i === 0 ? '2s and 10s' : v112StageName(i)),
+      desc:'Times, divide and missing-number questions from the ' + t.join(', ') + ' times tables mixed together. The newest table (' + t[t.length - 1] + 's) comes up most often.',
+      examples:[ t[t.length - 1] + ' × 6', (t[t.length - 1] * 4) + ' ÷ ' + t[t.length - 1], t[1] + ' × ☐ = ' + (t[1] * 7)] });
+  }
+  return out;
+}
+
+const V112_SKILLS = V112_ORDER.map(function(n){
+  return { n: n, meta:{ id:'tfx' + n, name: n + ' Times Table', inputMode:'number', lvKey:'tfx' + n } };
+}).concat([{ n: 0, meta:{ id:'tfxSoFar', name:'Tables So Far', inputMode:'number', lvKey:'tfxs' } }]);
+
+/* the new category sits straight after Number (CATS order is the home-card order and the .bas row order) */
+(function v112Place(){
+  const rest = Object.keys(CATS).filter(function(k){ return k !== 'number'; }), keep = {};
+  rest.forEach(function(k){ keep[k] = CATS[k]; delete CATS[k]; });
+  CATS.ttfacts = { label: '✖️ Times Tables and Division Facts', skills: [] };
+  rest.forEach(function(k){ CATS[k] = keep[k]; });
+})();
+
+(function v112Register(){
+  const ids = {};
+  for (const ck in CATS) CATS[ck].skills.forEach(function(s){ ids[s.id] = 1; });
+  V112_SKILLS.forEach(function(x){
+    const m = x.meta;
+    if (V112_PRE_KEYS.indexOf(m.lvKey) >= 0 || ids[m.id]) throw new Error('v112: key or id already used ' + m.lvKey);
+    LEVEL_DEFS[m.lvKey] = x.n ? v112Defs(x.n) : v112StageDefs();
+    CATS.ttfacts.skills.push(m);
+    ids[m.id] = 1;
+    SKILL_YEAR[m.id] = '';
+    RECALL_SKILLS.push(m.id);
+    const L = LEVEL_DEFS[m.lvKey].length;
+    FLUENCY_TARGET[m.id] = Array(L).fill(V112_TARGET);
+    for (let lv = 1; lv <= L; lv++) BAND_OVERRIDE[m.id + '_L' + lv] = V112_BAND.slice();
+  });
+})();
+
+function isV112Skill(s){ return typeof s === 'string' && s.indexOf('tfx') === 0 && V112_SKILLS.some(function(x){ return x.meta.id === s; }); }
+
+/* round state: In Order counts up; nothing repeats back-to-back */
+let v112Seq = { sid: null, lv: 0, i: 0 }, v112Last = '';
+/* every new round starts In Order again at × 1 (wraps the round setup, nothing inside it changes) */
+const v112PrepGameScreen = prepGameScreen;
+prepGameScreen = function(){ v112Seq = { sid: null, lv: 0, i: 0 }; v112Last = ''; return v112PrepGameScreen.apply(this, arguments); };
+const V112_BOX = '<span style="display:inline-block;min-width:1.1em;height:1.05em;border:3px solid var(--accent);border-radius:8px;vertical-align:-0.12em;"></span>';
+
+function v112Fact(n, kind){
+  /* kind: 'mul' (either way round), 'mulN' (table first), 'div', 'miss' */
+  const k = rr(1, 12), p = n * k;
+  if (kind === 'mulN' || (kind === 'mul' && Math.random() < 0.5))
+    return { key: n + 'x' + k, html: n + ' × ' + k, ans: p, work: n + ' × ' + k + ' = <b>' + p + '</b>' };
+  if (kind === 'mul')
+    return { key: k + 'x' + n, html: k + ' × ' + n, ans: p, work: k + ' × ' + n + ' = ' + n + ' × ' + k + ' = <b>' + p + '</b>' };
+  if (kind === 'div')
+    return { key: p + 'd' + n, html: p + ' ÷ ' + n, ans: k, work: n + ' × ' + k + ' = ' + p + ', so ' + p + ' ÷ ' + n + ' = <b>' + k + '</b>' };
+  const t = ri(3);
+  if (t === 0) return { key: 'm' + n + 'x' + p, html: n + ' × ' + V112_BOX + ' = ' + p, ans: k, work: n + ' × <b>' + k + '</b> = ' + p };
+  if (t === 1) return { key: 'm' + p + 'x' + n, html: V112_BOX + ' × ' + n + ' = ' + p, ans: k, work: '<b>' + k + '</b> × ' + n + ' = ' + p };
+  return { key: 'm' + k + 'd' + n, html: V112_BOX + ' ÷ ' + n + ' = ' + k, ans: p, work: n + ' × ' + k + ' = ' + p + ', so <b>' + p + '</b> ÷ ' + n + ' = ' + k };
+}
+function v112Kind(lv){
+  if (lv === 2) return 'mul';
+  if (lv === 3) return 'div';
+  if (lv === 4) return 'miss';
+  const r = Math.random();
+  return r < 0.5 ? 'mul' : r < 0.8 ? 'div' : 'miss';
+}
+function genV112Level(el){
+  const meta = V112_SKILLS.find(function(x){ return x.meta.id === skill; });
+  let q;
+  if (meta.n && level === 1) {
+    if (v112Seq.sid !== skill || v112Seq.lv !== level) v112Seq = { sid: skill, lv: level, i: 0 };
+    const k = (v112Seq.i % 12) + 1, n = meta.n;
+    v112Seq.i++;
+    q = { key: n + 'x' + k, html: n + ' × ' + k, ans: n * k, work: n + ' × ' + k + ' = <b>' + (n * k) + '</b>' };
+  } else {
+    let tries = 0;
+    do {
+      let n, kind;
+      if (meta.n) { n = meta.n; kind = v112Kind(level); }
+      else {
+        const set = V112_ORDER.slice(0, level + 1), newest = set[set.length - 1];
+        const pool = set;
+        n = Math.random() < 0.35 ? newest : pool[ri(pool.length)];
+        kind = v112Kind(5);
+      }
+      q = v112Fact(n, kind);
+      tries++;
+    } while (q.key === v112Last && tries < 30);
+  }
+  v112Last = q.key;
+  qData.ans = q.ans;
+  qData.workSteps = q.work;
+  qData.v112 = { key: q.key };
+  el.innerHTML = q.html;
+}
+/* ═══ end v112 ═══ */
+
+/* ═══════════════════════════════════════════════════════════════════
+   v113 (Laura, 21 Dec 2026) · 🎓 YEAR 8 SEAL (8MAS) GAP LEVELS, Topics 3 to 7
+   -------------------------------------------------------------------
+   Everything the 8MAS booklet teaches in Topics 3 to 7 that had no level
+   behind it (the v112 design proposal, gaps 3.1 to 7.3). Routed like
+   v105, v107 and v109: ONE map (V113_APPEND for levels added to the end of
+   existing skills, V113_SKILLS for new skills) and ONE dispatcher
+   (genV113Level), so no older generator is reopened. Input modes and the
+   keypad keys come in through wrappers, not edits.
+   Storage-safe: appended levels go on the end, new lvKeys are checked
+   against every key that existed before this block. Standard deviation,
+   families of lines and the Enrichment ECs are left out (Laura).
+   Every band is a PLACEHOLDER (V113_LION).
+═══════════════════════════════════════════════════════════════════ */
+const V113_PRE_KEYS = Object.keys(LEVEL_DEFS);
+
+const V113_APPEND = {
+  algExpand:      { 6: 'algType' },
+  algFactorMonic: { 4: 'algFactored', 5: 'choice', 6: 'algFactored', 7: 'algFactored' },
+  eqWord:         { 3: 'number' },
+  rearrange:      { 4: 'choice' },
+  ineqLinear:     { 5: 'ineq' },
+  simEq:          { 6: 'gapFill', 7: 'gapFill' },
+  measSACyl:      { 6: 'number' },
+  measVolUnits:   { 8: 'sci' },
+  quadSolve:      { 6: 'number', 7: 'choice' },
+  combine:        { 6: 'choice' },
+  probTwoWay:     { 6: 'number' },
+  probTree:       { 7: 'fraction' },
+  quadProps:      { 3: 'number' },
+  congruSimilar:  { 7: 'number' }
+};
+const V113_APPEND_DEFS = {
+  algExpand: [
+    { title:'Level 6 — Fractions in Front', desc:'Multiply the fraction by EVERY term inside the bracket. Divide by the bottom first, then multiply by the top. With two brackets, expand both, then collect like terms.', examples:['½(6x + 8) → 3x + 4', '⅔(9a − 12) → 6a − 8'] } ],
+  algFactorMonic: [
+    { title:'Level 4 — Two Variables', desc:'Same as before, but the numbers carry a y. Find two numbers that multiply to the y² number and add to the xy number.', examples:['x² − 9xy + 20y² → (x − 4y)(x − 5y)'] },
+    { title:'Level 5 — Perfect Squares with Fractions', desc:'Halve the x number and square it. If that gives the last term, it is a perfect square: (x + half)².', examples:['x² − 9x + 81/4 → (x − 9/2)²'] },
+    { title:'Level 6 — Disguised Perfect Squares', desc:'Treat the repeated bracket as one letter. (x + y)² − 12(x + y) + 36 is like a² − 12a + 36 = (a − 6)².', examples:['(x + y)² − 12(x + y) + 36 → (x + y − 6)²'] },
+    { title:'Level 7 — Common Factor First', desc:'Always take out the highest common factor first, then factorise the trinomial left in the bracket.', examples:['2x² + 10x + 12 → 2(x + 2)(x + 3)'] } ],
+  eqWord: [
+    { title:'Level 3 — Rate Problems', desc:'Let x be the unknown distance or time. Time = distance ÷ speed. Write one equation for the whole journey and solve it.', examples:['25 km in 3.75 h, walking at 4 km/h and cycling at 12 km/h → walked 10 km'] } ],
+  rearrange: [
+    { title:'Level 4 — Variable on Both Sides', desc:'Collect every x term on one side and everything else on the other, take x out as a common factor, then divide by the bracket.', examples:['mx − n = nx + m → x = (m + n)/(m − n)'] } ],
+  ineqLinear: [
+    { title:'Level 5 — Variables on Both Sides', desc:'Move the x terms to one side and the numbers to the other. If you divide by a negative, flip the sign.', examples:['5x + 3 < 2x + 18 → x < 5', '7 − 2x ≥ x + 19 → x ≤ −4'] } ],
+  simEq: [
+    { title:'Level 6 — Elimination after Multiplying', desc:'Multiply one equation (or both) so the x numbers or the y numbers match. Then add or subtract to eliminate, solve, and substitute back.', examples:['2x + 3y = 12, 3x − y = 7 → × 3 the second → x = 3, y = 2'] },
+    { title:'Level 7 — Solve from a Graph', desc:'The solution is the point where the two lines cross. Read its x and y off the grid.', examples:['lines cross at (2, −1) → x = 2, y = −1'] } ],
+  measSACyl: [
+    { title:'Level 6 — Open and Composite Cylinders', desc:'Only count the surfaces that are really there. Open top: one circle. Pipe: no circles. Half cylinder: half the curved surface, two half circles and the flat rectangle.', examples:['open can r = 4, h = 10 → π × 16 + 2π × 4 × 10'] } ],
+  measVolUnits: [
+    { title:'Level 8 — Very Small and Very Large Units', desc:'Micro means × 10⁻⁶, nano × 10⁻⁹, mega × 10⁶ and giga × 10⁹. Multiply by the power of ten, then write the answer in scientific notation.', examples:['25 micrometres → 2.5 × 10⁻⁵ m', '392 megalitres → 3.92 × 10⁸ L'] } ],
+  quadSolve: [
+    { title:'Level 6 — Quadratic Word Problems', desc:'Write an equation, move everything to one side, factorise and use the Null Factor Law. Reject an answer that makes no sense (a negative length or time).', examples:['width w, length w + 3, area 40 → w = 5'] },
+    { title:'Level 7 — Solve by Completing the Square', desc:'Complete the square, move the number across, take the square root of both sides (remember ±), then solve for x.', examples:['x² + 6x + 4 = 0 → (x + 3)² = 5 → x = −3 ± √5'] } ],
+  combine: [
+    { title:'Level 6 — Image of a Line or Parabola', desc:'Use the image rule. Translating right by h replaces x with (x − h); up by k adds k. Reflecting in the x-axis makes y negative. A dilation of factor a from the x-axis multiplies y by a.', examples:['y = x², 3 right and 2 up → y = (x − 3)² + 2'] } ],
+  probTwoWay: [
+    { title:'Level 6 — Probability Tables', desc:'Each row and column adds to its total, and the whole table adds to 1. Fill in what you can from the totals first.', examples:['P(A) = 0.6, P(A ∩ B) = 0.2 → P(A ∩ B′) = 0.4'] } ],
+  probTree: [
+    { title:'Level 7 — Three Steps and At Least One', desc:'Multiply along a path for "and". For "at least one", use the complement: 1 − P(none).', examples:['three throws of a die, at least one six → 1 − (5/6)³ = 91/216'] } ],
+  quadProps: [
+    { title:'Level 3 — Equations from Properties', desc:'Use a property to write an equation: opposite sides or angles of a parallelogram are equal, co-interior angles add to 180°, the diagonals of a rectangle are equal.', examples:['parallelogram: AB = 3x − 2, DC = x + 8 → x = 5'] } ],
+  congruSimilar: [
+    { title:'Level 7 — Altitude to the Hypotenuse', desc:'The altitude to the hypotenuse makes two smaller triangles similar to the whole one. If it splits the hypotenuse into p and q, then h² = pq, and each leg² = its part × the whole hypotenuse.', examples:['p = 4, q = 9 → h² = 36, h = 6'] } ]
+};
+
+const V113_SKILLS = [
+  { cat:'algebra',   after:'algFactorMonic', meta:{ id:'factorDops',  name:'Factorise a Difference of Two Squares', inputMode:'algFactored', lvKey:'fdops', levelModes:{ 3:'choice' } }, year:'Yr 9–10' },
+  { cat:'algebra',   after:'factorDops',     meta:{ id:'factorNonMonic', name:'Factorise Non-Monic Quadratics', inputMode:'algFactored', lvKey:'fnmq', levelModes:{ 2:'choice' } }, year:'Yr 10' },
+  { cat:'quadratics',after:'quadSolve',      meta:{ id:'completeSq',  name:'Completing the Square', inputMode:'gapFill', lvKey:'ctsq', levelModes:{ 3:'choice' } }, year:'Yr 10' },
+  { cat:'quadratics',after:'completeSq',     meta:{ id:'graphQuad',   name:'Graphing Quadratics', inputMode:'gapFill', lvKey:'grqd', levelModes:{ 4:'choice' } }, year:'Yr 10' },
+  { cat:'trig',      after:'pythApply',      meta:{ id:'trigRatios',  name:'Trigonometric Ratios', inputMode:'number', lvKey:'trra', levelModes:{ 1:'choice', 2:'fraction', 3:'choice' } }, year:'Yr 9–10' },
+  { cat:'trig',      after:'trigRatios',     meta:{ id:'trigAngles',  name:'Finding Angles with Trigonometry', inputMode:'number', lvKey:'tran', levelModes:{ 3:'gapFill' } }, year:'Yr 9–10' },
+  { cat:'trig',      after:'trigAngles',     meta:{ id:'trigExactTri',name:'Exact Values in Triangles', inputMode:'number', lvKey:'trex', levelModes:{ 1:'choice' } }, year:'Yr 10' },
+  { cat:'trig',      after:'trigExactTri',   meta:{ id:'trigBearings',name:'Elevation, Depression &amp; Bearings', inputMode:'number', lvKey:'elbr' }, year:'Yr 9–10' },
+  { cat:'meas',      after:'measVolCyl',     meta:{ id:'conePyramid', name:'Cones &amp; Pyramids', inputMode:'number', lvKey:'cnpy' }, year:'Yr 10' },
+  { cat:'coordgeom', after:'linearApps',     meta:{ id:'distMid',     name:'Distance &amp; Midpoint', inputMode:'number', lvKey:'dsmd', levelModes:{ 2:'gapFill', 3:'gapFill', 4:'choice' } }, year:'Yr 9–10' },
+  { cat:'coordgeom', after:'distMid',        meta:{ id:'lineEqn',     name:'Equation of a Line', inputMode:'number', lvKey:'eqln', levelModes:{ 2:'gapFill', 3:'gapFill', 4:'fraction' } }, year:'Yr 9–10' },
+  { cat:'coordgeom', after:'lineEqn',        meta:{ id:'parPerp',     name:'Parallel &amp; Perpendicular Lines', inputMode:'gapFill', lvKey:'pplp', levelModes:{ 1:'choice', 2:'fraction' } }, year:'Yr 10' },
+  { cat:'coordgeom', after:'parPerp',        meta:{ id:'simGeom',     name:'Geometry of Simultaneous Equations', inputMode:'choice', lvKey:'gsim', levelModes:{ 3:'number' } }, year:'Yr 10' },
+  { cat:'coordgeom', after:'simGeom',        meta:{ id:'circleGraph', name:'Graphs of Circles', inputMode:'choice', lvKey:'circ', levelModes:{ 2:'gapFill' } }, year:'Yr 10' },
+  { cat:'data',      after:'dataOutliers',   meta:{ id:'summaryStats',name:'Summary Statistics', inputMode:'choice', lvKey:'smst', levelModes:{ 2:'gapFill' } }, year:'Yr 9–10' },
+  { cat:'data',      after:'summaryStats',   meta:{ id:'compareDisp', name:'Comparing Data Displays', inputMode:'number', lvKey:'cmdd', levelModes:{ 3:'choice', 4:'choice' } }, year:'Yr 9–10' },
+  { cat:'data',      after:'compareDisp',    meta:{ id:'bivariate',   name:'Bivariate Data', inputMode:'choice', lvKey:'bvar', levelModes:{ 3:'number', 5:'number' } }, year:'Yr 10' },
+  { cat:'prob',      after:'probCond',       meta:{ id:'probDist',    name:'Discrete Probability Distributions', inputMode:'number', lvKey:'dpd' }, year:'Yr 10' },
+  { cat:'geometry',  after:'congStatements', meta:{ id:'congUnknowns',name:'Unknowns in Congruent Triangles', inputMode:'number', lvKey:'uncg' }, year:'Yr 9–10' }
+];
+const V113_SKILL_DEFS = {
+  fdops: [
+    { title:'Level 1 — Difference of Two Squares', desc:'a² − b² = (a − b)(a + b). Square-root each term, then write one bracket with minus and one with plus.', examples:['x² − 49 → (x − 7)(x + 7)', '9x² − 4y² → (3x − 2y)(3x + 2y)'] },
+    { title:'Level 2 — HCF, then DOPS', desc:'Take out the highest common factor first. What is left in the bracket is a difference of two squares.', examples:['2x² − 18 → 2(x − 3)(x + 3)'] },
+    { title:'Level 3 — Over the Real Numbers', desc:'If the number is not a perfect square, use its square root: x² − 7 = (x − √7)(x + √7).', examples:['x² − 7 → (x − √7)(x + √7)', '4x² − 5 → (2x − √5)(2x + √5)'] } ],
+  fnmq: [
+    { title:'Level 1 — Split the Middle Term', desc:'For ax² + bx + c, find two numbers that multiply to a × c and add to b. Split the middle term with them, then factorise by grouping.', examples:['6x² + 7x + 2 → (2x + 1)(3x + 2)'] },
+    { title:'Level 2 — Choose the Method', desc:'Look for a common factor first. Then: two terms with a minus between squares, DOPS; three terms starting x², monic; three terms starting ax², non-monic; four terms, grouping.', examples:['3x² + 12x → take out the HCF', 'xy + 3x + 2y + 6 → grouping'] } ],
+  ctsq: [
+    { title:'Level 1 — Complete the Square', desc:'Halve the x number and square it. That is the number that makes a perfect square.', examples:['x² + 6x + 9 = (x + 3)²', 'x² − 10x + 25 = (x − 5)²'] },
+    { title:'Level 2 — Turning-Point Form', desc:'Complete the square, then take away the number you added: x² + bx + c = (x + b/2)² + c − (b/2)². In the form (x − h)² + k, h is the opposite sign of the number in the bracket.', examples:['x² + 6x + 5 = (x + 3)² − 4 → h = −3, k = −4'] },
+    { title:'Level 3 — Factorise by Completing the Square', desc:'Write it as (x + h)² − n, a difference of two squares, then factorise with √n.', examples:['x² + 6x + 4 = (x + 3)² − 5 = (x + 3 − √5)(x + 3 + √5)'] } ],
+  grqd: [
+    { title:'Level 1 — Turning Point', desc:'In y = a(x − h)² + k the turning point is (h, k). Watch the sign inside the bracket: (x + 3) means h = −3.', examples:['y = 2(x + 3)² − 5 → (−3, −5)'] },
+    { title:'Level 2 — x-Intercepts', desc:'Set y = 0, factorise and use the Null Factor Law.', examples:['y = x² − 2x − 8 = (x − 4)(x + 2) → x = 4 and x = −2'] },
+    { title:'Level 3 — Axis of Symmetry and Turning Point', desc:'The axis of symmetry is halfway between the x-intercepts. Substitute that x to find the y of the turning point.', examples:['y = (x − 1)(x − 5) → axis x = 3, turning point (3, −4)'] },
+    { title:'Level 4 — Match the Graph', desc:'Read the turning point and whether the parabola opens up (positive) or down (negative), then pick the equation.', examples:['turning point (2, −1), opens up → y = (x − 2)² − 1'] } ],
+  trra: [
+    { title:'Level 1 — Name the Side', desc:'The hypotenuse is opposite the right angle. The opposite side is across from θ. The adjacent side touches θ and is not the hypotenuse.', examples:['the side across from θ → opposite'] },
+    { title:'Level 2 — Write the Ratio', desc:'SOH CAH TOA: sin θ = O/H, cos θ = A/H, tan θ = O/A. Write it as a fraction in simplest form.', examples:['O = 3, A = 4, H = 5 → sin θ = 3/5, tan θ = 3/4'] },
+    { title:'Level 3 — Choose the Ratio', desc:'Name the side you know and the side you want, relative to the angle. O and H: sin. A and H: cos. O and A: tan.', examples:['know H, want O → sin'] },
+    { title:'Level 4 — Find a Side', desc:'Write the ratio with x on top, then multiply: x = 12 × sin 35°. Round to 2 decimal places.', examples:['H = 12, θ = 35°, want O → x = 12 sin 35° = 6.88'] },
+    { title:'Level 5 — Unknown on the Bottom', desc:'When x is on the bottom of the ratio, swap it with the trig value: x = 8 ÷ cos 40°. Round to 2 decimal places.', examples:['A = 8, θ = 40°, want H → x = 8 ÷ cos 40° = 10.44'] } ],
+  tran: [
+    { title:'Level 1 — Inverse Trig on the Calculator', desc:'Use sin⁻¹, cos⁻¹ or tan⁻¹ (SHIFT then sin, cos or tan) to turn a ratio back into an angle. Calculator in degrees. Round to 1 decimal place.', examples:['sin θ = 0.6 → θ = 36.9°'] },
+    { title:'Level 2 — Find an Angle', desc:'Name the two sides you know, choose the ratio, write it as a fraction, then use the inverse. Round to 1 decimal place.', examples:['O = 5, A = 8 → tan θ = 5/8 → θ = 32.0°'] },
+    { title:'Level 3 — The Unit Circle', desc:'A point on the unit circle at angle θ (anticlockwise from the positive x-axis) has coordinates (cos θ, sin θ). Round to 2 decimal places.', examples:['θ = 130° → (−0.64, 0.77)'] } ],
+  trex: [
+    { title:'Level 1 — Exact Sides', desc:'Use the exact values: sin 30° = 1/2, cos 30° = √3/2, tan 30° = √3/3, sin 45° = cos 45° = √2/2, tan 45° = 1, sin 60° = √3/2, cos 60° = 1/2, tan 60° = √3.', examples:['H = 10, θ = 60°, want O → 10 × √3/2 = 5√3'] },
+    { title:'Level 2 — Exact Angles', desc:'Write the ratio and simplify it. Match it to an exact value to name the angle: 1/2, √2/2, √3/2, √3/3, 1 or √3.', examples:['O = 4, H = 8 → sin θ = 1/2 → θ = 30°'] } ],
+  elbr: [
+    { title:'Level 1 — Elevation and Depression', desc:'Draw the right triangle. Elevation is measured UP from the horizontal, depression DOWN from the horizontal. They are alternate angles, so they are equal.', examples:['40 m from a tower, elevation 32° → height = 40 tan 32° = 24.99 m'] },
+    { title:'Level 2 — Two-Step Problems', desc:'Split the problem into two right triangles. Find the shared side in the first, then use it in the second. Only round at the end.', examples:['eye height 1.6 m, 20 m away, elevation 35° → 1.6 + 20 tan 35°'] },
+    { title:'Level 3 — True Bearings', desc:'True bearings are measured clockwise from north, with three digits. N 35° E = 035°, S 40° E = 140°, S 20° W = 200°, N 70° W = 290°. A back bearing is 180° more (or less).', examples:['S 40° E → 140°', 'back bearing of 065° → 245°'] },
+    { title:'Level 4 — Bearing Problems', desc:'Draw north, mark the bearing and make a right triangle. The east (or west) distance is d × sin of the angle from north; the north (or south) distance is d × cos.', examples:['40 km on 060° → east 40 sin 60° = 34.64 km'] } ],
+  cnpy: [
+    { title:'Level 1 — Surface Area of a Cone', desc:'SA = πr² + πrl, where l is the slant height. If you are given the perpendicular height, find l with Pythagoras first. 2 decimal places.', examples:['r = 3, l = 5 → 9π + 15π = 75.40'] },
+    { title:'Level 2 — Surface Area of a Pyramid', desc:'Add the base and every triangular face. For a square base: SA = b² + 4 × ½ × b × s, where s is the slant height of a face.', examples:['b = 6, s = 5 → 36 + 60 = 96'] },
+    { title:'Level 3 — Volume of a Cone', desc:'V = ⅓πr²h, using the perpendicular height. 2 decimal places.', examples:['r = 3, h = 4 → ⅓ × π × 9 × 4 = 37.70'] },
+    { title:'Level 4 — Volume of a Pyramid', desc:'V = ⅓ × area of the base × perpendicular height.', examples:['square base 6 by 6, h = 10 → ⅓ × 36 × 10 = 120'] },
+    { title:'Level 5 — Composite Solids', desc:'Find the volume of each part and add them. A cone on a cylinder with the same radius shares the circle. 2 decimal places.', examples:['cylinder r = 2, h = 5 plus cone h = 3 → 20π + 4π = 75.40'] } ],
+  dsmd: [
+    { title:'Level 1 — Distance between Two Points', desc:'d = √((x₂ − x₁)² + (y₂ − y₁)²). It is Pythagoras on the run and the rise. 2 decimal places unless it is exact.', examples:['(1, 2) to (4, 6) → √(9 + 16) = 5'] },
+    { title:'Level 2 — Midpoint', desc:'Average the x values and average the y values.', examples:['(2, 5) and (8, −1) → (5, 2)'] },
+    { title:'Level 3 — Endpoint from the Midpoint', desc:'The midpoint is halfway, so go the same step again: B = 2M − A for each coordinate.', examples:['A(1, 3), M(4, 5) → B(7, 7)'] },
+    { title:'Level 4 — Identify the Shape', desc:'Find the four side lengths and check the diagonals. All sides equal: rhombus (or square if the diagonals are equal). Opposite sides equal: parallelogram (or rectangle if the diagonals are equal).', examples:['sides 5, 5, 5, 5 and equal diagonals → square'] },
+    { title:'Level 5 — Point at a Given Distance', desc:'Use the distance formula with the unknown, square both sides and solve. Pick the answer that fits the condition.', examples:['(1, k) is 5 from (4, 2), k > 2 → 9 + (k − 2)² = 25 → k = 6'] } ],
+  eqln: [
+    { title:'Level 1 — Missing Coordinate', desc:'Use the gradient: rise = gradient × run. Start from the known point and move to the new x.', examples:['through (2, 5), gradient 3, point (4, k) → k = 5 + 3 × 2 = 11'] },
+    { title:'Level 2 — Line through Two Points', desc:'Find m = rise ÷ run, then substitute one point into y = mx + c to find c.', examples:['(1, 5) and (3, 9) → m = 2, c = 3'] },
+    { title:'Level 3 — From a Graph', desc:'c is where the line crosses the y-axis. m is rise ÷ run between two grid points on the line.', examples:['crosses at (0, −1), up 2 for 1 across → y = 2x − 1'] },
+    { title:'Level 4 — Gradient from the Intercepts', desc:'The line goes through (a, 0) and (0, b), so m = (b − 0)/(0 − a) = −b/a. Simplest form.', examples:['x-intercept 4, y-intercept 6 → m = −3/2'] } ],
+  pplp: [
+    { title:'Level 1 — Parallel, Perpendicular or Neither?', desc:'Write each line as y = mx + c. Equal gradients: parallel. Gradients multiplying to −1: perpendicular.', examples:['y = 2x + 1 and y = −½x + 3 → perpendicular'] },
+    { title:'Level 2 — Perpendicular Gradient', desc:'Flip the gradient and change its sign: the negative reciprocal. 3 becomes −1/3, and −2/5 becomes 5/2.', examples:['m = 3 → −1/3', 'm = −2/5 → 5/2'] },
+    { title:'Level 3 — Equation of a Parallel Line', desc:'Keep the same gradient, then substitute the point to find the new c.', examples:['parallel to y = 2x + 1 through (3, 4) → y = 2x − 2'] },
+    { title:'Level 4 — Equation of a Perpendicular Line', desc:'Use the negative reciprocal gradient, then substitute the point to find c.', examples:['perpendicular to y = ½x + 3 through (1, 5) → y = −2x + 7'] } ],
+  gsim: [
+    { title:'Level 1 — One, None or Infinitely Many?', desc:'Different gradients cross once. Same gradient, different intercept: parallel, no solution. The same line: infinitely many.', examples:['y = 2x + 1 and 4x − 2y = 6 → parallel, none'] },
+    { title:'Level 2 — Are the Lines Concurrent?', desc:'Solve two of the lines simultaneously, then test the point in the third. If it works, all three meet at one point.', examples:['meet at (2, 3), and 3 = 2 + 1 ✓ → concurrent'] },
+    { title:'Level 3 — Area of a Triangle on the Plane', desc:'Use the horizontal or vertical side as the base. The height is the straight distance from that side to the third vertex. A = ½ × base × height.', examples:['(1, 1), (7, 1), (4, 5) → ½ × 6 × 4 = 12'] } ],
+  circ: [
+    { title:'Level 1 — Inside, On or Outside?', desc:'Substitute the point into the left side of (x − h)² + (y − k)² = r². Less than r²: inside. Equal: on. More: outside.', examples:['x² + y² = 25, point (3, 4) → 9 + 16 = 25 → on'] },
+    { title:'Level 2 — Centre and Radius', desc:'(x − h)² + (y − k)² = r² has centre (h, k) and radius r. Change the signs in the brackets, and square-root the right side.', examples:['(x + 2)² + (y − 3)² = 16 → centre (−2, 3), radius 4'] },
+    { title:'Level 3 — Write the Equation', desc:'Put the centre in with the opposite signs and square the radius.', examples:['centre (1, −4), radius 3 → (x − 1)² + (y + 4)² = 9'] } ],
+  smst: [
+    { title:'Level 1 — Best Measure of Centre', desc:'Mean: numerical data with no outliers. Median: when there is an outlier or the data is skewed. Mode: categorical data, or the most common value.', examples:['house prices with one mansion → median'] },
+    { title:'Level 2 — Five-Number Summary', desc:'Order the data. Minimum, Q1 (median of the lower half), median, Q3 (median of the upper half), maximum. With an odd number of values, leave the median out of both halves.', examples:['2, 4, 5, 7, 9, 10, 12 → 2, 4, 7, 10, 12'] } ],
+  cmdd: [
+    { title:'Level 1 — Back-to-Back Stem Plots', desc:'The stem is in the middle. Leaves to the right read normally; leaves to the left read outwards from the stem (5 | 3 on the left is 35).', examples:['left 7 | 4 → 47'] },
+    { title:'Level 2 — Percentage Segmented Bar Charts', desc:'Each bar is 100%. The size of a segment is the top reading minus the bottom reading.', examples:['segment from 30% to 75% → 45%'] },
+    { title:'Level 3 — Choose the Display', desc:'One categorical variable: column graph. Lots of numerical data: histogram. Two groups of numerical data: back-to-back stem plot or parallel box plots. Two numerical variables: scatterplot.', examples:['height and arm span → scatterplot'] },
+    { title:'Level 4 — Parallel Box Plots', desc:'Compare the medians (centre), the IQRs and ranges (spread) and the shape. Read each value off the common scale.', examples:['median A 42, median B 35 → A higher'] } ],
+  bvar: [
+    { title:'Level 1 — Explanatory or Response?', desc:'The explanatory variable is the one that might explain or cause the change. The response variable responds to it.', examples:['hours studied and test score → hours studied is explanatory'] },
+    { title:'Level 2 — Strength, Direction and Form', desc:'Direction: positive (up to the right) or negative. Form: linear or not. Strength: how close the points are to a line (strong, moderate, weak, none).', examples:['points close to a line going up → strong positive linear'] },
+    { title:'Level 3 — Use the Line of Good Fit', desc:'Substitute the value into the equation of the line to predict the other variable.', examples:['score = 42 + 6.5 × hours, 5 hours → 74.5'] },
+    { title:'Level 4 — Interpolation or Extrapolation?', desc:'Inside the range of the data: interpolation (more reliable). Outside the range: extrapolation (less reliable).', examples:['data from ages 2 to 10, predict age 15 → extrapolation'] },
+    { title:'Level 5 — Two-Way Percentage Tables', desc:'Find the percentage within a column (or row) total: count ÷ column total × 100. Round to 1 decimal place.', examples:['12 of the 40 walkers are Year 7 → 30%'] } ],
+  dpd: [
+    { title:'Level 1 — Read the Table', desc:'Add the probabilities of every value that fits. "At least 2" means 2 or more.', examples:['P(X ≥ 2) = 0.3 + 0.2 + 0.1 = 0.6'] },
+    { title:'Level 2 — Missing Probability', desc:'The probabilities in a distribution always add to 1. Subtract the ones you know from 1.', examples:['0.2, 0.35, ?, 0.15 → 0.3'] },
+    { title:'Level 3 — Build from Data', desc:'Probability (relative frequency) = frequency ÷ total number of results. Give it as a decimal.', examples:['7 out of 20 → 0.35'] },
+    { title:'Level 4 — Expected Value', desc:'E(X) = sum of each value × its probability.', examples:['0 × 0.2 + 1 × 0.5 + 2 × 0.3 = 1.1'] } ],
+  uncg: [
+    { title:'Level 1 — Equations from Congruent Triangles', desc:'Use the letter order to match the parts. Matching sides and angles are equal, so write an equation and solve it.', examples:['△ABC ≅ △PQR, AB = 2x + 3, PQ = 15 → x = 6'] },
+    { title:'Level 2 — Isosceles Triangles', desc:'The angles opposite the equal sides are equal, and the angle sum is 180°.', examples:['AB = AC, ∠A = 40°, ∠B = (3x + 4)° → 3x + 4 = 70 → x = 22'] } ]
+};
+
+/* placeholder Lion ceilings (house formula [L/3, 2L/3, L, 1.5L − 1]) */
+const V113_LION = {
+  algExpand:{ 6:6 }, algFactorMonic:{ 4:6, 5:8, 6:5, 7:5 }, eqWord:{ 3:3 }, rearrange:{ 4:5 }, ineqLinear:{ 5:6 },
+  simEq:{ 6:3, 7:8 }, measSACyl:{ 6:3 }, measVolUnits:{ 8:5 }, quadSolve:{ 6:3, 7:5 }, combine:{ 6:6 },
+  probTwoWay:{ 6:6 }, probTree:{ 7:3 }, quadProps:{ 3:5 }, congruSimilar:{ 7:5 },
+  factorDops:{ 1:8, 2:6, 3:8 }, factorNonMonic:{ 1:4, 2:9 }, completeSq:{ 1:9, 2:5, 3:5 }, graphQuad:{ 1:9, 2:6, 3:5, 4:8 },
+  trigRatios:{ 1:14, 2:8, 3:10, 4:5, 5:4 }, trigAngles:{ 1:9, 2:5, 3:5 }, trigExactTri:{ 1:6, 2:6 }, trigBearings:{ 1:4, 2:3, 3:9, 4:4 },
+  conePyramid:{ 1:3, 2:3, 3:4, 4:4, 5:3 }, distMid:{ 1:6, 2:9, 3:8, 4:4, 5:4 }, lineEqn:{ 1:6, 2:4, 3:6, 4:6 },
+  parPerp:{ 1:8, 2:10, 3:5, 4:4 }, simGeom:{ 1:6, 2:4, 3:5 }, circleGraph:{ 1:7, 2:8, 3:9 },
+  summaryStats:{ 1:9, 2:4 }, compareDisp:{ 1:6, 2:9, 3:10, 4:8 }, bivariate:{ 1:10, 2:9, 3:7, 4:12, 5:5 },
+  probDist:{ 1:8, 2:10, 3:8, 4:5 }, congUnknowns:{ 1:7, 2:6 }
+};
+
+(function v113Register(){
+  const keyOf = {}; const keyCount = {};
+  for (const ck in CATS) CATS[ck].skills.forEach(function(s){ keyOf[s.id] = s.lvKey; keyCount[s.lvKey] = (keyCount[s.lvKey] || 0) + 1; });
+  Object.keys(V113_APPEND).forEach(function(sid){
+    const key = keyOf[sid], defs = LEVEL_DEFS[key], add = V113_APPEND_DEFS[sid];
+    const lvs = Object.keys(V113_APPEND[sid]).map(Number), first = Math.min.apply(null, lvs);
+    const visible = LEVEL_ORDER[key] ? LEVEL_ORDER[key].length : defs.length;
+    if (!defs || !add || add.length !== lvs.length || keyCount[key] !== 1 || visible !== first - 1 || defs.length !== first - 1) throw new Error('v113: cannot append to ' + sid);
+    add.forEach(function(d){ defs.push(d); });
+    const meta = findSkillMeta(sid);
+    meta.levelModes = Object.assign({}, meta.levelModes || {}, V113_APPEND[sid]);
+    if (LEVEL_ORDER[key]) lvs.forEach(function(lv){ LEVEL_ORDER[key].push(lv); });
+    if (RECALL_SKILLS.indexOf(sid) >= 0) METHOD_LEVEL_OVERRIDE[sid] = (METHOD_LEVEL_OVERRIDE[sid] || []).concat(lvs);
+  });
+  V113_SKILLS.forEach(function(n){
+    if (V113_PRE_KEYS.indexOf(n.meta.lvKey) >= 0 || keyOf[n.meta.id]) throw new Error('v113: key or id already used ' + n.meta.lvKey);
+    LEVEL_DEFS[n.meta.lvKey] = V113_SKILL_DEFS[n.meta.lvKey];
+    const list = CATS[n.cat].skills;
+    const at = list.findIndex(function(s){ return s.id === n.after; }) + 1;
+    if (at < 1) throw new Error('v113: no anchor for ' + n.meta.id);
+    list.splice(at, 0, n.meta);
+    keyOf[n.meta.id] = n.meta.lvKey;
+    SKILL_YEAR[n.meta.id] = n.year;
+  });
+  Object.keys(V113_LION).forEach(function(sid){
+    const isNew = V113_SKILLS.some(function(n){ return n.meta.id === sid; });
+    if (isNew) METHOD_BAND_CEIL[sid] = Object.keys(V113_LION[sid]).map(function(lv){ return V113_LION[sid][lv]; });
+    /* appended levels: extend an existing per-level ceiling list so it still covers every level (the bands come from BAND_OVERRIDE either way) */
+    else if (Array.isArray(METHOD_BAND_CEIL[sid])) Object.keys(V113_LION[sid]).map(Number).sort(function(x, y){ return x - y; }).forEach(function(lv){ if (METHOD_BAND_CEIL[sid].length === lv - 1) METHOD_BAND_CEIL[sid].push(V113_LION[sid][lv]); });
+    Object.keys(V113_LION[sid]).forEach(function(lv){
+      const L = V113_LION[sid][lv];
+      BAND_OVERRIDE[sid + '_L' + lv] = [Math.round(L / 3), Math.round(2 * L / 3), L, Math.round(1.5 * L) - 1];
+    });
+  });
+  /* the slow levels: a Practice recommendation, never blocking */
+  Object.assign(LEVEL_REC, { elbr:{ 2:'practice', 4:'practice' }, cnpy:{ 1:'practice', 2:'practice', 5:'practice' }, fnmq:{ 1:'practice' } });
+  ['afm', 'simq'].forEach(function(k){ LEVEL_REC[k] = Object.assign({}, LEVEL_REC[k] || {}); });
+  LEVEL_REC.simq[6] = 'practice';
+})();
+
+function isV113Skill(s){ return V113_SKILLS.some(function(n){ return n.meta.id === s; }); }
+function v113Mode(){ const m = V113_APPEND[skill]; return (m && m[level]) || null; }
+function isV113Level(){ return isV113Skill(skill) || !!v113Mode(); }
+
+/* input modes, keypad keys and squared brackets come in through wrappers (the originals are untouched) */
+const v113GetInputMode = getInputMode;
+getInputMode = function(){ return (skillMeta && v113Mode()) || v113GetInputMode.apply(this, arguments); };
+const v113NeedsNegOld = v107NeedsNeg, v113NeedsDotOld = v109NeedsDot;
+v107NeedsNeg = function(s){ return v113NeedsNegOld(s) || isV113Skill(s) || !!(V113_APPEND[s] && V113_APPEND[s][level]); };
+v109NeedsDot = function(s){ return v113NeedsDotOld(s) || isV113Skill(s) || !!(V113_APPEND[s] && V113_APPEND[s][level]); };
+const v113ParseFactored = parseFactored;
+parseFactored = function(str){
+  /* (x + 3)² and (x + 3)^2 mean (x + 3)(x + 3) */
+  const s = String(str).replace(/\(([^()]*)\)\s*(?:\^\s*2|²)/g, '($1)($1)');
+  const p = v113ParseFactored(s);
+  /* v113 "common factor first": the number out the front must be the full HCF, and the rest fully factorised */
+  if (p && typeof qData !== 'undefined' && qData.v113Full) {
+    let k = 1; const rest = [];
+    p.factors.forEach(function(f){ const ks = Object.keys(f); if (ks.length === 1 && ks[0] === '') k *= f['']; else rest.push(f); });
+    if (k !== qData.v113Full || rest.length < 2) return { factors: [p.product], product: p.product };
+    return { factors: rest, product: p.product };
+  }
+  return p;
+};
+
+/* ── shared helpers ─────────────────────────────────────────────────── */
+function v113Fx(x, dp){ const v = Math.round(x * Math.pow(10, dp)) / Math.pow(10, dp); return (v < 0 ? '−' : '') + Math.abs(v).toFixed(dp); }
+function v113Nm(x){ const v = Math.round(x * 10000) / 10000; return (v < 0 ? '−' : '') + String(Math.abs(v)); }
+function v113Pick(a){ return a[ri(a.length)]; }
+function v113Num(ans, dp, work){ qData.ans = ans; qData.ansDisplay = dp == null ? v113Nm(ans) : v113Fx(ans, dp); qData.ansTol = dp == null ? 0.0001 : (dp === 0 ? 0.51 : 0.51 * Math.pow(10, -dp)); qData.workSteps = work; }
+function v113Frac(n, d, work){ if (d < 0) { n = -n; d = -d; } const s = simplify(n, d); qData.ansNum = s[0]; qData.ansDen = s[1]; qData.workSteps = work; }
+function v113Q(el, label, body, size){ el.style.fontSize = size || '1.3rem'; el.innerHTML = '<div style="' + A_LBL + '">' + label + '</div><div style="font-weight:900;margin:6px 0;">' + body + '</div>'; }
+function v113Choice(el, label, body, opts, right, fixed, work){
+  qData.workSteps = work;
+  el.style.fontSize = '1.25rem';
+  return decSetChoice(el, '<div style="' + A_LBL + '">' + label + '</div>' + (body ? '<div style="font-size:1.6rem;font-weight:900;margin:8px 0;">' + body + '</div>' : ''), opts.map(v107Opt), v107Opt(right), fixed);
+}
+/* a + b + c ... from [[coef, 'x²'], [coef, '']] with proper signs; html uses −, ascii uses - and ^2 */
+function v113Expr(terms, ascii){
+  let s = '';
+  terms.forEach(function(t){
+    const c = t[0], v = t[1]; if (!c) return;
+    const mag = Math.abs(c), body = (mag === 1 && v ? '' : String(mag)) + (ascii ? v.replace('²', '^2') : v);
+    if (!s) s = (c < 0 ? (ascii ? '-' : '−') : '') + body;
+    else s += (c < 0 ? (ascii ? '-' : ' − ') : (ascii ? '+' : ' + ')) + body;
+  });
+  return s || '0';
+}
+function v113Lin(a, b, v){ return v113Expr([[a, v || 'x'], [b, '']]); }
+function v113Br(v, k){ return '(' + v + (k < 0 ? ' − ' + (-k) : ' + ' + k) + ')'; }
+function v113Factored(target, kind, text){ qData.factorTarget = parsePoly(target); qData.factorKind = kind || 'monic'; qData.factorAnsText = text; }
+
+function genV113Level(el){
+  qData.v113 = {};
+  const f = {
+    algExpand: v113ExpandFrac, algFactorMonic: v113FactorMore, eqWord: v113RateWords, rearrange: v113LiteralBoth,
+    ineqLinear: v113IneqBoth, simEq: v113SimEq, factorDops: v113Dops, factorNonMonic: v113NonMonic,
+    measSACyl: v113OpenCyl, measVolUnits: v113BigSmall, conePyramid: v113ConePyr,
+    trigRatios: v113TrigRatios, trigAngles: v113TrigAngles, trigExactTri: v113TrigExact, trigBearings: v113Bearings,
+    distMid: v113DistMid, lineEqn: v113LineEqn, parPerp: v113ParPerp, simGeom: v113SimGeom, circleGraph: v113Circle,
+    completeSq: v113CompSq, quadSolve: v113QuadMore, graphQuad: v113GraphQuad, combine: v113ImageRule,
+    probTwoWay: v113ProbTable, probTree: v113ThreeStep, summaryStats: v113Summary, compareDisp: v113Displays,
+    bivariate: v113Bivariate, probDist: v113ProbDist, congUnknowns: v113CongUnknowns, quadProps: v113QuadEq, congruSimilar: v113Altitude
+  }[skill];
+  return f(el);
+}
+
+/* ═══ Topic 3: Algebra and Equations ═══════════════════════════════════ */
+function v113ExpandFrac(el){
+  const v = v113Pick(['x', 'a', 'm', 'y']);
+  const one = function(){ const q = v113Pick([2, 3, 4, 5]), p = v113Pick([1, 1, 2, 3]) , pp = gcd(p, q) === 1 ? p : 1;
+    const a = q * rr(1, 4), b = q * nzrand(-5, 5); return { p: pp, q: q, a: a, b: b, X: pp * a / q, C: pp * b / q }; };
+  let A, B, X, C, g = 0;
+  do { A = one(); B = Math.random() < 0.5 ? one() : null; if (B && Math.random() < 0.4) { B.p = -B.p; B.X = -B.X; B.C = -B.C; }
+       X = A.X + (B ? B.X : 0); C = A.C + (B ? B.C : 0); g++; } while ((X === 0 || C === 0) && g < 200);
+  const show = function(T, first){ const neg = T.p < 0;
+    return (first ? '' : (neg ? ' − ' : ' + ')) + (Math.abs(T.p) === 1 && T.q === 1 ? '' : fracHTML(Math.abs(T.p), T.q)) + '(' + v113Lin(T.a, T.b, v) + ')'; };
+  qData.alg = { slots: [{ coeff: X, varLabel: v }, { coeff: C, varLabel: '' }] };
+  qData.v113 = { v: v, A: A, B: B };
+  qData.workSteps = 'Multiply each term by the fraction in front' + (B ? ', expand both brackets, then collect like terms' : '') + '.<br>'
+    + (B ? v113Lin(A.X, A.C, v) + ' ' + (B.X < 0 ? '−' : '+') + ' ' + v113Lin(Math.abs(B.X), B.X < 0 ? -B.C : B.C, v) + ' = ' : '') + '<b>' + v113Lin(X, C, v) + '</b>';
+  el.style.fontSize = '2rem';
+  el.innerHTML = '<div style="' + A_LBL + '">Expand and simplify.</div>' + show(A, true) + (B ? show(B, false) : '');
+}
+function v113FactorMore(el){
+  if (level === 4) {
+    const L = v113Pick([['x', 'y'], ['a', 'b'], ['m', 'n']]);
+    let p, q; do { p = nzrand(-8, 8); q = nzrand(-8, 8); } while (p + q === 0);
+    const tgt = [[1, L[0] + '²'], [p + q, L[0] + L[1]], [p * q, L[1] + '²']];
+    const br = function(k){ return '(' + L[0] + (k < 0 ? ' − ' : ' + ') + (Math.abs(k) === 1 ? '' : Math.abs(k)) + L[1] + ')'; };
+    v113Factored(v113Expr(tgt, true), 'monic', br(p) + br(q));
+    qData.v113 = { L: L, p: p, q: q };
+    qData.workSteps = 'Two numbers that multiply to ' + sgnNum(p * q) + ' and add to ' + sgnNum(p + q) + ': ' + sgnNum(p) + ' and ' + sgnNum(q) + '.<br>Answer: <b>' + br(p) + br(q) + '</b>';
+    return v113Q(el, 'Factorise.', v113Expr(tgt), '2rem');
+  }
+  if (level === 5) {
+    const b = v113Pick([1, 3, 5, 7, 9, 11, 13]) * v113Pick([1, -1]);
+    const c = '<span style="white-space:nowrap">' + fracHTML(b * b, 4) + '</span>';
+    const half = function(n, d, s){ return '(x ' + (s < 0 ? '−' : '+') + ' ' + fracHTML(n, d) + ')²'; };
+    const right = half(Math.abs(b), 2, b);
+    const opts = [right, half(Math.abs(b), 2, -b), half(Math.abs(b), 4, b), '(x ' + (b < 0 ? '−' : '+') + ' ' + Math.abs(b) + ')²'];
+    qData.v113 = { b: b };
+    return v113Choice(el, 'Factorise.', 'x² ' + (b < 0 ? '−' : '+') + ' ' + (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'x + ' + c, opts, right, false,
+      'Half of ' + sgnNum(b) + ' is ' + sgnNum(b) + '/2, and (' + Math.abs(b) + '/2)² = ' + (b * b) + '/4, the last term.<br>So it is a perfect square: <b>(x ' + (b < 0 ? '−' : '+') + ' ' + Math.abs(b) + '/2)²</b>.');
+  }
+  if (level === 6) {
+    const U = v113Pick([['x', 'y', 1], ['x', 'y', -1], ['a', 'b', 1], ['a', 'b', -1], ['m', 'n', 1]]);
+    const k = nzrand(-9, 9), u = '(' + U[0] + (U[2] < 0 ? ' − ' : ' + ') + U[1] + ')';
+    const inner = U[0] + (U[2] < 0 ? '-' : '+') + U[1] + (k < 0 ? '-' + (-k) : '+' + k);
+    const prod = multiplyPoly(parsePoly(inner), parsePoly(inner));
+    qData.factorTarget = prod; qData.factorKind = 'monic';
+    const ans = '(' + U[0] + (U[2] < 0 ? ' − ' : ' + ') + U[1] + (k < 0 ? ' − ' + (-k) : ' + ' + k) + ')²';
+    qData.factorAnsText = ans; qData.v113 = { U: U, k: k };
+    qData.workSteps = 'Let a = ' + u + '. Then it is a² ' + (k < 0 ? '−' : '+') + ' ' + Math.abs(2 * k) + 'a + ' + (k * k) + ' = (a ' + (k < 0 ? '−' : '+') + ' ' + Math.abs(k) + ')².<br>Put the bracket back: <b>' + ans + '</b>';
+    return v113Q(el, 'Factorise. (Type a squared bracket as (…)^2 or write it twice.)', u + '² ' + (k < 0 ? '−' : '+') + ' ' + Math.abs(2 * k) + u + ' + ' + (k * k), '1.7rem');
+  }
+  const K = rr(2, 5); let p, q; do { p = nzrand(-7, 7); q = nzrand(-7, 7); } while (p + q === 0);
+  const tgt = [[K, 'x²'], [K * (p + q), 'x'], [K * p * q, '']];
+  v113Factored(v113Expr(tgt, true), 'monic', K + v113Br('x', p) + v113Br('x', q));
+  qData.v113Full = K; qData.v113 = { K: K, p: p, q: q };
+  qData.workSteps = 'Take out the HCF ' + K + ': ' + K + '(' + v113Expr([[1, 'x²'], [p + q, 'x'], [p * q, '']]) + ').<br>Then ' + sgnNum(p) + ' × ' + sgnNum(q) + ' = ' + sgnNum(p * q) + ' and ' + sgnNum(p) + ' + ' + sgnNum(q) + ' = ' + sgnNum(p + q) + '.<br>Answer: <b>' + qData.factorAnsText + '</b>';
+  return v113Q(el, 'Factorise fully.', v113Expr(tgt), '2rem');
+}
+function v113Dops(el){
+  if (level === 3) {
+    const m = v113Pick([1, 1, 2, 3]), n = v113Pick([2, 3, 5, 6, 7, 10, 11, 13, 15, 17]);
+    const t = (m === 1 ? '' : m) + 'x', sq = m * m;
+    const right = '(' + t + ' − √' + n + ')(' + t + ' + √' + n + ')';
+    const opts = [right, '(' + t + ' − ' + n + ')(' + t + ' + ' + n + ')', '(' + t + ' − √' + n + ')²', '(' + t + ' + √' + n + ')²'];
+    qData.v113 = { m: m, n: n };
+    return v113Choice(el, 'Factorise over the real numbers.', (sq === 1 ? '' : sq) + 'x² − ' + n, opts, right, false,
+      (sq === 1 ? 'x²' : sq + 'x²') + ' = (' + t + ')² and ' + n + ' = (√' + n + ')².<br>So a² − b² = (a − b)(a + b): <b>' + right + '</b>');
+  }
+  const two = Math.random() < 0.35, m = rr(1, 5), c = rr(1, 9), K = level === 2 ? rr(2, 5) : 1;
+  const y = two ? 'y' : '';
+  if (gcd(m, c) !== 1) return v113Dops(el);
+  const tgt = [[K * m * m, 'x²'], [-K * c * c, two ? 'y²' : '']];
+  const tm = (m === 1 ? '' : m) + 'x', tc = (c === 1 && two ? '' : c) + y;
+  const ans = (K > 1 ? K : '') + '(' + tm + ' − ' + tc + ')(' + tm + ' + ' + tc + ')';
+  v113Factored(v113Expr(tgt, true), 'monic', ans);
+  if (K > 1) qData.v113Full = K;
+  qData.v113 = { m: m, c: c, K: K, two: two };
+  qData.workSteps = (K > 1 ? 'Take out ' + K + ': ' + K + '(' + v113Expr([[m * m, 'x²'], [-c * c, two ? 'y²' : '']]) + ').<br>' : '')
+    + '(' + tm + ')² − (' + tc + ')², a difference of two squares.<br>Answer: <b>' + ans + '</b>';
+  return v113Q(el, level === 2 ? 'Factorise fully.' : 'Factorise.', v113Expr(tgt), '2rem');
+}
+function v113RateWords(el){
+  if (Math.random() < 0.6) {
+    let a, b, t1, t2, D, T, g = 0;
+    do { a = rr(3, 6); b = rr(9, 20); t1 = rr(1, 8) / 4; t2 = rr(2, 12) / 4; D = a * t1 + b * t2; T = t1 + t2; g++; } while ((D !== Math.round(D) || a === b) && g < 400);
+    const who = v113Pick(['Luisa', 'Kai', 'Priya', 'Tom', 'Mei']), ans = a * t1;
+    qData.v113 = { t: 0, a: a, b: b, D: D, T: T };
+    v113Num(ans, null, 'Let x km be walked. Then ' + (D) + ' − x km is cycled.<br>Time: x/' + a + ' + (' + D + ' − x)/' + b + ' = ' + T + '.<br>Multiply by ' + (a * b) + ': ' + b + 'x + ' + a + '(' + D + ' − x) = ' + (T * a * b) + ' → ' + (b - a) + 'x = ' + (T * a * b - a * D) + ' → x = <b>' + v113Nm(ans) + '</b> km.');
+    return v105Story(el, who + ' travels ' + D + ' km in ' + T + ' hours. ' + who + ' walks part of the way at ' + a + ' km/h and cycles the rest at ' + b + ' km/h. How many kilometres did ' + who + ' walk?');
+  }
+  let a, b, t, D, g = 0;
+  do { a = rr(6, 12) * 10; b = rr(6, 12) * 10; t = rr(2, 8) / 2; D = (a + b) * t; g++; } while (a === b && g < 50);
+  qData.v113 = { t: 1, a: a, b: b, D: D };
+  v113Num(t, null, 'After t hours they have covered ' + a + 't + ' + b + 't = ' + (a + b) + 't km between them.<br>' + (a + b) + 't = ' + D + ' → t = <b>' + v113Nm(t) + '</b> hours.');
+  return v105Story(el, 'Two trains start ' + D + ' km apart and travel towards each other, one at ' + a + ' km/h and the other at ' + b + ' km/h. After how many hours do they meet?');
+}
+function v113LiteralBoth(el){
+  const L = v113Pick([['a', 'b'], ['m', 'n'], ['p', 'q'], ['c', 'd']]), A = L[0], B = L[1];
+  const fr = function(n, d){ return '<span style="display:inline-block;text-align:center;vertical-align:middle;"><span style="display:block;border-bottom:2px solid currentColor;padding:0 4px;">' + n + '</span><span style="display:block;padding:0 4px;">' + d + '</span></span>'; };
+  const T = [
+    { eq: A + 'x − ' + B + ' = ' + B + 'x + ' + A, n: A + ' + ' + B, d: A + ' − ' + B, wrong: [[A + ' − ' + B, A + ' + ' + B], [A + ' + ' + B, B + ' − ' + A], [A + B, A + ' − ' + B]],
+      work: A + 'x − ' + B + 'x = ' + A + ' + ' + B + ' → x(' + A + ' − ' + B + ') = ' + A + ' + ' + B },
+    { eq: A + 'x + ' + B + ' = ' + B + 'x + ' + A + '²', n: A + '² − ' + B, d: A + ' − ' + B, wrong: [[A + '² + ' + B, A + ' − ' + B], [A + '² − ' + B, A + ' + ' + B], [A + ' − ' + B, A + '² − ' + B]],
+      work: A + 'x − ' + B + 'x = ' + A + '² − ' + B + ' → x(' + A + ' − ' + B + ') = ' + A + '² − ' + B },
+    { eq: A + '(x + ' + B + ') = ' + B + 'x', n: A + B, d: B + ' − ' + A, wrong: [[A + B, A + ' − ' + B], [B, B + ' − ' + A], [A + B, A + ' + ' + B]],
+      work: A + 'x + ' + A + B + ' = ' + B + 'x → ' + A + B + ' = ' + B + 'x − ' + A + 'x → ' + A + B + ' = x(' + B + ' − ' + A + ')' },
+    { eq: A + 'x = ' + B + '(x + 1)', n: B, d: A + ' − ' + B, wrong: [[B, A + ' + ' + B], [A, A + ' − ' + B], [B, B + ' − ' + A]],
+      work: A + 'x = ' + B + 'x + ' + B + ' → ' + A + 'x − ' + B + 'x = ' + B + ' → x(' + A + ' − ' + B + ') = ' + B }
+  ], t = ri(T.length), Q = T[t];
+  const right = 'x = ' + fr(Q.n, Q.d);
+  qData.v113 = { t: t, L: L };
+  return v113Choice(el, 'Solve for x.', Q.eq, [right].concat(Q.wrong.map(function(w){ return 'x = ' + fr(w[0], w[1]); })), right, false,
+    Q.work + ' → <b>x = (' + Q.n + ')/(' + Q.d + ')</b>');
+}
+function v113IneqBoth(el){
+  let a, b, c, d, g = 0;
+  do { a = nzrand(-6, 8); c = nzrand(-6, 8); b = rr(-20, 20); d = rr(-20, 20); g++; } while ((a === c || Math.abs(a - c) > 6 || (d - b) % (a - c) !== 0 && Math.random() < 0.7) && g < 400);
+  const op = v113Pick(INEQ_OPS);
+  const lhs = v113Lin(a, b), rhs = v113Lin(c, d), k = a - c, flip = k < 0, fop = flip ? ineqFlip(op) : op;
+  ineqStore(fop, d - b, k);
+  qData.v113 = { a: a, b: b, c: c, d: d, op: op };
+  qData.workSteps = 'Move the x terms left and the numbers right: ' + sgnNum(k) + 'x ' + ineqOpHTML(op) + ' ' + sgnNum(d - b) + '.<br>'
+    + 'Divide by ' + sgnNum(k) + (flip ? ' (negative, so flip the sign)' : '') + ': <b>' + qData.ansDisplayHTML + '</b>';
+  el.style.fontSize = '2rem';
+  el.innerHTML = '<div style="' + A_LBL + '">Solve the inequality.</div>' + lhs + ' ' + ineqOpHTML(op) + ' ' + rhs;
+}
+function v113SimEq(el){
+  let x, y; do { x = rr(-5, 8); y = rr(-5, 8); } while (x === y || (x === 0 && y === 0));
+  if (level === 7) {
+    let m1, m2, c1, c2, g = 0;
+    do { x = rr(-3, 3); y = rr(-3, 3); m1 = v113Pick([-2, -1, -0.5, 0.5, 1, 2, 3]); m2 = v113Pick([-3, -2, -1, -0.5, 0.5, 1, 2]); c1 = y - m1 * x; c2 = y - m2 * x; g++; }
+    while ((m1 === m2 || Math.abs(m1 - m2) < 1 || Math.abs(c1) > 4 || Math.abs(c2) > 4 || c1 !== Math.round(c1) || c2 !== Math.round(c2)) && g < 500);
+    const ln = function(m, c){ const lo = Math.max(-5, m > 0 ? (-5 - c) / m : (5 - c) / m), hi = Math.min(5, m > 0 ? (5 - c) / m : (-5 - c) / m);
+      return cgLine(lo, m * lo + c, hi, m * hi + c); };
+    const eq = function(m, c){ return 'y = ' + (m === 0.5 ? '½x' : m === -0.5 ? '−½x' : m === 1 ? 'x' : m === -1 ? '−x' : sgnNum(m) + 'x') + (c ? (c < 0 ? ' − ' + (-c) : ' + ' + c) : ''); };
+    qData.v113 = { m1: m1, c1: c1, m2: m2, c2: c2, x: x, y: y };
+    v107Gap(['x = ', 0, '&nbsp;&nbsp;&nbsp;y = ', 1], [x, y], 'Type x, then y.', 'x = ' + sgnNum(x) + ', y = ' + sgnNum(y),
+      'The lines cross at (' + sgnNum(x) + ', ' + sgnNum(y) + ').<br>Check: ' + eq(m1, c1) + ' and ' + eq(m2, c2) + ' both give y = ' + sgnNum(y) + ' when x = ' + sgnNum(x) + '.<br>Answer: <b>x = ' + sgnNum(x) + ', y = ' + sgnNum(y) + '</b>');
+    el.style.fontSize = '1.1rem';
+    el.innerHTML = '<div style="' + A_LBL + '">Use the graph to solve ' + eq(m1, c1) + ' and ' + eq(m2, c2) + ' simultaneously.</div>' + cgSvg(ln(m1, c1) + ln(m2, c2).replace('var(--accent)', 'var(--green)'));
+    return;
+  }
+  let a1, b1, a2, b2, g = 0;
+  do { a1 = nzrand(-5, 6); b1 = nzrand(-5, 6); a2 = nzrand(-5, 6); b2 = nzrand(-5, 6); g++; }
+  while ((a1 * b2 - a2 * b1 === 0 || Math.abs(a1) === Math.abs(a2) || Math.abs(b1) === Math.abs(b2) || (Math.abs(a1) === 1 && Math.abs(b1) === 1)) && g < 500);
+  const c1 = a1 * x + b1 * y, c2 = a2 * x + b2 * y;
+  qData.v113 = { a1: a1, b1: b1, c1: c1, a2: a2, b2: b2, c2: c2 };
+  const L = Math.abs(a1 * a2) / gcd(Math.abs(a1), Math.abs(a2));
+  v107Gap(['x = ', 0, '&nbsp;&nbsp;&nbsp;y = ', 1], [x, y], 'Type x, then y.', 'x = ' + sgnNum(x) + ', y = ' + sgnNum(y),
+    'Make the x numbers both ' + L + ': multiply the first equation by ' + (L / Math.abs(a1)) + ' and the second by ' + (L / Math.abs(a2)) + '.<br>'
+    + (a1 * a2 > 0 ? 'Subtract' : 'Add') + ' to eliminate x, solve for y = ' + sgnNum(y) + ', then substitute back: x = ' + sgnNum(x) + '.<br>Answer: <b>x = ' + sgnNum(x) + ', y = ' + sgnNum(y) + '</b>');
+  el.style.fontSize = '1.6rem';
+  el.innerHTML = '<div style="' + A_LBL + '">Solve simultaneously by elimination.</div>' + v107Lin2(a1, b1, c1) + '<br>' + v107Lin2(a2, b2, c2);
+}
+function v113NonMonic(el){
+  if (level === 2) {
+    const kinds = ['Take out the HCF', 'Difference of two squares', 'Monic trinomial', 'Non-monic trinomial', 'Grouping (four terms)'];
+    const k = ri(5); let e, why;
+    if (k === 0) { const K = rr(2, 6), a = rr(1, 4), b = nzrand(-9, 9); e = v113Expr([[K * a, 'x²'], [K * b, 'x']]); why = 'every term has a common factor of ' + K + 'x'; }
+    else if (k === 1) { const m = rr(1, 5), c = rr(1, 9); if (gcd(m, c) > 1) return v113NonMonic(el); e = v113Expr([[m * m, 'x²'], [-c * c, '']]); why = 'two square terms with a minus between them'; }
+    else if (k === 2) { let p, q; do { p = nzrand(-8, 8); q = nzrand(-8, 8); } while (p + q === 0); e = v113Expr([[1, 'x²'], [p + q, 'x'], [p * q, '']]); why = 'three terms starting with x²'; }
+    else if (k === 3) { let a, b, c, d, gg = 0; do { a = rr(2, 5); c = rr(1, 3); b = nzrand(-5, 5); d = nzrand(-5, 5); gg++; } while ((gcd(a, Math.abs(b)) > 1 || gcd(c, Math.abs(d)) > 1 || a * d + b * c === 0) && gg < 200);
+      e = v113Expr([[a * c, 'x²'], [a * d + b * c, 'x'], [b * d, '']]); why = 'three terms starting with ' + (a * c) + 'x² and no common factor'; }
+    else { const p = rr(1, 6), q = rr(1, 6); e = 'xy + ' + q + 'x + ' + p + 'y + ' + (p * q); why = 'four terms that pair up: x(y + ' + q + ') + ' + p + '(y + ' + q + ')'; }
+    qData.v113 = { k: k };
+    return v113Choice(el, 'What is the best FIRST step to factorise this?', e, kinds, kinds[k], true, 'It has ' + why + ', so: <b>' + kinds[k] + '</b>.');
+  }
+  let a, b, c, d, g = 0;
+  do { a = rr(2, 5); c = rr(1, 4); b = nzrand(-7, 7); d = nzrand(-7, 7); g++; }
+  while ((gcd(a, Math.abs(b)) > 1 || gcd(c, Math.abs(d)) > 1 || a * d + b * c === 0 || (a === c && b === d)) && g < 300);
+  const tgt = [[a * c, 'x²'], [a * d + b * c, 'x'], [b * d, '']];
+  const f1 = '(' + v113Lin(a, b) + ')', f2 = '(' + v113Lin(c, d) + ')';
+  v113Factored(v113Expr(tgt, true), 'monic', f1 + f2);
+  qData.v113 = { a: a, b: b, c: c, d: d };
+  qData.workSteps = 'a × c = ' + (a * c) + ' × ' + sgnNum(b * d) + ' = ' + sgnNum(a * c * b * d) + '. Two numbers that multiply to that and add to ' + sgnNum(a * d + b * c) + ': ' + sgnNum(a * d) + ' and ' + sgnNum(b * c) + '.<br>'
+    + 'Split and group, then take out the common bracket.<br>Answer: <b>' + f1 + f2 + '</b>';
+  return v113Q(el, 'Factorise.', v113Expr(tgt), '2rem');
+}
+
+/* ═══ Topic 4: Measurement and Trigonometry ═══════════════════════════ */
+const V113_RAD = Math.PI / 180;
+/* A right triangle drawn to scale. O and A are the true opposite and adjacent lengths for θ.
+   lab: { O, A, H } strings for the three sides ('' for none); ang: the label at θ; hi: 'O' | 'A' | 'H' highlighted. */
+function v113TriSvg(O, A, lab, ang, hi){
+  const atP = Math.random() < 0.5;
+  const a = atP ? A : O, b = atP ? O : A;                 /* legs RP (base) and RQ (height) */
+  const deg = [0, 0, 20, 90, 180, 200, 270, 340][ri(8)], flip = Math.random() < 0.5;
+  const pts = pgFit(pgRot([[0, 0], [a, 0], [0, -b]], deg, flip), 70, 55, 230, 180);
+  const R = pts[0], P = pts[1], Q = pts[2], V = atP ? P : Q, W = atP ? Q : P, cen = pgCentroid(pts);
+  const side = { H: [P, Q], O: atP ? [R, Q] : [R, P], A: atP ? [R, P] : [R, Q] };
+  let s = pgPoly(pts) + pgRA(R, P, Q);
+  if (hi) s += '<line x1="' + side[hi][0][0].toFixed(1) + '" y1="' + side[hi][0][1].toFixed(1) + '" x2="' + side[hi][1][0].toFixed(1) + '" y2="' + side[hi][1][1].toFixed(1) + '" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>';
+  ['O', 'A', 'H'].forEach(function(k){ if (lab && lab[k]) { const L = pgOut(side[k][0], side[k][1], cen, 22); s += pgLbl(L[0], L[1], lab[k], lab[k] === 'x'); } });
+  const u1 = pgU(V, R), u2 = pgU(V, W), r = 26, cr = u1[0] * u2[1] - u1[1] * u2[0];
+  const p1 = [V[0] + u1[0] * r, V[1] + u1[1] * r], p2 = [V[0] + u2[0] * r, V[1] + u2[1] * r];
+  s += '<path d="M' + p1[0].toFixed(1) + ',' + p1[1].toFixed(1) + ' A' + r + ',' + r + ' 0 0 ' + (cr > 0 ? 1 : 0) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1) + '" fill="none" stroke="var(--accent)" stroke-width="2.5"/>';
+  const bis = pgU([0, 0], [u1[0] + u2[0], u1[1] + u2[1]]);
+  s += pgLbl(V[0] + bis[0] * 46, V[1] + bis[1] * 46, ang, true);
+  qData.v113Tri = { atP: atP, O: O, A: A };
+  return pgSvgWrap(s);
+}
+const V113_TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [20, 21, 29], [9, 12, 15]];
+function v113Len(){ return Math.random() < 0.3 ? rr(25, 250) / 10 : rr(3, 30); }
+function v113TrigRatios(el){
+  if (level === 1) {
+    const th = rr(25, 65), hi = v113Pick(['O', 'A', 'H']), names = { O: 'Opposite', A: 'Adjacent', H: 'Hypotenuse' };
+    qData.v113 = { hi: hi };
+    const svg = v113TriSvg(Math.tan(th * V113_RAD), 1, null, 'θ', hi);
+    qData.workSteps = (hi === 'H' ? 'It is opposite the right angle (the longest side)' : hi === 'O' ? 'It is across from θ' : 'It touches θ and is not the hypotenuse') + ': <b>' + names[hi] + '</b>.';
+    el.style.fontSize = '1.2rem';
+    return decSetChoice(el, '<div style="' + A_LBL + '">Relative to θ, what is the highlighted side?</div>' + svg, ['Hypotenuse', 'Opposite', 'Adjacent'], names[hi], true);
+  }
+  if (level === 2) {
+    const T = v113Pick(V113_TRIPLES), sw = Math.random() < 0.5, O = sw ? T[1] : T[0], A = sw ? T[0] : T[1], H = T[2];
+    const fn = v113Pick(['sin', 'cos', 'tan']), n = fn === 'cos' ? A : O, d = fn === 'tan' ? A : H;
+    qData.v113 = { O: O, A: A, H: H, fn: fn };
+    v113Frac(n, d, fn + ' θ = ' + (fn === 'sin' ? 'O/H' : fn === 'cos' ? 'A/H' : 'O/A') + ' = <b>' + n + '/' + d + '</b>');
+    el.style.fontSize = '1.2rem';
+    el.innerHTML = '<div style="' + A_LBL + '">Write ' + fn + ' θ as a fraction.</div>' + v113TriSvg(O, A, { O: String(O), A: String(A), H: String(H) }, 'θ');
+    return;
+  }
+  const th = rr(25, 65), O = Math.tan(th * V113_RAD), A = 1;
+  const cases = level === 5 ? [['O', 'H', 'sin'], ['A', 'H', 'cos'], ['O', 'A', 'tan']] : [['H', 'O', 'sin'], ['H', 'A', 'cos'], ['A', 'O', 'tan']];
+  const c = v113Pick(cases), known = c[0], want = c[1], fn = c[2], k = v113Len();
+  const lab = { O: '', A: '', H: '' }; lab[known] = v113Nm(k); lab[want] = 'x';
+  if (level === 3) {
+    const pairs = { OH: 'sin', HO: 'sin', AH: 'cos', HA: 'cos', OA: 'tan', AO: 'tan' };
+    const right = pairs[known + want];
+    qData.v113 = { known: known, want: want };
+    el.style.fontSize = '1.2rem';
+    qData.workSteps = 'You know the ' + { O: 'opposite', A: 'adjacent', H: 'hypotenuse' }[known] + ' and want the ' + { O: 'opposite', A: 'adjacent', H: 'hypotenuse' }[want] + ', so use <b>' + right + '</b>.';
+    return decSetChoice(el, '<div style="' + A_LBL + '">Which ratio links the side you know and x?</div>' + v113TriSvg(O, A, lab, th + '°'), ['sin', 'cos', 'tan'], right, true);
+  }
+  const t = Math[fn](th * V113_RAD);
+  const ans = level === 4 ? k * t : (fn === 'tan' ? k / t : k / t);
+  qData.v113 = { th: th, known: known, want: want, fn: fn, k: k };
+  v113Num(ans, 2, fn + ' ' + th + '° = ' + (level === 4 ? 'x/' + v113Nm(k) : v113Nm(k) + '/x') + '<br>x = ' + v113Nm(k) + (level === 4 ? ' × ' : ' ÷ ') + fn + ' ' + th + '° = <b>' + v113Fx(ans, 2) + '</b>');
+  el.style.fontSize = '1.2rem';
+  el.innerHTML = '<div style="' + A_LBL + '">Find x, correct to 2 decimal places.</div>' + v113TriSvg(O, A, lab, th + '°');
+}
+function v113TrigAngles(el){
+  if (level === 1) {
+    const fn = v113Pick(['sin', 'cos', 'tan']), r = fn === 'tan' ? rr(1500, 30000) / 10000 : rr(1000, 9500) / 10000;
+    const inv = { sin: Math.asin, cos: Math.acos, tan: Math.atan }[fn], ans = inv(r) / V113_RAD;
+    qData.v113 = { fn: fn, r: r };
+    v113Num(ans, 1, 'θ = ' + fn + '⁻¹(' + r + ') = <b>' + v113Fx(ans, 1) + '°</b>');
+    return v113Q(el, 'Find θ, correct to 1 decimal place.', fn + ' θ = ' + r, '2rem');
+  }
+  if (level === 2) {
+    let O, A, H, kind, g = 0;
+    do { kind = ri(3); O = rr(3, 20); A = rr(3, 20); H = Math.sqrt(O * O + A * A); g++; } while (Math.max(O, A) / Math.min(O, A) > 3.5 && g < 100);
+    const Hs = kind === 2 ? '' : String(Math.ceil(H) + (kind === 0 ? 0 : 0));
+    let lab, fn, n, d;
+    if (kind === 0) { const Hh = Math.ceil(H); lab = { O: String(O), H: String(Hh) }; fn = 'sin'; n = O; d = Hh; A = Math.sqrt(Hh * Hh - O * O); }
+    else if (kind === 1) { const Hh = Math.ceil(H); lab = { A: String(A), H: String(Hh) }; fn = 'cos'; n = A; d = Hh; O = Math.sqrt(Hh * Hh - A * A); }
+    else { lab = { O: String(O), A: String(A) }; fn = 'tan'; n = O; d = A; }
+    const ans = { sin: Math.asin, cos: Math.acos, tan: Math.atan }[fn](n / d) / V113_RAD;
+    qData.v113 = { fn: fn, n: n, d: d, Hs: Hs };
+    v113Num(ans, 1, fn + ' θ = ' + n + '/' + d + '<br>θ = ' + fn + '⁻¹(' + n + '/' + d + ') = <b>' + v113Fx(ans, 1) + '°</b>');
+    el.style.fontSize = '1.2rem';
+    el.innerHTML = '<div style="' + A_LBL + '">Find θ, correct to 1 decimal place.</div>' + v113TriSvg(O, A, lab, 'θ');
+    return;
+  }
+  let th; do { th = rr(5, 355); } while (th % 90 === 0);
+  const cx = Math.cos(th * V113_RAD), sy = Math.sin(th * V113_RAD), R = 85, C = [150, 118];
+  const P = [C[0] + R * cx, C[1] - R * sy];
+  let s = '<line x1="40" y1="118" x2="260" y2="118" stroke="var(--text)" stroke-width="1.5"/><line x1="150" y1="18" x2="150" y2="218" stroke="var(--text)" stroke-width="1.5"/>'
+    + '<circle cx="150" cy="118" r="' + R + '" fill="none" stroke="var(--text)" stroke-width="2"/>'
+    + '<line x1="150" y1="118" x2="' + P[0].toFixed(1) + '" y2="' + P[1].toFixed(1) + '" stroke="var(--accent)" stroke-width="3"/>' + v109Dot(P, 5)
+    + v109Txt([P[0] + (cx >= 0 ? 14 : -14), P[1] - (sy >= 0 ? 12 : -14)], 'P', { acc: true })
+    + v109Txt([262, 104], '1', { size: 12 }) + v109Txt([162, 26], '1', { size: 12 });
+  const ar = 22, big = th > 180 ? 1 : 0, ae = [C[0] + ar * cx, C[1] - ar * sy];
+  s += '<path d="M' + (C[0] + ar) + ',' + C[1] + ' A' + ar + ',' + ar + ' 0 ' + big + ' 0 ' + ae[0].toFixed(1) + ',' + ae[1].toFixed(1) + '" fill="none" stroke="var(--accent)" stroke-width="2"/>';
+  qData.v113 = { th: th };
+  const X = Math.round(cx * 100) / 100, Y = Math.round(sy * 100) / 100;
+  v107Gap(['P = (', 0, ', ', 1, ')'], [X, Y], 'Type the x-coordinate, then the y-coordinate.', '(' + v113Fx(cx, 2) + ', ' + v113Fx(sy, 2) + ')',
+    'P = (cos ' + th + '°, sin ' + th + '°) = <b>(' + v113Fx(cx, 2) + ', ' + v113Fx(sy, 2) + ')</b>');
+  qData.gapTol = 0.006;
+  el.style.fontSize = '1.1rem';
+  el.innerHTML = '<div style="' + A_LBL + '">P is on the unit circle at ' + th + '°. Find its coordinates, correct to 2 decimal places.</div>' + v109Svg(s, 236);
+}
+function v113TrigExact(el){
+  const th = v113Pick([30, 45, 60]);
+  const O = Math.tan(th * V113_RAD), A = 1;
+  if (level === 2) {
+    const k = rr(2, 9), sets = {
+      30: [{ O: String(k), H: String(2 * k) }, { A: v107Surd(k, 3), H: String(2 * k) }, { O: String(k), A: v107Surd(k, 3) }],
+      45: [{ O: String(k), A: String(k) }, { O: String(k), H: v107Surd(k, 2) }, { A: String(k), H: v107Surd(k, 2) }],
+      60: [{ O: v107Surd(k, 3), H: String(2 * k) }, { A: String(k), H: String(2 * k) }, { O: v107Surd(k, 3), A: String(k) }] };
+    const lab = v113Pick(sets[th]), ks = Object.keys(lab).sort().join('');
+    const fn = ks === 'HO' ? 'sin' : ks === 'AH' ? 'cos' : 'tan';
+    const val = { sin: { 30: '1/2', 45: '√2/2', 60: '√3/2' }, cos: { 30: '√3/2', 45: '√2/2', 60: '1/2' }, tan: { 30: '√3/3 (= 1/√3)', 45: '1', 60: '√3' } }[fn][th];
+    qData.v113 = { th: th, lab: lab, fn: fn };
+    v113Num(th, null, fn + ' θ = ' + (fn === 'cos' ? lab.A : lab.O) + '/' + (fn === 'tan' ? lab.A : lab.H) + ' = ' + val + '<br>So θ = <b>' + th + '°</b>');
+    el.style.fontSize = '1.2rem';
+    el.innerHTML = '<div style="' + A_LBL + '">Find the exact size of θ in degrees.</div>' + v113TriSvg(O, A, lab, 'θ');
+    return;
+  }
+  let known, want, val, kv, work;
+  if (Math.random() < 0.6) {
+    known = 'H'; want = v113Pick(['O', 'A']); kv = 2 * rr(1, 10);
+    const fn = want === 'O' ? 'sin' : 'cos', h = kv / 2;
+    val = { sin: { 30: [h, 1], 45: [h, 2], 60: [h, 3] }, cos: { 30: [h, 3], 45: [h, 2], 60: [h, 1] } }[fn][th];
+    work = 'x = ' + kv + ' × ' + fn + ' ' + th + '° = ' + kv + ' × ' + { sin: { 30: '1/2', 45: '√2/2', 60: '√3/2' }, cos: { 30: '√3/2', 45: '√2/2', 60: '1/2' } }[fn][th];
+  } else {
+    known = 'A'; want = 'O'; kv = th === 30 ? 3 * rr(1, 6) : rr(2, 12);
+    val = { 30: [kv / 3, 3], 45: [kv, 1], 60: [kv, 3] }[th];
+    work = 'x = ' + kv + ' × tan ' + th + '° = ' + kv + ' × ' + { 30: '√3/3', 45: '1', 60: '√3' }[th];
+  }
+  const right = v107Surd(val[0], val[1]), pool = [];
+  [[kv / 2, 1], [kv / 2, 2], [kv / 2, 3], [kv, 1], [kv, 2], [kv, 3], [2 * kv, 1], [kv / 3, 3]].forEach(function(p){
+    if (p[0] === Math.round(p[0]) && p[0] > 0) { const t = v107Surd(p[0], p[1]); if (t !== right && pool.indexOf(t) < 0) pool.push(t); } });
+  const lab = { O: '', A: '', H: '' }; lab[known] = String(kv); lab[want] = 'x';
+  qData.v113 = { th: th, known: known, want: want, kv: kv, val: val };
+  const opts = [right].concat(shuffleArr(pool).slice(0, 3));
+  qData.workSteps = work + ' = <b>' + right + '</b>';
+  el.style.fontSize = '1.2rem';
+  return decSetChoice(el, '<div style="' + A_LBL + '">Find the exact value of x.</div>' + v113TriSvg(O, A, lab, th + '°'), opts.map(v107Opt), v107Opt(right));
+}
+function v113Bearings(el){
+  const R = V113_RAD;
+  if (level === 1) {
+    const t = ri(3), th = rr(15, 70);
+    if (t === 0) { const d = rr(15, 90); const ans = d * Math.tan(th * R); qData.v113 = { t: t, d: d, th: th };
+      v113Num(ans, 2, 'tan ' + th + '° = h/' + d + ' → h = ' + d + ' tan ' + th + '° = <b>' + v113Fx(ans, 2) + ' m</b>');
+      return v105Story(el, 'From a point ' + d + ' m from the base of a tower, the angle of elevation to the top is ' + th + '°. Find the height of the tower, correct to 2 decimal places.'); }
+    if (t === 1) { const h = rr(20, 120); const ans = h / Math.tan(th * R); qData.v113 = { t: t, h: h, th: th };
+      v113Num(ans, 2, 'The angle of elevation from the boat is also ' + th + '° (alternate angles).<br>tan ' + th + '° = ' + h + '/d → d = ' + h + ' ÷ tan ' + th + '° = <b>' + v113Fx(ans, 2) + ' m</b>');
+      return v105Story(el, 'From the top of a ' + h + ' m cliff, the angle of depression to a boat is ' + th + '°. How far is the boat from the base of the cliff? Give your answer correct to 2 decimal places.'); }
+    const h = rr(3, 20), s = rr(3, 25); const ans = Math.atan(h / s) / R; qData.v113 = { t: t, h: h, s: s };
+    v113Num(ans, 1, 'tan θ = ' + h + '/' + s + ' → θ = tan⁻¹(' + h + '/' + s + ') = <b>' + v113Fx(ans, 1) + '°</b>');
+    return v105Story(el, 'A ' + h + ' m pole casts a shadow ' + s + ' m long. Find the angle of elevation of the sun, correct to 1 decimal place.');
+  }
+  if (level === 2) {
+    if (Math.random() < 0.5) { const e = rr(14, 19) / 10, d = rr(10, 40), th = rr(20, 60), ans = e + d * Math.tan(th * R); qData.v113 = { t: 0, e: e, d: d, th: th };
+      v113Num(ans, 2, 'Above eye level: ' + d + ' tan ' + th + '° = ' + v113Fx(d * Math.tan(th * R), 4) + ' m.<br>Add the eye height: ' + e + ' + that = <b>' + v113Fx(ans, 2) + ' m</b>');
+      return v105Story(el, 'Sam\'s eyes are ' + e + ' m above the ground. Standing ' + d + ' m from a tree, Sam measures the angle of elevation to the top of the tree as ' + th + '°. How tall is the tree, correct to 2 decimal places?'); }
+    const h = rr(30, 120); let a, b; do { a = rr(25, 60); b = rr(10, 40); } while (a - b < 8);
+    const ans = h / Math.tan(b * R) - h / Math.tan(a * R); qData.v113 = { t: 1, h: h, a: a, b: b };
+    v113Num(ans, 2, 'Far car: ' + h + ' ÷ tan ' + b + '° = ' + v113Fx(h / Math.tan(b * R), 4) + ' m. Near car: ' + h + ' ÷ tan ' + a + '° = ' + v113Fx(h / Math.tan(a * R), 4) + ' m.<br>Difference: <b>' + v113Fx(ans, 2) + ' m</b>');
+    return v105Story(el, 'From the top of a ' + h + ' m building, the angles of depression to two cars parked in a straight line from its base are ' + a + '° and ' + b + '°. How far apart are the cars, correct to 2 decimal places?');
+  }
+  if (level === 3) {
+    if (Math.random() < 0.6) { const a = rr(5, 85), q = ri(4), C = [['N', 'E'], ['S', 'E'], ['S', 'W'], ['N', 'W']][q], ans = [a, 180 - a, 180 + a, 360 - a][q];
+      qData.v113 = { t: 0, a: a, q: q };
+      v113Num(ans, null, C[0] + ' ' + a + '° ' + C[1] + ' is ' + a + '° from ' + (C[0] === 'N' ? 'north' : 'south') + ' towards ' + (C[1] === 'E' ? 'east' : 'west') + '.<br>Clockwise from north: <b>' + String(ans).padStart(3, '0') + '°</b>');
+      return v113Q(el, 'Write this compass bearing as a true bearing (degrees).', C[0] + ' ' + a + '° ' + C[1], '2rem'); }
+    const b = rr(1, 359), ans = b < 180 ? b + 180 : b - 180; qData.v113 = { t: 1, b: b };
+    v113Num(ans, null, 'Turn around: ' + String(b).padStart(3, '0') + '° ' + (b < 180 ? '+' : '−') + ' 180° = <b>' + String(ans).padStart(3, '0') + '°</b>');
+    return v105Story(el, 'The bearing of B from A is ' + String(b).padStart(3, '0') + '°. What is the bearing of A from B?');
+  }
+  const d = rr(10, 90), q = ri(3), base = rr(12, 78), b = [base, 180 - base, 180 + base][q], comp = ri(2);
+  const dirs = [['east', 'north'], ['east', 'south'], ['west', 'south']][q], ang = q === 0 ? b : q === 1 ? 180 - b : b - 180;
+  const ans = comp === 0 ? d * Math.sin(ang * R) : d * Math.cos(ang * R);
+  qData.v113 = { d: d, b: b, comp: comp, ang: ang };
+  v113Num(ans, 2, 'The angle from ' + (q === 0 ? 'north' : 'south') + ' is ' + ang + '°.<br>' + dirs[comp] + ': ' + d + ' × ' + (comp === 0 ? 'sin ' : 'cos ') + ang + '° = <b>' + v113Fx(ans, 2) + ' km</b>');
+  return v105Story(el, 'A ship sails ' + d + ' km on a bearing of ' + String(b).padStart(3, '0') + '°. How far ' + dirs[comp] + ' of its starting point is it? Give your answer correct to 2 decimal places.');
+}
+function v113OpenCyl(el){
+  const r = rr(2, 12), h = rr(3, 25), t = ri(3), P = Math.PI;
+  const ans = t === 0 ? P * r * r + 2 * P * r * h : t === 1 ? 2 * P * r * h : P * r * r + P * r * h + 2 * r * h;
+  qData.v113 = { r: r, h: h, t: t };
+  const what = ['an open cylinder (no lid)', 'a pipe (open at both ends)', 'a half cylinder (cut along its length)'][t];
+  v113Num(ans, 2, ['One circle and the curved surface: π × ' + r + '² + 2π × ' + r + ' × ' + h, 'Curved surface only: 2π × ' + r + ' × ' + h,
+    'Half the curved surface, two half circles and the flat rectangle: π × ' + r + ' × ' + h + ' + π × ' + r + '² + ' + (2 * r) + ' × ' + h][t] + ' = <b>' + v113Fx(ans, 2) + '</b> cm²');
+  return v105Story(el, 'Find the total surface area of ' + what + ' with radius ' + r + ' cm and length (height) ' + h + ' cm. Give your answer correct to 2 decimal places.');
+}
+function v113BigSmall(el){
+  const U = v113Pick([['micrometres', 'metres', -6], ['nanometres', 'metres', -9], ['megalitres', 'litres', 6], ['gigalitres', 'litres', 9], ['milligrams', 'grams', -3], ['kilolitres', 'litres', 3]]);
+  const v = v113Pick([rr(2, 99), rr(100, 999), rr(100, 999) * 1000, rr(12, 99) / 10]);   /* 3 significant figures at most, so the 2 d.p. marking is exact */
+  const e0 = Math.floor(Math.log10(v) + 1e-9), m = Math.round(v / Math.pow(10, e0) * 100) / 100, e = e0 + U[2];
+  qData.v113 = { v: v, p: U[2] };
+  qData.sciCoeffAns = m; qData.sciExpAns = e;
+  qData.workSteps = v105Big(v) + ' ' + U[0] + ' = ' + v105Big(v) + ' × 10' + v107Sup(U[2]) + ' ' + U[1] + ' = <b>' + v113Nm(m) + ' × 10' + v107Sup(e) + '</b> ' + U[1] + '.';
+  el.style.fontSize = '1.4rem';
+  el.innerHTML = '<div style="' + A_LBL + '">Write in ' + U[1] + ', in scientific notation.</div>' + v105Big(v) + ' ' + U[0];
+}
+function v113ConePyr(el){
+  const P = Math.PI;
+  if (level === 1) {
+    let r, l, extra = ''; if (Math.random() < 0.5) { r = rr(2, 15); l = r + rr(2, 12); }
+    else { const T = v113Pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15]]); r = T[0]; l = T[2]; extra = T[1]; }
+    const ans = P * r * r + P * r * l; qData.v113 = { r: r, l: l, h: extra };
+    v113Num(ans, 2, (extra ? 'Slant height l = √(' + r + '² + ' + extra + '²) = ' + l + '.<br>' : '') + 'SA = π × ' + r + '² + π × ' + r + ' × ' + l + ' = <b>' + v113Fx(ans, 2) + '</b> cm²');
+    return v105Story(el, 'A cone has radius ' + r + ' cm and ' + (extra ? 'perpendicular height ' + extra : 'slant height ' + l) + ' cm. Find its total surface area, correct to 2 decimal places.');
+  }
+  if (level === 2) {
+    let b, s, h = 0;
+    if (Math.random() < 0.5) { b = rr(2, 15); s = rr(3, 20); }
+    else { const T = v113Pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 6, 10]]); b = 2 * T[0]; h = T[1]; s = T[2]; }
+    const ans = b * b + 2 * b * s; qData.v113 = { b: b, s: s, h: h };
+    v113Num(ans, null, (h ? 'Slant height of a face: √(' + h + '² + ' + (b / 2) + '²) = ' + s + '.<br>' : '') + 'SA = ' + b + '² + 4 × ½ × ' + b + ' × ' + s + ' = ' + (b * b) + ' + ' + (2 * b * s) + ' = <b>' + ans + '</b> cm²');
+    return v105Story(el, 'A square-based pyramid has a base of side ' + b + ' cm and ' + (h ? 'a perpendicular height of ' + h : 'a slant height (on each face) of ' + s) + ' cm. Find its total surface area.');
+  }
+  if (level === 3) {
+    const r = rr(2, 12), h = rr(3, 25), ans = P * r * r * h / 3; qData.v113 = { r: r, h: h };
+    v113Num(ans, 2, 'V = ⅓ × π × ' + r + '² × ' + h + ' = <b>' + v113Fx(ans, 2) + '</b> cm³');
+    return v105Story(el, 'Find the volume of a cone with radius ' + r + ' cm and perpendicular height ' + h + ' cm, correct to 2 decimal places.');
+  }
+  if (level === 4) {
+    let l, w, h; do { l = rr(2, 15); w = Math.random() < 0.5 ? l : rr(2, 15); h = rr(3, 24); } while ((l * w * h) % 3);
+    const ans = l * w * h / 3; qData.v113 = { l: l, w: w, h: h };
+    v113Num(ans, null, 'V = ⅓ × ' + l + ' × ' + w + ' × ' + h + ' = <b>' + ans + '</b> cm³');
+    return v105Story(el, 'A pyramid has a ' + (l === w ? 'square base of side ' + l + ' cm' : 'rectangular base ' + l + ' cm by ' + w + ' cm') + ' and a perpendicular height of ' + h + ' cm. Find its volume.');
+  }
+  if (Math.random() < 0.6) {
+    const r = rr(2, 8), H = rr(3, 15), h = rr(2, 10), ans = P * r * r * H + P * r * r * h / 3; qData.v113 = { t: 0, r: r, H: H, h: h };
+    v113Num(ans, 2, 'Cylinder: π × ' + r + '² × ' + H + '. Cone: ⅓ × π × ' + r + '² × ' + h + '.<br>Total = <b>' + v113Fx(ans, 2) + '</b> cm³');
+    return v105Story(el, 'A solid is a cylinder of radius ' + r + ' cm and height ' + H + ' cm with a cone of the same radius and height ' + h + ' cm on top. Find its volume, correct to 2 decimal places.');
+  }
+  const s = rr(2, 12), h = 3 * rr(1, 6), ans = s * s * s + s * s * h / 3; qData.v113 = { t: 1, s: s, h: h };
+  v113Num(ans, null, 'Cube: ' + s + '³ = ' + (s * s * s) + '. Pyramid: ⅓ × ' + (s * s) + ' × ' + h + ' = ' + (s * s * h / 3) + '.<br>Total = <b>' + ans + '</b> cm³');
+  return v105Story(el, 'A solid is a cube of side ' + s + ' cm with a square-based pyramid of height ' + h + ' cm on top (the same base). Find its volume.');
+}
+
+/* ═══ Topic 5: Coordinate Geometry and Quadratics ════════════════════ */
+function v113Pt(p){ return '(' + sgnNum(p[0]) + ', ' + sgnNum(p[1]) + ')'; }
+function v113PtD(p){ return '(' + v113Nm(p[0]) + ', ' + v113Nm(p[1]) + ')'; }
+/* a gradient [p, q] meaning p/q, as html in front of x */
+function v113Mx(p, q){ if (q < 0) { p = -p; q = -q; } const s = simplify(p, q); p = s[0]; q = s[1];
+  if (q === 1) return p === 1 ? 'x' : p === -1 ? '−x' : sgnNum(p) + 'x';
+  return (p < 0 ? '−' : '') + fracHTML(Math.abs(p), q) + 'x'; }
+function v113YLine(p, q, c){ return 'y = ' + v113Mx(p, q) + (c ? (c < 0 ? ' − ' + v113Nm(-c) : ' + ' + v113Nm(c)) : ''); }
+function v113Line(m, c){ const lo = m === 0 ? -5 : Math.max(-5, m > 0 ? (-5 - c) / m : (5 - c) / m), hi = m === 0 ? 5 : Math.min(5, m > 0 ? (5 - c) / m : (-5 - c) / m);
+  return cgLine(lo, m * lo + c, hi, m * hi + c); }
+function v113DistMid(el){
+  const pt = function(){ return [rr(-9, 9), rr(-9, 9)]; };
+  if (level === 1) {
+    let A, B; do { A = pt(); B = pt(); } while (A[0] === B[0] && A[1] === B[1]);
+    const dx = B[0] - A[0], dy = B[1] - A[1], d = Math.sqrt(dx * dx + dy * dy), exact = d === Math.round(d);
+    qData.v113 = { A: A, B: B };
+    v113Num(d, exact ? null : 2, 'd = √((' + sgnNum(B[0]) + ' − ' + f(A[0]) + ')² + (' + sgnNum(B[1]) + ' − ' + f(A[1]) + ')²) = √(' + (dx * dx) + ' + ' + (dy * dy) + ') = √' + (dx * dx + dy * dy) + ' = <b>' + (exact ? d : v113Fx(d, 2)) + '</b>');
+    return v113Q(el, 'Find the distance between A and B, correct to 2 decimal places if it is not exact.', 'A' + v113Pt(A) + ' &nbsp; B' + v113Pt(B), '1.8rem');
+  }
+  if (level === 2) {
+    let A, B; do { A = pt(); B = pt(); } while (A[0] === B[0] && A[1] === B[1]);
+    const M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; qData.v113 = { A: A, B: B };
+    v107Gap(['M = (', 0, ', ', 1, ')'], M, 'Type the x, then the y.', v113PtD(M), 'Average each coordinate: ((' + A[0] + ' + ' + f(B[0]) + ') ÷ 2, (' + A[1] + ' + ' + f(B[1]) + ') ÷ 2) = <b>' + v113PtD(M) + '</b>');
+    return v113Q(el, 'Find the midpoint M of AB.', 'A' + v113Pt(A) + ' &nbsp; B' + v113Pt(B), '1.8rem');
+  }
+  if (level === 3) {
+    let A, M; do { A = pt(); M = pt(); } while (A[0] === M[0] && A[1] === M[1]);
+    const B = [2 * M[0] - A[0], 2 * M[1] - A[1]]; qData.v113 = { A: A, M: M };
+    v107Gap(['B = (', 0, ', ', 1, ')'], B, 'Type the x, then the y.', v113Pt(B), 'Take the same step again: B = (2 × ' + f(M[0]) + ' − ' + f(A[0]) + ', 2 × ' + f(M[1]) + ' − ' + f(A[1]) + ') = <b>' + v113Pt(B) + '</b>');
+    return v113Q(el, 'M is the midpoint of AB. Find B.', 'A' + v113Pt(A) + ' &nbsp; M' + v113Pt(M), '1.8rem');
+  }
+  if (level === 4) {
+    const kinds = ['Square', 'Rectangle', 'Rhombus', 'Parallelogram'], k = ri(4); let v, w;
+    if (k === 0) { v = v113Pick([[1, 2], [2, 1], [3, 1], [1, 3], [2, 3], [3, 0], [0, 4]]); w = [-v[1], v[0]]; }
+    else if (k === 1) { v = v113Pick([[1, 2], [2, 1], [1, 1], [1, -1], [3, 0]]); const m = v113Pick([2, 3]); w = [-v[1] * m, v[0] * m]; }
+    else if (k === 2) { const pr = v113Pick([[[1, 2], [2, 1]], [[1, 3], [3, 1]], [[3, 4], [5, 0]], [[3, 4], [4, 3]], [[0, 5], [3, 4]], [[2, 1], [-1, 2 + 0]], [[1, 2], [-2, 1 + 0]]]);
+      v = pr[0]; w = pr[1]; if (v[0] * w[0] + v[1] * w[1] === 0) return v113DistMid(el); }
+    else { do { v = [rr(1, 5), rr(-3, 3)]; w = [rr(-3, 3), rr(1, 5)]; } while (v[0] * w[1] - v[1] * w[0] === 0 || v[0] * w[0] + v[1] * w[1] === 0 || v[0] * v[0] + v[1] * v[1] === w[0] * w[0] + w[1] * w[1]); }
+    const P = [rr(-6, 2), rr(-6, 2)], V = [P, [P[0] + v[0], P[1] + v[1]], [P[0] + v[0] + w[0], P[1] + v[1] + w[1]], [P[0] + w[0], P[1] + w[1]]];
+    qData.v113 = { V: V };
+    const d2 = function(a, b){ return (a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]); };
+    const work = 'AB² = ' + d2(V[0], V[1]) + ', BC² = ' + d2(V[1], V[2]) + ', CD² = ' + d2(V[2], V[3]) + ', DA² = ' + d2(V[3], V[0]) + '.<br>Diagonals: AC² = ' + d2(V[0], V[2]) + ', BD² = ' + d2(V[1], V[3]) + '.<br>So it is a <b>' + kinds[k].toLowerCase() + '</b>.';
+    return v113Choice(el, 'Use side lengths and diagonals to name the quadrilateral ABCD (the most exact name).', 'A' + v113Pt(V[0]) + ' B' + v113Pt(V[1]) + '<br>C' + v113Pt(V[2]) + ' D' + v113Pt(V[3]), kinds, kinds[k], true, work);
+  }
+  const T = v113Pick([[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13]]), A = [rr(-6, 6), rr(-6, 6)], up = Math.random() < 0.5;
+  const dx = T[0] * v113Pick([1, -1]), x = A[0] + dx, k = A[1] + (up ? T[1] : -T[1]);
+  qData.v113 = { A: A, x: x, d: T[2], up: up };
+  v113Num(k, null, '(' + x + ' − ' + f(A[0]) + ')² + (k − ' + f(A[1]) + ')² = ' + T[2] + '² → (k − ' + f(A[1]) + ')² = ' + (T[1] * T[1]) + ' → k − ' + f(A[1]) + ' = ±' + T[1] + '.<br>With k ' + (up ? '>' : '<') + ' ' + sgnNum(A[1]) + ': <b>k = ' + sgnNum(k) + '</b>');
+  return v113Q(el, 'The point (' + sgnNum(x) + ', k) is ' + T[2] + ' units from ' + v113Pt(A) + ', and k ' + (up ? '>' : '<') + ' ' + sgnNum(A[1]) + '. Find k.', '', '1.2rem');
+}
+function v113LineEqn(el){
+  if (level === 1) {
+    const A = [rr(-6, 6), rr(-6, 6)], half = Math.random() < 0.3, m = half ? v113Pick([0.5, -0.5]) : nzrand(-4, 4);
+    let run; do { run = nzrand(-6, 6); } while (half && run % 2);
+    const x = A[0] + run, k = A[1] + m * run; qData.v113 = { A: A, m: m, x: x };
+    v113Num(k, null, 'Run from x = ' + sgnNum(A[0]) + ' to x = ' + sgnNum(x) + ': ' + sgnNum(run) + '. Rise = ' + v113Nm(m) + ' × ' + f(run) + ' = ' + v113Nm(m * run) + '.<br>k = ' + sgnNum(A[1]) + ' + ' + f(m * run) + ' = <b>' + sgnNum(k) + '</b>');
+    return v113Q(el, 'A line with gradient ' + (half ? (m < 0 ? '−' : '') + '½' : sgnNum(m)) + ' passes through ' + v113Pt(A) + ' and (' + sgnNum(x) + ', k). Find k.', '', '1.2rem');
+  }
+  if (level === 2) {
+    const m = nzrand(-4, 4), c = rr(-6, 6); let x1, x2; do { x1 = rr(-4, 5); x2 = rr(-4, 5); } while (x1 === x2);
+    const A = [x1, m * x1 + c], B = [x2, m * x2 + c]; qData.v113 = { A: A, B: B };
+    v107Gap(['y = ', 0, 'x + ', 1], [m, c], 'Type m, then c (c can be negative).', 'y = ' + v113Lin(m, c),
+      'm = (' + sgnNum(B[1]) + ' − ' + f(A[1]) + ')/(' + sgnNum(B[0]) + ' − ' + f(A[0]) + ') = ' + sgnNum(m) + '.<br>' + sgnNum(A[1]) + ' = ' + sgnNum(m) + ' × ' + f(A[0]) + ' + c → c = ' + sgnNum(c) + '.<br>Answer: <b>y = ' + v113Lin(m, c) + '</b>');
+    return v113Q(el, 'Find the equation of the line through A and B in the form y = mx + c.', 'A' + v113Pt(A) + ' &nbsp; B' + v113Pt(B), '1.8rem');
+  }
+  if (level === 3) {
+    const m = v113Pick([-3, -2, -1, -0.5, 0.5, 1, 2, 3]), c = rr(-4, 4); qData.v113 = { m: m, c: c };
+    v107Gap(['y = ', 0, 'x + ', 1], [m, c], 'Type m, then c (decimals and negatives are fine).', 'y = ' + v113Nm(m) + 'x + ' + v113Nm(c),
+      'It crosses the y-axis at ' + sgnNum(c) + ', so c = ' + sgnNum(c) + '. ' + (Math.abs(m) === 0.5 ? 'It goes ' + (m > 0 ? 'up' : 'down') + ' 1 for every 2 across' : 'It goes ' + (m > 0 ? 'up ' : 'down ') + Math.abs(m) + ' for every 1 across') + ', so m = ' + v113Nm(m) + '.<br>Answer: <b>y = ' + v113Nm(m) + 'x ' + (c < 0 ? '− ' + (-c) : '+ ' + c) + '</b>');
+    el.style.fontSize = '1.1rem';
+    el.innerHTML = '<div style="' + A_LBL + '">Write the equation of the line in the form y = mx + c.</div>' + cgSvg(v113Line(m, c));
+    return;
+  }
+  let a, b; do { a = nzrand(-8, 8); b = nzrand(-8, 8); } while (b % a === 0);
+  qData.v113 = { a: a, b: b };
+  const s = simplify(-b * Math.sign(a), Math.abs(a));
+  v113Frac(-b, a, 'Through (' + sgnNum(a) + ', 0) and (0, ' + sgnNum(b) + '): m = (' + sgnNum(b) + ' − 0)/(0 − ' + f(a) + ') = <b>' + sgnNum(s[0]) + '/' + s[1] + '</b>');
+  return v113Q(el, 'A line has x-intercept ' + sgnNum(a) + ' and y-intercept ' + sgnNum(b) + '. Find its gradient, as a fraction in simplest form.', '', '1.2rem');
+}
+function v113ParPerp(el){
+  if (level === 1) {
+    const g = v113Pick([[2, 1], [3, 1], [-2, 1], [1, 2], [-1, 3], [2, 3], [-3, 2], [4, 1], [-1, 1], [1, 1]]), k = ri(3);
+    let g2; if (k === 0) g2 = g.slice(); else if (k === 1) g2 = [-g[1], g[0]]; else { do { g2 = v113Pick([[1, 1], [2, 1], [-2, 1], [3, 1], [1, 2], [-1, 2], [3, 2]]); } while (g2[0] * g[1] === g[0] * g2[1] || g2[0] * g[0] === -g2[1] * g[1]); }
+    const c1 = rr(-6, 6), c2 = rr(-6, 6) + (k === 0 ? 7 : 0);
+    const L2 = Math.random() < 0.4 ? v107Lin2(g2[0] * (g2[1] < 0 ? -1 : 1), -Math.abs(g2[1]), -Math.abs(g2[1]) * c2) : v113YLine(g2[0], g2[1], c2);
+    const ans = ['Parallel', 'Perpendicular', 'Neither'][k]; qData.v113 = { g: g, g2: g2, k: k };
+    return v113Choice(el, 'Are these lines parallel, perpendicular or neither?', v113YLine(g[0], g[1], c1) + '<br>' + L2, ['Parallel', 'Perpendicular', 'Neither'], ans, true,
+      'Gradients: ' + simplify(g[0], g[1]).join('/') + ' and ' + simplify(g2[0], g2[1]).join('/') + '. ' + (k === 0 ? 'Equal' : k === 1 ? 'They multiply to −1' : 'Not equal and they do not multiply to −1') + ', so: <b>' + ans + '</b>.');
+  }
+  if (level === 2) {
+    let p, q; do { p = rr(2, 6); q = rr(1, 6); } while (gcd(p, q) !== 1);
+    const s = v113Pick([1, -1]); qData.v113 = { p: s * p, q: q };
+    v113Frac(-s * q, p, 'Flip ' + (s < 0 ? '−' : '') + p + '/' + q + ' and change the sign: <b>' + (s > 0 ? '−' : '') + q + '/' + p + '</b>');
+    return v113Q(el, 'A line has gradient ' + (q === 1 ? sgnNum(s * p) : (s < 0 ? '−' : '') + fracHTML(p, q)) + '. What is the gradient of a line perpendicular to it?', '', '1.3rem');
+  }
+  const A = [rr(-5, 5), rr(-6, 6)];
+  if (level === 3) {
+    const m = nzrand(-4, 4), c1 = rr(-6, 6), c = A[1] - m * A[0]; qData.v113 = { m: m, A: A };
+    v107Gap(['y = ', 0, 'x + ', 1], [m, c], 'Type m, then c.', 'y = ' + v113Lin(m, c), 'Same gradient, m = ' + sgnNum(m) + '. ' + sgnNum(A[1]) + ' = ' + sgnNum(m) + ' × ' + f(A[0]) + ' + c → c = ' + sgnNum(c) + '.<br>Answer: <b>y = ' + v113Lin(m, c) + '</b>');
+    return v113Q(el, 'Find the line parallel to ' + v113YLine(m, 1, c1) + ' that passes through ' + v113Pt(A) + '. Write it as y = mx + c.', '', '1.2rem');
+  }
+  const k = v113Pick([1, 2, 3, 4]), s = v113Pick([1, -1]), mp = -s * k, c1 = rr(-6, 6), c = A[1] - mp * A[0]; qData.v113 = { k: k, s: s, A: A };
+  v107Gap(['y = ', 0, 'x + ', 1], [mp, c], 'Type m, then c.', 'y = ' + v113Lin(mp, c), 'The negative reciprocal of ' + (s < 0 ? '−' : '') + '1/' + k + ' is ' + sgnNum(mp) + '. ' + sgnNum(A[1]) + ' = ' + sgnNum(mp) + ' × ' + f(A[0]) + ' + c → c = ' + sgnNum(c) + '.<br>Answer: <b>y = ' + v113Lin(mp, c) + '</b>');
+  return v113Q(el, 'Find the line perpendicular to ' + v113YLine(s, k, c1) + ' that passes through ' + v113Pt(A) + '. Write it as y = mx + c.', '', '1.2rem');
+}
+function v113SimGeom(el){
+  if (level === 1) {
+    const m = nzrand(-4, 4), c = rr(-6, 6), k = ri(3), sc = v113Pick([2, 3, -2]);
+    let L2, m2 = m, c2 = c;
+    if (k === 0) { do { m2 = nzrand(-4, 4); } while (m2 === m); c2 = rr(-6, 6); L2 = v113YLine(m2, 1, c2); }
+    else { if (k === 1) { do { c2 = rr(-6, 6); } while (c2 === c); } L2 = v107Lin2(sc * m2, -sc, -sc * c2); }
+    const ans = ['Exactly one', 'No solution', 'Infinitely many'][k]; qData.v113 = { m: m, c: c, m2: m2, c2: c2, k: k };
+    return v113Choice(el, 'How many solutions does this pair of equations have?', v113YLine(m, 1, c) + '<br>' + L2, ['Exactly one', 'No solution', 'Infinitely many'], ans, true,
+      'Second line as y = mx + c: ' + v113YLine(m2, 1, c2) + '. ' + (k === 0 ? 'Different gradients, so they cross once' : k === 1 ? 'Same gradient, different intercept: parallel, they never meet' : 'It is the same line') + ': <b>' + ans + '</b>.');
+  }
+  if (level === 2) {
+    const P = [rr(-4, 4), rr(-4, 4)]; let m1, m2, m3; do { m1 = nzrand(-3, 3); m2 = nzrand(-3, 3); m3 = nzrand(-3, 3); } while (m1 === m2 || m3 === m1 || m3 === m2);
+    const yes = Math.random() < 0.5, c1 = P[1] - m1 * P[0], c2 = P[1] - m2 * P[0], c3 = P[1] - m3 * P[0] + (yes ? 0 : v113Pick([1, -1, 2]));
+    qData.v113 = { P: P, m: [m1, m2, m3], c: [c1, c2, c3], yes: yes };
+    return v113Choice(el, 'Do these three lines meet at a single point (are they concurrent)?', v113YLine(m1, 1, c1) + '<br>' + v113YLine(m2, 1, c2) + '<br>' + v113YLine(m3, 1, c3), ['Yes', 'No'], yes ? 'Yes' : 'No', true,
+      'The first two meet where ' + sgnNum(m1) + 'x ' + (c1 < 0 ? '− ' + (-c1) : '+ ' + c1) + ' = ' + sgnNum(m2) + 'x ' + (c2 < 0 ? '− ' + (-c2) : '+ ' + c2) + ', at ' + v113Pt(P) + '.<br>Third line at x = ' + sgnNum(P[0]) + ': y = ' + sgnNum(m3 * P[0] + c3) + (yes ? ' ✓' : ' (not ' + sgnNum(P[1]) + ')') + '. Answer: <b>' + (yes ? 'Yes' : 'No') + '</b>.');
+  }
+  const x1 = rr(-6, 2), x2 = x1 + rr(2, 9), y1 = rr(-5, 5), x3 = rr(-6, 8); let y3; do { y3 = rr(-6, 8); } while (y3 === y1);
+  const vert = Math.random() < 0.4, A = vert ? [y1, x1] : [x1, y1], B = vert ? [y1, x2] : [x2, y1], C = vert ? [y3, x3] : [x3, y3];
+  const area = (x2 - x1) * Math.abs(y3 - y1) / 2; qData.v113 = { A: A, B: B, C: C };
+  v113Num(area, null, 'AB is ' + (vert ? 'vertical' : 'horizontal') + ' with length ' + (x2 - x1) + '. The height from C to AB is ' + Math.abs(y3 - y1) + '.<br>A = ½ × ' + (x2 - x1) + ' × ' + Math.abs(y3 - y1) + ' = <b>' + v113Nm(area) + '</b> square units');
+  return v113Q(el, 'Find the area of triangle ABC.', 'A' + v113Pt(A) + ' B' + v113Pt(B) + ' C' + v113Pt(C), '1.5rem');
+}
+function v113CircEq(h, k, r2){
+  const t = function(v, c){ return c === 0 ? v + '²' : '(' + v + (c > 0 ? ' − ' + c : ' + ' + (-c)) + ')²'; };
+  return t('x', h) + ' + ' + t('y', k) + ' = ' + r2;
+}
+function v113Circle(el){
+  const h = Math.random() < 0.3 ? 0 : rr(-6, 6), k = Math.random() < 0.3 ? 0 : rr(-6, 6);
+  if (level === 1) {
+    const r = v113Pick([5, 10, 13, 15]), kind = ri(3);
+    const tr = { 5: [[3, 4], [4, 3], [0, 5]], 10: [[6, 8], [8, 6]], 13: [[5, 12], [12, 5]], 15: [[9, 12], [12, 9]] };
+    let o; if (kind === 1) { o = v113Pick(tr[r]); } else { do { o = [rr(0, r + 3), rr(0, r + 3)]; } while ((o[0] * o[0] + o[1] * o[1] < r * r) !== (kind === 0) || o[0] * o[0] + o[1] * o[1] === r * r); }
+    o = [o[0] * v113Pick([1, -1]), o[1] * v113Pick([1, -1])];
+    const P = [h + o[0], k + o[1]], L = o[0] * o[0] + o[1] * o[1], ans = ['Inside', 'On', 'Outside'][kind];
+    qData.v113 = { h: h, k: k, r: r, P: P };
+    return v113Choice(el, 'Is the point ' + v113Pt(P) + ' inside, on or outside the circle?', v113CircEq(h, k, r * r), ['Inside', 'On', 'Outside'], ans, true,
+      'Left side at ' + v113Pt(P) + ': ' + (o[0] * o[0]) + ' + ' + (o[1] * o[1]) + ' = ' + L + (L < r * r ? ' < ' : L === r * r ? ' = ' : ' > ') + (r * r) + ', so it is <b>' + ans.toLowerCase() + '</b>.');
+  }
+  const r = rr(1, 10);
+  if (level === 2) {
+    qData.v113 = { h: h, k: k, r: r };
+    v107Gap(['centre (', 0, ', ', 1, ')&nbsp;&nbsp; radius ', 2], [h, k, r], 'Type the centre, then the radius.', 'centre ' + v113Pt([h, k]) + ', radius ' + r,
+      'Change the signs in the brackets: centre <b>' + v113Pt([h, k]) + '</b>. Radius = √' + (r * r) + ' = <b>' + r + '</b>.');
+    return v113Q(el, 'Find the centre and radius of the circle.', v113CircEq(h, k, r * r), '1.8rem');
+  }
+  if (!h && !k) return v113Circle(el);
+  const R3 = Math.max(2, r), right = v113CircEq(h, k, R3 * R3), pool = [v113CircEq(-h, -k, R3 * R3), v113CircEq(h, k, R3), v113CircEq(-h, k, R3 * R3), v113CircEq(h, -k, R3 * R3), v113CircEq(-h, -k, R3), v113CircEq(h, k, 2 * R3)]
+    .filter(function(e, i, a){ return e !== right && a.indexOf(e) === i; });
+  qData.v113 = { h: h, k: k, r: R3 };
+  return v113Choice(el, 'Which equation is the circle with centre ' + v113Pt([h, k]) + ' and radius ' + R3 + '?', '', [right].concat(pool.slice(0, 3)), right, false,
+    'Opposite signs in the brackets and the radius squared: <b>' + right + '</b>.');
+}
+function v113CompSq(el){
+  let b; do { b = 2 * nzrand(-8, 8); } while (Math.abs(b) < 2);
+  const hb = b / 2, sg = b < 0 ? '−' : '+';
+  if (level === 1) {
+    qData.v113 = { b: b };
+    v107Gap(['x² ' + sg + ' ' + Math.abs(b) + 'x + ', 0, ' = (x ' + sg + ' ', 1, ')²'], [hb * hb, Math.abs(hb)], 'Type the missing number, then the number in the bracket.', (hb * hb) + ' and ' + Math.abs(hb),
+      'Half of ' + sgnNum(b) + ' is ' + sgnNum(hb) + ', and (' + sgnNum(hb) + ')² = ' + (hb * hb) + '.<br><b>x² ' + sg + ' ' + Math.abs(b) + 'x + ' + (hb * hb) + ' = (x ' + sg + ' ' + Math.abs(hb) + ')²</b>');
+    el.style.fontSize = '1.2rem'; el.innerHTML = '<div style="' + A_LBL + '">Complete the square.</div>'; return;
+  }
+  if (level === 2) {
+    const c = rr(-12, 15), h = -hb, k = c - hb * hb; qData.v113 = { b: b, c: c };
+    v107Gap(['h = ', 0, '&nbsp;&nbsp;&nbsp; k = ', 1], [h, k], 'Type h, then k.', 'h = ' + sgnNum(h) + ', k = ' + sgnNum(k),
+      v113Expr([[1, 'x²'], [b, 'x'], [c, '']]) + ' = (x ' + sg + ' ' + Math.abs(hb) + ')² ' + (k < 0 ? '− ' + (-k) : '+ ' + k) + '<br>(' + (c) + ' − ' + (hb * hb) + ' = ' + sgnNum(k) + ').<br>In the form (x − h)² + k: <b>h = ' + sgnNum(h) + ', k = ' + sgnNum(k) + '</b>');
+    return v113Q(el, 'Write in the form (x − h)² + k.', v113Expr([[1, 'x²'], [b, 'x'], [c, '']]), '2rem');
+  }
+  let n; do { n = rr(2, 20); } while (Math.sqrt(n) === Math.round(Math.sqrt(n)));
+  const c = hb * hb - n, inner = 'x ' + sg + ' ' + Math.abs(hb);
+  const right = '(' + inner + ' − √' + n + ')(' + inner + ' + √' + n + ')';
+  const other = 'x ' + (b < 0 ? '+' : '−') + ' ' + Math.abs(hb);
+  const opts = [right, '(' + other + ' − √' + n + ')(' + other + ' + √' + n + ')', '(' + inner + ' − ' + n + ')(' + inner + ' + ' + n + ')', '(x ' + sg + ' ' + Math.abs(b) + ' − √' + n + ')(x ' + sg + ' ' + Math.abs(b) + ' + √' + n + ')'];
+  qData.v113 = { b: b, c: c, n: n };
+  return v113Choice(el, 'Factorise by completing the square.', v113Expr([[1, 'x²'], [b, 'x'], [c, '']]), opts, right, false,
+    v113Expr([[1, 'x²'], [b, 'x'], [c, '']]) + ' = (' + inner + ')² − ' + n + ', a difference of two squares.<br><b>' + right + '</b>');
+}
+function v113QuadMore(el){
+  if (level === 6) {
+    const t = ri(3);
+    if (t === 0) { const w = rr(3, 12), d = rr(1, 8), A = w * (w + d), askL = Math.random() < 0.4; qData.v113 = { t: t, w: w, d: d, A: A, askL: askL };
+      v113Num(askL ? w + d : w, null, 'w(w + ' + d + ') = ' + A + ' → w² + ' + d + 'w − ' + A + ' = 0 → (w − ' + w + ')(w + ' + (w + d) + ') = 0.<br>w = ' + w + ' (a length cannot be negative)' + (askL ? ', so the length is <b>' + (w + d) + ' m</b>.' : ': <b>' + w + ' m</b>.'));
+      return v105Story(el, 'A rectangle is ' + d + ' m longer than it is wide. Its area is ' + A + ' m². Find its ' + (askL ? 'length' : 'width') + '.'); }
+    if (t === 1) { const n = rr(5, 20), P = n * (n + 1); qData.v113 = { t: t, n: n };
+      v113Num(n + 1, null, 'n(n + 1) = ' + P + ' → n² + n − ' + P + ' = 0 → (n − ' + n + ')(n + ' + (n + 1) + ') = 0.<br>n = ' + n + ', so the larger number is <b>' + (n + 1) + '</b>.');
+      return v105Story(el, 'The product of two consecutive positive whole numbers is ' + P + '. What is the larger number?'); }
+    const v = 5 * rr(2, 8); qData.v113 = { t: t, v: v };
+    v113Num(v / 5, null, v + 't − 5t² = 0 → 5t(' + (v / 5) + ' − t) = 0 → t = 0 (the throw) or t = <b>' + (v / 5) + '</b> seconds.');
+    return v105Story(el, 'A ball is thrown up. Its height after t seconds is h = ' + v + 't − 5t² metres. After how many seconds does it land?');
+  }
+  let b; do { b = 2 * nzrand(-7, 7); } while (Math.abs(b) < 2);
+  let n; do { n = rr(2, 20); } while (Math.sqrt(n) === Math.round(Math.sqrt(n)));
+  const hb = b / 2, c = hb * hb - n, right = 'x = ' + sgnNum(-hb) + ' ± √' + n;
+  const opts = [right, 'x = ' + sgnNum(hb) + ' ± √' + n, 'x = ' + sgnNum(-hb) + ' ± ' + n, 'x = ' + sgnNum(-b) + ' ± √' + n];
+  qData.v113 = { b: b, c: c, n: n };
+  return v113Choice(el, 'Solve by completing the square.', v113Expr([[1, 'x²'], [b, 'x'], [c, '']]) + ' = 0', opts, right, false,
+    '(x ' + (hb < 0 ? '− ' + (-hb) : '+ ' + hb) + ')² − ' + n + ' = 0 → (x ' + (hb < 0 ? '− ' + (-hb) : '+ ' + hb) + ')² = ' + n + ' → x ' + (hb < 0 ? '− ' + (-hb) : '+ ' + hb) + ' = ±√' + n + '.<br><b>' + right + '</b>');
+}
+function v113TP(a, h, k){
+  const br = h === 0 ? 'x²' : '(x ' + (h > 0 ? '− ' + h : '+ ' + (-h)) + ')²';
+  const co = a === 1 ? '' : a === -1 ? '−' : sgnNum(a);
+  return 'y = ' + co + br + (k ? (k < 0 ? ' − ' + (-k) : ' + ' + k) : '');
+}
+function v113GraphQuad(el){
+  if (level === 1) {
+    const a = v113Pick([1, -1, 2, -2, 3, -3]), h = rr(-6, 6), k = rr(-9, 9); qData.v113 = { a: a, h: h, k: k };
+    v107Gap(['(', 0, ', ', 1, ')'], [h, k], 'Type the x, then the y.', v113Pt([h, k]), 'In y = a(x − h)² + k the turning point is (h, k): <b>' + v113Pt([h, k]) + '</b>.');
+    return v113Q(el, 'Write down the coordinates of the turning point.', v113TP(a, h, k), '2rem');
+  }
+  if (level === 2) {
+    let p, q; do { p = rr(-7, 7); q = rr(-7, 7); } while (p === q || p + q === 0 && Math.random() < 0.5);
+    qData.v113 = { p: p, q: q };
+    v107Gap(['x = ', 0, '&nbsp; and &nbsp;x = ', 1], [p, q], 'Type both, in either order.', 'x = ' + sgnNum(p) + ' and x = ' + sgnNum(q),
+      '0 = ' + v113Expr([[1, 'x²'], [-(p + q), 'x'], [p * q, '']]) + ' = ' + v113Br('x', -p) + v113Br('x', -q) + '<br>So <b>x = ' + sgnNum(p) + '</b> and <b>x = ' + sgnNum(q) + '</b>.');
+    qData.gapUnordered = true;
+    return v113Q(el, 'Find the x-intercepts.', 'y = ' + v113Expr([[1, 'x²'], [-(p + q), 'x'], [p * q, '']]), '2rem');
+  }
+  if (level === 3) {
+    let p, q; do { p = rr(-7, 7); q = rr(-7, 7); } while (p === q || (p + q) % 2);
+    const ax = (p + q) / 2, ty = (ax - p) * (ax - q); qData.v113 = { p: p, q: q };
+    v107Gap(['axis x = ', 0, '&nbsp;&nbsp; turning point (', 1, ', ', 2, ')'], [ax, ax, ty], 'Type the axis, then the turning point.', 'x = ' + sgnNum(ax) + ', ' + v113Pt([ax, ty]),
+      'x-intercepts ' + sgnNum(p) + ' and ' + sgnNum(q) + '. Halfway: x = <b>' + sgnNum(ax) + '</b>.<br>y = (' + sgnNum(ax) + ' − ' + f(p) + ')(' + sgnNum(ax) + ' − ' + f(q) + ') = ' + sgnNum(ty) + '. Turning point <b>' + v113Pt([ax, ty]) + '</b>.');
+    return v113Q(el, 'Find the axis of symmetry and the turning point.', 'y = ' + v113Br('x', -p) + v113Br('x', -q), '2rem');
+  }
+  const a = v113Pick([1, -1]), h = rr(-3, 3), k = a > 0 ? rr(-4, 1) : rr(-1, 4);
+  const right = v113TP(a, h, k), pool = [v113TP(a, -h, k), v113TP(a, h, -k), v113TP(-a, h, k), v113TP(a, -h, -k), v113TP(2 * a, h, k)]
+    .filter(function(e, i, arr){ return e !== right && arr.indexOf(e) === i; });
+  qData.v113 = { a: a, h: h, k: k };
+  qData.workSteps = 'Turning point ' + v113Pt([h, k]) + ', opening ' + (a > 0 ? 'up' : 'down') + ': <b>' + right + '</b>';
+  el.style.fontSize = '1.1rem';
+  return decSetChoice(el, '<div style="' + A_LBL + '">Which equation matches the graph?</div>' + cgSvg(cgCurve(function(x){ return a * (x - h) * (x - h) + k; })),
+    [right].concat(pool.slice(0, 3)).map(v107Opt), v107Opt(right));
+}
+function v113ImageRule(el){
+  if (Math.random() < 0.6) {
+    const a = v113Pick([1, 1, 2, 3, -1]); let h, k; do { h = nzrand(-5, 5); k = rr(-6, 6); } while (!h && !k);
+    const steps = (a === -1 ? 'reflected in the x-axis' : a !== 1 ? 'dilated by a factor of ' + a + ' from the x-axis' : '');
+    const mv = (h ? 'translated ' + Math.abs(h) + ' unit' + (Math.abs(h) === 1 ? '' : 's') + (h > 0 ? ' right' : ' left') : '') + (h && k ? ' and ' : (k ? 'translated ' : '')) + (k ? Math.abs(k) + ' unit' + (Math.abs(k) === 1 ? '' : 's') + (k > 0 ? ' up' : ' down') : '');
+    const right = v113TP(a, h, k), pool = [v113TP(a, -h, k), v113TP(a, h, -k), v113TP(a, -h, -k), v113TP(-a, h, k)].filter(function(e, i, arr){ return e !== right && arr.indexOf(e) === i; });
+    qData.v113 = { a: a, h: h, k: k };
+    return v113Choice(el, 'y = x² is ' + (steps ? steps + ', then ' : '') + mv + '. What is the equation of the image?', '', [right].concat(pool.slice(0, 3)), right, false,
+      (a !== 1 ? 'The ' + (a === -1 ? 'reflection' : 'dilation') + ' gives ' + v113TP(a, 0, 0) + '. ' : '') + 'Moving right ' + h + ' replaces x with (x ' + (h > 0 ? '− ' + h : '+ ' + (-h)) + '); moving up ' + k + ' adds ' + k + '.<br><b>' + right + '</b>');
+  }
+  const m = nzrand(-4, 4), c = rr(-5, 5); let h, k; do { h = rr(-4, 4); k = rr(-5, 5); } while (!h && !k);
+  const C = c - m * h + k, right = 'y = ' + v113Lin(m, C);
+  const pool = ['y = ' + v113Lin(m, c + m * h + k), 'y = ' + v113Lin(m, c - h + k), 'y = ' + v113Lin(m, c + k), 'y = ' + v113Lin(m, c - m * h - k)].filter(function(e, i, arr){ return e !== right && arr.indexOf(e) === i; });
+  qData.v113 = { m: m, c: c, h: h, k: k };
+  return v113Choice(el, 'The line y = ' + v113Lin(m, c) + ' is translated ' + (h ? Math.abs(h) + ' unit' + (Math.abs(h) === 1 ? '' : 's') + (h > 0 ? ' right' : ' left') : '0 units across') + ' and ' + (k ? Math.abs(k) + ' unit' + (Math.abs(k) === 1 ? '' : 's') + (k > 0 ? ' up' : ' down') : '0 units up') + '. What is the image?', '', [right].concat(pool.slice(0, 3)), right, false,
+    'Replace x with (x ' + (h >= 0 ? '− ' + h : '+ ' + (-h)) + ') and add ' + sgnNum(k) + ': y = ' + sgnNum(m) + '(x ' + (h >= 0 ? '− ' + h : '+ ' + (-h)) + ') ' + (c < 0 ? '− ' + (-c) : '+ ' + c) + ' ' + (k < 0 ? '− ' + (-k) : '+ ' + k) + ' → <b>' + right + '</b>');
+}
+
+/* ═══ Topic 6: Probability and Statistics ════════════════════════════ */
+function v113Table(head, rows, opt){
+  const td = 'padding:6px 10px;border:1.5px solid var(--border);text-align:center;';
+  let s = '<table style="border-collapse:collapse;margin:8px auto;font-size:1rem;font-weight:800;">';
+  if (head) s += '<tr>' + head.map(function(h){ return '<th style="' + td + 'background:var(--card);">' + h + '</th>'; }).join('') + '</tr>';
+  rows.forEach(function(r){ s += '<tr>' + r.map(function(c, i){ return '<td style="' + td + (i === 0 && opt && opt.rowHead ? 'background:var(--card);' : '') + (c === '?' ? 'color:var(--accent);' : '') + '">' + c + '</td>'; }).join('') + '</tr>'; });
+  return s + '</table>';
+}
+function v113D(x){ return v113Nm(Math.round(x * 100) / 100); }
+function v113ProbTable(el){
+  const pa = rr(3, 8) / 10, pb = rr(2, 7) / 10, pab = rr(1, Math.round(Math.min(pa, pb) * 10)) / 10;
+  const r2 = function(x){ return Math.round(x * 100) / 100; };
+  const cells = { 'A ∩ B′': r2(pa - pab), 'A′ ∩ B': r2(pb - pab), 'A′ ∩ B′': r2(1 - pa - pb + pab), 'A′': r2(1 - pa), 'B′': r2(1 - pb) };
+  const key = v113Pick(Object.keys(cells)), ans = cells[key];
+  const show = function(k, v){ return k === key ? '?' : v; };
+  qData.v113 = { pa: pa, pb: pb, pab: pab, key: key };
+  v113Num(ans, null, 'Use the totals: ' + { 'A ∩ B′': 'P(A) − P(A ∩ B) = ' + pa + ' − ' + pab, 'A′ ∩ B': 'P(B) − P(A ∩ B) = ' + pb + ' − ' + pab, 'A′ ∩ B′': '1 − P(A) − P(B) + P(A ∩ B) = 1 − ' + pa + ' − ' + pb + ' + ' + pab, 'A′': '1 − ' + pa, 'B′': '1 − ' + pb }[key] + ' = <b>' + v113D(ans) + '</b>');
+  el.style.fontSize = '1.1rem';
+  el.innerHTML = '<div style="' + A_LBL + '">Find P(' + key + ').</div>' + v113Table(['', 'B', 'B′', 'Total'], [
+    ['A', pab, show('A ∩ B′', ''), pa], ['A′', show('A′ ∩ B', ''), show('A′ ∩ B′', ''), show('A′', '')], ['Total', pb, show('B′', ''), 1]], { rowHead: true });
+}
+function v113ThreeStep(el){
+  const t = ri(3); qData.probMark = true;
+  if (t === 0) {
+    const E = v113Pick([['a coin is tossed three times', 'at least one head', 2], ['a die is rolled three times', 'at least one six', 6], ['a spinner with four equal sections (one red) is spun three times', 'at least one red', 4]]);
+    const n = E[2], d = n * n * n, num = d - (n - 1) * (n - 1) * (n - 1); qData.v113 = { t: t, n: n };
+    v113Frac(num, d, 'P(none) = (' + (n - 1) + '/' + n + ')³ = ' + Math.pow(n - 1, 3) + '/' + d + '.<br>P(' + E[1] + ') = 1 − ' + Math.pow(n - 1, 3) + '/' + d + ' = <b>' + simplify(num, d).join('/') + '</b>');
+    return v105Story(el, 'If ' + E[0] + ', what is the probability of ' + E[1] + '? Give a fraction in simplest form.');
+  }
+  const r = rr(2, 6), b = rr(3, 7), n = r + b, D = n * (n - 1) * (n - 2);
+  if (t === 1) { const none = b * (b - 1) * (b - 2); qData.v113 = { t: t, r: r, b: b };
+    v113Frac(D - none, D, 'P(no red) = ' + b + '/' + n + ' × ' + (b - 1) + '/' + (n - 1) + ' × ' + (b - 2) + '/' + (n - 2) + ' = ' + none + '/' + D + '.<br>P(at least one red) = 1 − that = <b>' + simplify(D - none, D).join('/') + '</b>');
+    return v105Story(el, 'A bag holds ' + r + ' red and ' + b + ' blue counters. Three are taken out without replacement. What is the probability that at least one is red? Give a fraction in simplest form.'); }
+  const R3 = r >= 3 ? r : r + 2, N = R3 + b, DD = N * (N - 1) * (N - 2), num = R3 * (R3 - 1) * (R3 - 2); qData.v113 = { t: t, r: R3, b: b };
+  v113Frac(num, DD, 'P(red, red, red) = ' + R3 + '/' + N + ' × ' + (R3 - 1) + '/' + (N - 1) + ' × ' + (R3 - 2) + '/' + (N - 2) + ' = <b>' + simplify(num, DD).join('/') + '</b>');
+  return v105Story(el, 'A bag holds ' + R3 + ' red and ' + b + ' blue counters. Three are taken out without replacement. What is the probability that all three are red? Give a fraction in simplest form.');
+}
+function v113List(v){ return v.join(', '); }
+function v113Summary(el){
+  if (level === 1) {
+    const k = ri(3); let body, why;
+    if (k === 0) { const base = rr(20, 60), v = [0, 0, 0, 0, 0, 0].map(function(){ return base + rr(-6, 6); }); v.push(base * rr(4, 8)); shuffleArr(v); body = 'Weekly earnings ($): ' + v113List(v); why = 'one value is far bigger than the rest (an outlier), so the median'; }
+    else if (k === 1) { body = v113Pick(['A shoe shop wants to know which size to order most of.', 'A canteen wants to know students\' favourite lunch.', 'A survey asks which sport each student plays most.']); why = 'the data is categorical (or the most common value is wanted), so the mode'; }
+    else { const base = rr(30, 70), v = [0, 0, 0, 0, 0, 0, 0].map(function(){ return base + rr(-8, 8); }); body = 'Test scores: ' + v113List(v); why = 'numerical data with no outliers, so the mean'; }
+    const ans = ['Median', 'Mode', 'Mean'][k]; qData.v113 = { k: k };
+    return v113Choice(el, 'Which measure of centre is the best choice?', '<span style="font-size:1.05rem">' + body + '</span>', ['Mean', 'Median', 'Mode'], ans, true, 'It is ' + why + ': <b>' + ans + '</b>.');
+  }
+  const n = rr(7, 12), v = [...Array(n)].map(function(){ return rr(1, 50); });
+  const s = daSorted(v), five = [s[0], daQ1Of(s), daMedianOf(s), daQ3Of(s), s[n - 1]]; qData.v113 = { v: v };
+  v107Gap(['min ', 0, ' Q1 ', 1, ' median ', 2, ' Q3 ', 3, ' max ', 4], five, 'Type all five, smallest first.', five.map(v113Nm).join(', '),
+    'In order: ' + v113List(s) + '.<br>' + (n % 2 ? 'Odd number of values, so the median is left out of both halves.<br>' : '') + 'Five-number summary: <b>' + five.map(v113Nm).join(', ') + '</b>');
+  el.style.fontSize = '1.2rem';
+  el.innerHTML = '<div style="' + A_LBL + '">Find the five-number summary.</div><div style="font-weight:900;">' + v113List(v) + '</div>';
+}
+function v113BackToBack(L, R, nl, nr){
+  const st = {}; L.concat(R).forEach(function(v){ st[Math.floor(v / 10)] = 1; });
+  const ks = Object.keys(st).map(Number), lo = Math.min.apply(null, ks), hi = Math.max.apply(null, ks), rows = [];
+  for (let s = lo; s <= hi; s++) {
+    const l = L.filter(function(v){ return Math.floor(v / 10) === s; }).map(function(v){ return v % 10; }).sort(function(a, b){ return b - a; });
+    const r = R.filter(function(v){ return Math.floor(v / 10) === s; }).map(function(v){ return v % 10; }).sort(function(a, b){ return a - b; });
+    rows.push('<tr><td style="text-align:right;padding:2px 8px;letter-spacing:4px;">' + l.join(' ') + '</td><td style="border-left:2px solid var(--text);border-right:2px solid var(--text);padding:2px 10px;font-weight:900;">' + s + '</td><td style="text-align:left;padding:2px 8px;letter-spacing:4px;">' + r.join(' ') + '</td></tr>');
+  }
+  return '<table style="margin:8px auto;font-size:1.05rem;font-weight:800;border-collapse:collapse;"><tr><th style="padding:2px 8px;">' + nl + '</th><th></th><th style="padding:2px 8px;">' + nr + '</th></tr>' + rows.join('')
+    + '</table><div style="font-size:0.85rem;color:var(--muted);text-align:center;">Key: 3 | 5 | 2 means 53 (left) and 52 (right)</div>';
+}
+function v113Displays(el){
+  if (level === 1) {
+    const g = function(){ const n = rr(7, 11), c = rr(25, 55); return [...Array(n)].map(function(){ return Math.max(10, Math.min(79, c + rr(-15, 15))); }); };
+    const L = g(), R = g(), side = ri(2), stat = ri(2), V = side ? R : L, ans = stat ? daMedianOf(V) : daRangeOf(V), nm = ['Class A', 'Class B'];
+    qData.v113 = { L: L, R: R, side: side, stat: stat };
+    v113Num(ans, null, nm[side] + ' in order: ' + v113List(daSorted(V)) + '.<br>' + (stat ? 'Median' : 'Range') + ' = <b>' + v113Nm(ans) + '</b>');
+    el.style.fontSize = '1.1rem';
+    el.innerHTML = '<div style="' + A_LBL + '">Find the ' + (stat ? 'median' : 'range') + ' of ' + nm[side] + '.</div>' + v113BackToBack(L, R, nm[0], nm[1]);
+    return;
+  }
+  if (level === 2) {
+    const cats = v113Pick([['Soccer', 'Netball', 'Swimming', 'Other'], ['Bus', 'Car', 'Walk', 'Bike']]), bars = ['Year 7', 'Year 8', 'Year 9'], fills = ['var(--accent)', 'var(--green)', '#f0a030', 'var(--border)'];
+    const data = bars.map(function(){ let p; do { p = [rr(1, 5), rr(1, 5), rr(1, 4)]; } while (p[0] + p[1] + p[2] > 9); p.push(10 - p[0] - p[1] - p[2]); return p.map(function(x){ return x * 10; }); });
+    const bi = ri(3), ci = ri(4), ans = data[bi][ci];
+    let s = '';
+    for (let t = 0; t <= 100; t += 10) { const y = 200 - t * 1.7; s += '<line x1="44" y1="' + y + '" x2="300" y2="' + y + '" stroke="var(--border)" stroke-width="1"/><text x="38" y="' + (y + 4) + '" font-size="10" font-weight="700" fill="var(--muted)" text-anchor="end" font-family="Nunito,sans-serif">' + t + '%</text>'; }
+    data.forEach(function(p, i){ let acc = 0; const x = 64 + i * 80;
+      p.forEach(function(v, j){ s += '<rect x="' + x + '" y="' + (200 - (acc + v) * 1.7) + '" width="52" height="' + (v * 1.7) + '" fill="' + fills[j] + '" stroke="var(--text)" stroke-width="1.5"/>'; acc += v; });
+      s += '<text x="' + (x + 26) + '" y="216" font-size="11" font-weight="900" fill="var(--text)" text-anchor="middle" font-family="Nunito,sans-serif">' + bars[i] + '</text>'; });
+    cats.forEach(function(c, j){ s += '<rect x="' + (10 + j * 75) + '" y="226" width="12" height="12" fill="' + fills[j] + '" stroke="var(--text)"/><text x="' + (26 + j * 75) + '" y="236" font-size="11" font-weight="800" fill="var(--text)" font-family="Nunito,sans-serif">' + c + '</text>'; });
+    qData.v113 = { data: data, bi: bi, ci: ci };
+    const below = data[bi].slice(0, ci).reduce(function(a, b){ return a + b; }, 0);
+    v113Num(ans, null, cats[ci] + ' runs from ' + below + '% to ' + (below + ans) + '% in the ' + bars[bi] + ' bar: ' + (below + ans) + ' − ' + below + ' = <b>' + ans + '%</b>');
+    el.style.fontSize = '1.1rem';
+    el.innerHTML = '<div style="' + A_LBL + '">What percentage of ' + bars[bi] + ' students chose ' + cats[ci] + '? (Segments are stacked in the order of the key, from the bottom.)</div>' + v109Svg(s, 244);
+    return;
+  }
+  if (level === 3) {
+    const S = [['the favourite colour of 30 students', 0], ['the number of pets owned by each student in a class', 0], ['the heights of 200 Year 9 students', 1], ['the reaction times of 150 drivers', 1],
+      ['the test marks of two classes of 20 students, to compare them', 2], ['the resting heart rates of the girls and the boys in a class', 2], ['the height and arm span of each student', 3], ['the age and the price of 25 used cars', 3]];
+    const p = v113Pick(S), opts = ['Column graph', 'Histogram', 'Back-to-back stem plot', 'Scatterplot']; qData.v113 = { k: p[1] };
+    return v113Choice(el, 'Which display is the best choice for ' + p[0] + '?', '', opts, opts[p[1]], true,
+      ['One variable with only a few separate values or categories', 'A lot of numerical data, best grouped', 'Two groups of numerical data to compare', 'Two numerical variables measured on each person or item'][p[1]] + ': <b>' + opts[p[1]] + '</b>.');
+  }
+  const mk = function(){ const a = rr(5, 30), b = a + rr(4, 15), c = b + rr(4, 15), d = c + rr(4, 15), e = d + rr(4, 20); return { min: a, q1: b, med: c, q3: d, max: Math.min(100, e) }; };
+  let A, B, q, g = 0;
+  do { A = mk(); B = mk(); q = ri(3); g++; } while ((q === 0 ? Math.abs(A.med - B.med) : q === 1 ? Math.abs((A.q3 - A.q1) - (B.q3 - B.q1)) : Math.abs((A.max - A.min) - (B.max - B.min))) < 4 && g < 200);
+  const px = function(v){ return 30 + v * 2.6; }, box = function(F, y, lbl){ return '<line x1="' + px(F.min) + '" y1="' + y + '" x2="' + px(F.q1) + '" y2="' + y + '" stroke="var(--text)" stroke-width="2"/><line x1="' + px(F.q3) + '" y1="' + y + '" x2="' + px(F.max) + '" y2="' + y + '" stroke="var(--text)" stroke-width="2"/>'
+    + '<rect x="' + px(F.q1) + '" y="' + (y - 16) + '" width="' + (px(F.q3) - px(F.q1)) + '" height="32" fill="var(--card)" stroke="var(--text)" stroke-width="2"/><line x1="' + px(F.med) + '" y1="' + (y - 16) + '" x2="' + px(F.med) + '" y2="' + (y + 16) + '" stroke="var(--accent)" stroke-width="3"/>'
+    + '<line x1="' + px(F.min) + '" y1="' + (y - 8) + '" x2="' + px(F.min) + '" y2="' + (y + 8) + '" stroke="var(--text)" stroke-width="2"/><line x1="' + px(F.max) + '" y1="' + (y - 8) + '" x2="' + px(F.max) + '" y2="' + (y + 8) + '" stroke="var(--text)" stroke-width="2"/>'
+    + '<text x="4" y="' + (y + 4) + '" font-size="12" font-weight="900" fill="var(--text)" font-family="Nunito,sans-serif">' + lbl + '</text>'; };
+  let s = box(A, 50, 'A') + box(B, 120, 'B') + '<line x1="' + px(0) + '" y1="165" x2="' + px(100) + '" y2="165" stroke="var(--text)" stroke-width="2"/>';
+  for (let t = 0; t <= 100; t += 10) s += '<line x1="' + px(t) + '" y1="165" x2="' + px(t) + '" y2="171" stroke="var(--text)"/><text x="' + px(t) + '" y="184" font-size="10" font-weight="700" fill="var(--muted)" text-anchor="middle" font-family="Nunito,sans-serif">' + t + '</text>';
+  const val = function(F){ return q === 0 ? F.med : q === 1 ? F.q3 - F.q1 : F.max - F.min; }, ans = val(A) > val(B) ? 'Group A' : 'Group B', what = ['the higher median', 'the larger interquartile range', 'the larger range'][q];
+  qData.v113 = { A: A, B: B, q: q };
+  qData.workSteps = (q === 0 ? 'Medians' : q === 1 ? 'IQRs' : 'Ranges') + ': A ' + val(A) + ', B ' + val(B) + '. <b>' + ans + '</b> has ' + what + '.';
+  el.style.fontSize = '1.1rem';
+  return decSetChoice(el, '<div style="' + A_LBL + '">Which group has ' + what + '?</div>' + v109Svg(s, 192), ['Group A', 'Group B'], ans, true);
+}
+function v113Corr(P){ const n = P.length, mx = P.reduce(function(a, p){ return a + p[0]; }, 0) / n, my = P.reduce(function(a, p){ return a + p[1]; }, 0) / n;
+  let sxy = 0, sxx = 0, syy = 0; P.forEach(function(p){ sxy += (p[0] - mx) * (p[1] - my); sxx += (p[0] - mx) * (p[0] - mx); syy += (p[1] - my) * (p[1] - my); }); return sxy / Math.sqrt(sxx * syy); }
+function v113Bivariate(el){
+  if (level === 1) {
+    const S = [['hours spent studying', 'test score'], ['the temperature', 'number of ice creams sold'], ['the age of a car', 'value of the car'], ['hours of sunlight', 'height of a plant'],
+      ['amount of fertiliser used', 'crop yield'], ['distance travelled', 'taxi fare'], ['hours of practice', 'number of goals scored']], p = v113Pick(S);
+    qData.v113 = { p: p };
+    return v113Choice(el, 'Which is the explanatory variable?', '<span style="font-size:1.1rem">' + p[0] + ' and ' + p[1] + '</span>', [p[0], p[1]], p[0], false,
+      'A change in ' + p[0] + ' could explain a change in ' + p[1] + ', so <b>' + p[0] + '</b> is explanatory.');
+  }
+  if (level === 2) {
+    const C = [['strong positive linear', 1, 0.85, 1.01], ['moderate positive linear', 1, 0.55, 0.75], ['weak positive linear', 1, 0.25, 0.45], ['strong negative linear', -1, 0.85, 1.01],
+      ['moderate negative linear', -1, 0.55, 0.75], ['weak negative linear', -1, 0.25, 0.45], ['no association', 1, 0, 0.12]];
+    const k = ri(C.length), c = C[k], noise = [0.6, 2.2, 4.5, 0.6, 2.2, 4.5, 99][k];
+    let P, r, g = 0;
+    do { P = [...Array(16)].map(function(){ const x = rr(10, 100) / 10; return [x, k === 6 ? rr(5, 95) / 10 : 5 + c[1] * (x - 5.5) * 0.8 + (Math.random() - 0.5) * noise * 2]; }); r = v113Corr(P); g++; }
+    while ((Math.abs(r) < c[2] || Math.abs(r) > c[3] || (k < 6 && Math.sign(r) !== c[1]) || P.some(function(p){ return p[1] < 0.3 || p[1] > 10; })) && g < 3000);
+    let s = '<line x1="30" y1="210" x2="290" y2="210" stroke="var(--text)" stroke-width="2"/><line x1="30" y1="210" x2="30" y2="14" stroke="var(--text)" stroke-width="2"/>';
+    P.forEach(function(p){ s += '<circle cx="' + (30 + p[0] * 25).toFixed(1) + '" cy="' + (210 - p[1] * 19).toFixed(1) + '" r="4.5" fill="var(--accent)"/>'; });
+    const others = shuffleArr(C.map(function(x){ return x[0]; }).filter(function(x){ return x !== c[0]; })).slice(0, 3);
+    qData.v113 = { k: k, r: r };
+    qData.workSteps = 'The points ' + (k === 6 ? 'show no pattern' : 'go ' + (c[1] > 0 ? 'up' : 'down') + ' to the right and ' + ['lie close to', 'lie fairly close to', 'are spread loosely around'][k % 3] + ' a straight line') + ': <b>' + c[0] + '</b>.';
+    el.style.fontSize = '1.1rem';
+    return decSetChoice(el, '<div style="' + A_LBL + '">Describe the association.</div>' + v109Svg(s, 220), [c[0]].concat(others), c[0]);
+  }
+  if (level === 3) {
+    const S = v113Pick([['score', 'hours of study', 'hours'], ['price ($)', 'age of the car (years)', 'years'], ['height (cm)', 'age (years)', 'years']]);
+    const a = rr(20, 80), b = v113Pick([-1, 1]) * rr(15, 95) / 10, x = rr(2, 9), back = Math.random() < 0.35, y = Math.round((a + b * x) * 100) / 100;
+    qData.v113 = { a: a, b: b, x: x, back: back };
+    if (back) { v113Num(x, null, v113Nm(y) + ' = ' + a + ' ' + (b < 0 ? '− ' : '+ ') + v113Nm(Math.abs(b)) + 'x → x = (' + v113Nm(y) + ' − ' + a + ') ÷ ' + v113Nm(b) + ' = <b>' + x + '</b>');
+      return v105Story(el, 'The line of good fit is ' + S[0] + ' = ' + a + ' ' + (b < 0 ? '− ' : '+ ') + v113Nm(Math.abs(b)) + ' × ' + S[1] + '. Find the ' + S[1] + ' when the ' + S[0] + ' is ' + v113Nm(y) + '.'); }
+    v113Num(y, null, a + ' ' + (b < 0 ? '− ' : '+ ') + v113Nm(Math.abs(b)) + ' × ' + x + ' = <b>' + v113Nm(y) + '</b>');
+    return v105Story(el, 'The line of good fit is ' + S[0] + ' = ' + a + ' ' + (b < 0 ? '− ' : '+ ') + v113Nm(Math.abs(b)) + ' × ' + S[1] + '. Predict the ' + S[0] + ' when the ' + S[1] + ' is ' + x + '.');
+  }
+  if (level === 4) {
+    const lo = rr(2, 20), hi = lo + rr(8, 30), inside = Math.random() < 0.5, v = inside ? rr(lo + 1, hi - 1) : v113Pick([rr(Math.max(0, lo - 10), lo - 1), rr(hi + 1, hi + 15)]);
+    const ans = inside ? 'Interpolation' : 'Extrapolation'; qData.v113 = { lo: lo, hi: hi, v: v };
+    return v113Choice(el, 'A line of good fit was made from data with x values from ' + lo + ' to ' + hi + '. Using it to predict at x = ' + v + ' is…', '', ['Interpolation', 'Extrapolation'], ans, true,
+      v + ' is ' + (inside ? 'inside' : 'outside') + ' the range ' + lo + ' to ' + hi + ': <b>' + ans + '</b>.');
+  }
+  const cols = ['Walk', 'Bus', 'Car'], rows2 = ['Year 7', 'Year 8'], T = [...Array(2)].map(function(){ return cols.map(function(){ return rr(4, 30); }); });
+  const ci = ri(3), ri2 = ri(2), tot = T[0][ci] + T[1][ci], ans = T[ri2][ci] / tot * 100;
+  qData.v113 = { T: T, ci: ci, ri: ri2 };
+  v113Num(ans, 1, T[ri2][ci] + ' of the ' + tot + ' who ' + (cols[ci] === 'Walk' ? 'walk' : 'come by ' + cols[ci].toLowerCase()) + ': ' + T[ri2][ci] + ' ÷ ' + tot + ' × 100 = <b>' + v113Fx(ans, 1) + '%</b>');
+  el.style.fontSize = '1.1rem';
+  el.innerHTML = '<div style="' + A_LBL + '">What percentage of the students who ' + (cols[ci] === 'Walk' ? 'walk' : 'come by ' + cols[ci].toLowerCase()) + ' are in ' + rows2[ri2] + '? Correct to 1 decimal place.</div>'
+    + v113Table(['', 'Walk', 'Bus', 'Car'], [['Year 7'].concat(T[0]), ['Year 8'].concat(T[1]), ['Total'].concat(cols.map(function(c, i){ return T[0][i] + T[1][i]; }))], { rowHead: true });
+}
+function v113ProbDist(el){
+  const N = rr(4, 5), xs = [...Array(N)].map(function(_, i){ return i; });
+  let ps; do { ps = xs.map(function(){ return rr(1, 9) * 5; }); } while (ps.reduce(function(a, b){ return a + b; }, 0) !== 100);
+  const P = ps.map(function(p){ return p / 100; });
+  if (level === 3) {
+    const n = v113Pick([20, 25, 40, 50]); let fr; do { fr = xs.map(function(){ return rr(1, n / 2); }); } while (fr.reduce(function(a, b){ return a + b; }, 0) !== n);
+    const k = ri(N), ans = fr[k] / n; qData.v113 = { fr: fr, k: k, n: n };
+    v113Num(ans, null, 'P(X = ' + k + ') = ' + fr[k] + ' ÷ ' + n + ' = <b>' + v113Nm(ans) + '</b>');
+    el.style.fontSize = '1.1rem';
+    el.innerHTML = '<div style="' + A_LBL + '">A spinner was spun ' + n + ' times. Use the results to estimate P(X = ' + k + ') as a decimal.</div>' + v113Table(['x'].concat(xs), [['Frequency'].concat(fr)], { rowHead: true });
+    return;
+  }
+  if (level === 1) {
+    const t = ri(4), k = rr(1, N - 2); let sel, txt;
+    if (t === 0) { sel = xs.filter(function(x){ return x >= k; }); txt = 'X ≥ ' + k; } else if (t === 1) { sel = xs.filter(function(x){ return x < k; }); txt = 'X < ' + k; }
+    else if (t === 2) { sel = [k]; txt = 'X = ' + k; } else { sel = xs.filter(function(x){ return x >= 1 && x <= N - 2; }); txt = '1 ≤ X ≤ ' + (N - 2); }
+    const ans = sel.reduce(function(a, x){ return a + ps[x]; }, 0) / 100; qData.v113 = { ps: ps, sel: sel };
+    v113Num(ans, null, 'P(' + txt + ') = ' + sel.map(function(x){ return v113Nm(P[x]); }).join(' + ') + ' = <b>' + v113Nm(ans) + '</b>');
+    el.style.fontSize = '1.1rem';
+    el.innerHTML = '<div style="' + A_LBL + '">Find P(' + txt + ').</div>' + v113Table(['x'].concat(xs), [['P(X = x)'].concat(P.map(v113Nm))], { rowHead: true });
+    return;
+  }
+  if (level === 2) {
+    const k = ri(N); qData.v113 = { ps: ps, k: k };
+    v113Num(P[k], null, 'They add to 1: 1 − (' + P.filter(function(_, i){ return i !== k; }).map(v113Nm).join(' + ') + ') = <b>' + v113Nm(P[k]) + '</b>');
+    el.style.fontSize = '1.1rem';
+    el.innerHTML = '<div style="' + A_LBL + '">Find the missing probability.</div>' + v113Table(['x'].concat(xs), [['P(X = x)'].concat(P.map(function(p, i){ return i === k ? '?' : v113Nm(p); }))], { rowHead: true });
+    return;
+  }
+  const E = xs.reduce(function(a, x){ return a + x * ps[x]; }, 0) / 100; qData.v113 = { ps: ps };
+  v113Num(E, null, 'E(X) = ' + xs.map(function(x){ return x + ' × ' + v113Nm(P[x]); }).join(' + ') + ' = <b>' + v113Nm(E) + '</b>');
+  el.style.fontSize = '1.1rem';
+  el.innerHTML = '<div style="' + A_LBL + '">Find the expected value E(X).</div>' + v113Table(['x'].concat(xs), [['P(X = x)'].concat(P.map(v113Nm))], { rowHead: true });
+}
+
+/* ═══ Topic 7: Geometry ══════════════════════════════════════════════ */
+function v113Solve(a, b, c, d, x){ /* a x + b = c x + d, with the answer x */ return (a - c) + 'x = ' + (d - b) + ' → x = <b>' + x + '</b>'; }
+function v113CongUnknowns(el){
+  const L = v109Letters(6), T1 = L.slice(0, 3), T2 = L.slice(3, 6);
+  if (level === 1) {
+    const i = ri(3), j = (i + 1) % 3, angle = Math.random() < 0.4, x = rr(2, 15), both = Math.random() < 0.5;
+    let a, b, c, d; a = rr(2, 5); b = rr(-9, 12);
+    if (both) { do { c = rr(1, 6); } while (c === a); d = (a - c) * x + b; } else { c = 0; d = a * x + b; }
+    if (angle && (a * x + b < 20 || a * x + b > 160)) return v113CongUnknowns(el);
+    if (!angle && a * x + b <= 0) return v113CongUnknowns(el);
+    const e1 = v113Lin(a, b), e2 = both ? v113Lin(c, d) : String(d), deg = angle ? '°' : '';
+    const p1 = angle ? '∠' + T1[i] : T1[i] + T1[j], p2 = angle ? '∠' + T2[i] : T2[i] + T2[j];
+    qData.v113 = { a: a, b: b, c: c, d: d, x: x };
+    v113Num(x, null, 'From the letter order, ' + p1 + ' matches ' + p2 + ', so ' + e1 + ' = ' + e2 + '.<br>' + v113Solve(a, b, c, d, x));
+    return v105Story(el, '△' + T1.join('') + ' ≅ △' + T2.join('') + '. ' + p1 + ' = ' + (angle ? '(' + e1 + ')°' : e1) + ' and ' + p2 + ' = ' + (angle && both ? '(' + e2 + ')°' : e2 + deg) + '. Find x.');
+  }
+  const A = T1[0], B = T1[1], C = T1[2], t = ri(3), x = rr(3, 20);
+  if (t === 0) { const base = rr(30, 80), a = rr(2, 4), b = base - a * x; if (b < -20 || b > 40) return v113CongUnknowns(el); qData.v113 = { t: t, base: base, a: a, b: b, x: x };
+    v113Num(x, null, 'The base angles of an isosceles triangle are equal: ' + v113Lin(a, b) + ' = ' + base + '.<br>' + v113Solve(a, b, 0, base, x));
+    return v105Story(el, 'In △' + A + B + C + ', ' + A + B + ' = ' + A + C + '. ∠' + B + ' = (' + v113Lin(a, b) + ')° and ∠' + C + ' = ' + base + '°. Find x.'); }
+  if (t === 1) { const apex = 2 * rr(10, 60), base = (180 - apex) / 2, a = rr(2, 4), b = base - a * x; if (b < -20 || b > 40) return v113CongUnknowns(el); qData.v113 = { t: t, apex: apex, a: a, b: b, x: x };
+    v113Num(x, null, 'Base angles: (180 − ' + apex + ') ÷ 2 = ' + base + '°. So ' + v113Lin(a, b) + ' = ' + base + '.<br>' + v113Solve(a, b, 0, base, x));
+    return v105Story(el, 'In △' + A + B + C + ', ' + A + B + ' = ' + A + C + '. ∠' + A + ' = ' + apex + '° and ∠' + B + ' = (' + v113Lin(a, b) + ')°. Find x.'); }
+  let a, c; do { a = rr(2, 6); c = rr(1, 5); } while (a === c);
+  const b = rr(-6, 6), d = (a - c) * x + b; if (a * x + b <= 0) return v113CongUnknowns(el); qData.v113 = { t: t, a: a, b: b, c: c, d: d, x: x };
+  v113Num(x, null, 'The two equal sides: ' + v113Lin(a, b) + ' = ' + v113Lin(c, d) + '.<br>' + v113Solve(a, b, c, d, x));
+  return v105Story(el, 'In isosceles △' + A + B + C + ', ' + A + B + ' = ' + A + C + '. ' + A + B + ' = ' + v113Lin(a, b) + ' and ' + A + C + ' = ' + v113Lin(c, d) + '. Find x.');
+}
+function v113QuadEq(el){
+  const t = ri(4), x = rr(3, 20), L = 'ABCD';
+  if (t === 2) { let a, c; do { a = rr(2, 5); c = rr(1, 4); } while (a === c && false);
+    const S = 180, b = rr(-10, 40), d = S - (a + c) * x - b; if (d < -40 || d > 80 || a * x + b <= 10 || c * x + d <= 10) return v113QuadEq(el);
+    qData.v113 = { t: t, a: a, b: b, c: c, d: d, x: x };
+    v113Num(x, null, 'Co-interior angles of a parallelogram add to 180°: ' + v113Lin(a, b) + ' + ' + v113Lin(c, d) + ' = 180 → ' + (a + c) + 'x + ' + (b + d) + ' = 180 → x = <b>' + x + '</b>');
+    return v105Story(el, 'In parallelogram ABCD, ∠A = (' + v113Lin(a, b) + ')° and ∠B = (' + v113Lin(c, d) + ')°. Find x.'); }
+  let a, c; do { a = rr(2, 7); c = rr(1, 6); } while (a === c);
+  const b = rr(-8, 10), d = (a - c) * x + b; if (a * x + b <= 0) return v113QuadEq(el);
+  const S = [['parallelogram ABCD', 'AB', 'DC', 'opposite sides of a parallelogram are equal', ''], ['parallelogram ABCD', '∠A', '∠C', 'opposite angles of a parallelogram are equal', '°'],
+    ['rectangle ABCD', 'diagonal AC', 'diagonal BD', 'the diagonals of a rectangle are equal', ''], ['rhombus ABCD', 'AB', 'BC', 'all four sides of a rhombus are equal', '']][t === 2 ? 0 : t === 3 ? 3 : t];
+  if (S[4] && (a * x + b >= 180 || c * x + d >= 180)) return v113QuadEq(el);
+  qData.v113 = { t: t, a: a, b: b, c: c, d: d, x: x };
+  v113Num(x, null, 'The ' + S[3] + ': ' + v113Lin(a, b) + ' = ' + v113Lin(c, d) + '.<br>' + v113Solve(a, b, c, d, x));
+  const w = function(e){ return S[4] ? '(' + e + ')°' : e; };
+  return v105Story(el, 'In ' + S[0] + ', ' + S[1] + ' = ' + w(v113Lin(a, b)) + ' and ' + S[2] + ' = ' + w(v113Lin(c, d)) + '. Find x.');
+}
+function v113Altitude(el){
+  const p = rr(2, 16), q = rr(2, 16), t = ri(2);
+  const pre = 'In △ABC the right angle is at C. The altitude CD meets the hypotenuse AB at D, with AD = ' + p + ' cm and DB = ' + q + ' cm. ';
+  if (t === 0) { const h = Math.sqrt(p * q), ex = h === Math.round(h); qData.v113 = { t: t, p: p, q: q };
+    v113Num(h, ex ? null : 2, 'CD² = AD × DB = ' + p + ' × ' + q + ' = ' + (p * q) + ' → CD = <b>' + (ex ? h : v113Fx(h, 2)) + ' cm</b>');
+    return v105Story(el, pre + 'Find CD' + (ex ? '.' : ', correct to 2 decimal places.')); }
+  const c = p + q, a = Math.sqrt(p * c), ex = a === Math.round(a); qData.v113 = { t: t, p: p, q: q };
+  v113Num(a, ex ? null : 2, 'AC² = AD × AB = ' + p + ' × ' + c + ' = ' + (p * c) + ' → AC = <b>' + (ex ? a : v113Fx(a, 2)) + ' cm</b>');
+  return v105Story(el, pre + 'Find AC' + (ex ? '.' : ', correct to 2 decimal places.'));
+}
+/* ═══ end v113 ═══ */
+
+
 
 (function applyLevelOrder(){
   /* skills sharing a lvKey move together, which is the point of keying on it */
@@ -12278,7 +13721,9 @@ function nextQCore() {
      percentage error is a new L4 on Percentage Increase & Decrease. Routing both
      from here rather than from inside eleven generators means no existing
      generator changed at all. */
-  if (skill === 'pctChange' && level === 4) { genPctError(el); }
+  /* v113: the 8MAS gap levels go first (some sit on skills owned by earlier blocks) */
+  if (isV113Level()) { genV113Level(el); }
+  else if (skill === 'pctChange' && level === 4) { genPctError(el); }
   /* v105: Year 8 gap levels and skills, one map and one dispatcher */
   else if (isV105Level()) { genV105Level(el); }
   /* v107: gap levels and skills for Year 9 Core, Year 9 Pathways and Year 8 SEAL */
@@ -12293,6 +13738,8 @@ function nextQCore() {
   else if (isProbSkill()) { genProb(el); }
   /* v102: the measurement strand, the same way. */
   else if (isMeasSkill()) { genMeas(el); }
+  /* v112: Times Tables and Division Facts (one card per table) */
+  else if (isV112Skill(skill)) { genV112Level(el); }
   else if (skill === 'timesTables') {
     const tbl = ttList();
     const n1 = tbl[ri(tbl.length)], n2 = tbl[ri(tbl.length)];
