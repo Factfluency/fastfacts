@@ -1,3 +1,4 @@
+<!-- Sandy Fast Facts · v118.1 (Laura, 22 Dec 2026). ⭐ MUST-KNOW LEVELS (Year 9 Core): 216 levels from the booklet worked examples make up about 3 in 4 Mixed Practice questions, every other level still comes up occasionally, Exam Practice is shared evenly across the five ALTs, and a level does not repeat within eight questions. 🔗 HOMEWORK LINKS: ?go=y9c-2 opens an ALT, ?go=trigCalc-3 opens a level. 🎲 DAILY MIX BY COURSE: two levels from the ALT practised last, one prerequisite, one from an earlier ALT; students with no course keep the old mix. New key ff_alt_<profile> (last ALT). No level, level number, band, existing ff_ key, share-line, id or lvKey changed. The v117 .bas still matches. v118.1: the last em dashes (16 level descriptions) removed. -->
 <!-- Sandy Fast Facts · v117 (Laura, 22 Dec 2026). 📊💰 YEAR 9 CORE TOPICS 4 AND 5 GAP LEVELS: 42 new levels in 15 new skills, one map (V117_SKILLS) and one dispatcher (genV117Level), added to 9 Core ALTs 4 and 5. With these, every Year 9 Core exam topic has its gap levels. Statistics: Venn missing values, with and without replacement, grouped data and histograms, tables and line graphs, misleading graphs, building stem plots and boxplots, the effect of an extra value. Finance: multipliers, wages and salaries, overtime, net pay, tax table, simple interest problems, compound interest. No existing level, level number, band, ff_ key, share-line, id or lvKey changed. The .bas MUST be redeployed. -->
 <!-- Sandy Fast Facts · v116 (Laura, 22 Dec 2026). 📈 YEAR 9 CORE TOPIC 3 GAP LEVELS: 23 new levels in 8 new skills, one map (V116_SKILLS) and one dispatcher (genV116Level), all added to 9 Core ALT 3. Points and rules of a line, equations of special lines, writing the equation of a line, using direct proportion, linear rules in real life, combining index laws, powers with brackets and fractions, writing with positive indices. No existing level, level number, band, ff_ key, share-line, id or lvKey changed. The .bas MUST be redeployed. -->
 <!-- Sandy Fast Facts · v115 (Laura, 22 Dec 2026). 📐 YEAR 9 CORE TOPIC 2 GAP LEVELS: 23 new levels (8 new skills and Units of Area L4), one map (V115_SKILLS, V115_APPEND) and one dispatcher (genV115Level), all added to 9 Core ALT 2. Right triangles inside shapes, trigonometry on the calculator, angles to the nearest degree, elevation and depression diagrams, perimeter of composite shapes, sectors to 2 d.p., perimeter or area problems, square pyramids from the slant height. No existing level number moves. 🎚️ BANDS LOWERED on 40 levels Laura asked to be reviewed (V115_LOWER). No ff_ key, share-line, id or lvKey changed. The .bas MUST be redeployed. -->
@@ -2258,7 +2259,7 @@ body {
 <div id="s-mix" class="screen">
   <button class="back-btn" onclick="goHome()">← Back home</button>
   <div class="slabel">🎲 Daily Mix</div>
-  <p class="mix-intro">Four skills picked for you today, weighted toward what you've been working on, with a couple of others to keep it fresh. <span id="mixProgress" class="mix-prog"></span></p>
+  <p class="mix-intro">Four skills picked for you today: what you are working on now, plus some to keep fresh. <span id="mixProgress" class="mix-prog"></span></p>
   <div id="mixList"></div>
   <div style="height:10px"></div>
   <button class="btn-ghost" onclick="reshuffleMix()" style="font-size:0.85rem;padding:10px">🔄 Shuffle the mix</button>
@@ -3307,7 +3308,7 @@ const LEVEL_DEFS = {
   fid: [
     { title:'Level 1: Shaded Shapes', desc:'A circle or bar is split into equal parts and some are shaded. Write the fraction shaded. On this level the fraction is already in simplest form.', examples:['3 of 7 slices \u2192 3/7', '2 of 5 parts \u2192 2/5', '5 of 9 \u2192 5/9'] },
     { title:'Level 2: Grids', desc:'A grid of 10, 20, 25, 50 or 100 squares with some shaded. Write the fraction shaded. Still already in simplest form.', examples:['7 of 10 \u2192 7/10', '9 of 20 \u2192 9/20', '33 of 100 \u2192 33/100'] },
-    { title:'Level 3: In Simplest Form', desc:'Now the shaded count and the answer are different \u2014 count the shaded parts, write the fraction, then simplify it.', examples:['6 of 8 \u2192 3/4', '15 of 20 \u2192 3/4', '8 of 12 \u2192 2/3'] },
+    { title:'Level 3: In Simplest Form', desc:'Now the shaded count and the answer are different: count the shaded parts, write the fraction, then simplify it.', examples:['6 of 8 \u2192 3/4', '15 of 20 \u2192 3/4', '8 of 12 \u2192 2/3'] },
   ],
   /* ── v96 — Index Notation & Expanded Form (VC2M7N02) ── */
   ixe: [
@@ -3319,15 +3320,15 @@ const LEVEL_DEFS = {
   dqt: [
     { title:'Level 1: Lower Quartile (Q1)', desc:'Order the data, split it at the median (leaving the median out if there is an odd number), and find the median of the LOWER half.', examples:['11 values \u2192 Q1 is the 3rd', '7 values \u2192 Q1 is the 2nd'] },
     { title:'Level 2: Upper Quartile (Q3)', desc:'The same split, but the median of the UPPER half.', examples:['11 values \u2192 Q3 is the 9th', '7 values \u2192 Q3 is the 6th'] },
-    { title:'Level 3: Interquartile Range', desc:'IQR = Q3 \u2212 Q1. The spread of the middle half of the data \u2014 unaffected by an outlier at either end, which is why it beats the range.', examples:['Q1 = 63, Q3 = 85 \u2192 IQR 22'] },
+    { title:'Level 3: Interquartile Range', desc:'IQR = Q3 \u2212 Q1. The spread of the middle half of the data: unaffected by an outlier at either end, which is why it beats the range.', examples:['Q1 = 63, Q3 = 85 \u2192 IQR 22'] },
     { title:'Level 4: From a Dot Plot', desc:'The same job, but read off a dot plot. A dot plot is already in order, so count in from each end.', examples:['count in to Q1 and Q3, then subtract'] },
-    { title:'Level 5: From a Stem Plot', desc:'The IQR from a stem-and-leaf plot. Also already in order \u2014 count the leaves.', examples:['count in to Q1 and Q3, then subtract'] },
+    { title:'Level 5: From a Stem Plot', desc:'The IQR from a stem-and-leaf plot. Also already in order: count the leaves.', examples:['count in to Q1 and Q3, then subtract'] },
     { title:'Level 6: From a Box Plot', desc:'A box plot draws the quartiles: the BOX runs from Q1 to Q3, so its width is the IQR. Read Q1, Q3 or the IQR straight off the scale.', examples:['box from 30 to 55 \u2192 IQR 25'] },
   ],
   /* ── v96 — Gradient & y-Intercept from an Equation (SEAL exam MC Q7) ── */
   gre: [
     { title:'Level 1: From y = mx + c', desc:'The equation is already in y = mx + c form. Tap the gradient and y-intercept. The number in front of x is m; the number on its own is c.', examples:['y = 3x \u2212 2 \u2192 gradient 3, (0, \u22122)'] },
-    { title:'Level 2: Rearrange First', desc:'The equation is in the form ax + by = c. Get y on its own \u2014 divide EVERY term by the number in front of y \u2014 then read the gradient and intercept.', examples:['4y + 8x = 12 \u2192 y = \u22122x + 3 \u2192 gradient \u22122, (0, 3)'] },
+    { title:'Level 2: Rearrange First', desc:'The equation is in the form ax + by = c. Get y on its own. Divide EVERY term by the number in front of y, then read the gradient and intercept.', examples:['4y + 8x = 12 \u2192 y = \u22122x + 3 \u2192 gradient \u22122, (0, 3)'] },
     { title:'Level 3: Sketch It', desc:'Sketch the line by the gradient\u2013intercept method: tap the y-intercept, then step across 1 and up or down by the gradient and tap that point.', examples:['y = 2x \u2212 1 \u2192 tap (0, \u22121) then (1, 1)'] },
   ],
   /* ── v96 — Matching Equations & Graphs (SEAL exam MC Q10, Section B Q5c) ── */
@@ -3352,8 +3353,8 @@ const LEVEL_DEFS = {
   ],
   /* ── v93 — Terminating & Recurring Decimals (VC2M8N03) ── */
   trd: [
-    { title:'Level 1: Terminating or Recurring?', desc:'Four fractions are shown. Tap the one that gives the kind of decimal named in the question. Simplify first, then strip every 2 and every 5 from the denominator \u2014 if 1 is left it terminates.', examples:['3/8 \u2192 terminating', '5/12 \u2192 recurring', '7/20 \u2192 terminating'] },
-    { title:'Level 2: Write the Decimal', desc:'Write a terminating fraction as a decimal. Every fraction on this level does stop \u2014 type the exact decimal.', examples:['3/8 = 0.375', '7/20 = 0.35', '9/16 = 0.5625'] },
+    { title:'Level 1: Terminating or Recurring?', desc:'Four fractions are shown. Tap the one that gives the kind of decimal named in the question. Simplify first, then strip every 2 and every 5 from the denominator: if 1 is left it terminates.', examples:['3/8 \u2192 terminating', '5/12 \u2192 recurring', '7/20 \u2192 terminating'] },
+    { title:'Level 2: Write the Decimal', desc:'Write a terminating fraction as a decimal. Every fraction on this level does stop: type the exact decimal.', examples:['3/8 = 0.375', '7/20 = 0.35', '9/16 = 0.5625'] },
     { title:'Level 3: Recurring Decimal \u2192 Fraction', desc:'A dot above a digit means it repeats forever. One repeating digit sits over 9, two repeating digits over 99. Give the fraction in simplest form.', examples:['0.4\u0307 = 4/9', '0.2\u03077\u0307 = 3/11', '0.6\u0307 = 2/3'] },
   ],
   /* ── v77 — Number Classification ── */
@@ -3501,14 +3502,14 @@ const LEVEL_DEFS = {
     { title:'Level 3: Term Notation',       desc:'aₙ means the nth term. Read the term the question asks for straight off the sequence.', examples:['5, 8, 11, 14, 17 → a₃ = 11'] },
     { title:'Level 4: Next Two Terms',      desc:'Work out the rule, then fill in the next two terms.', examples:['18, 24, 30, 36, ▢, ▢ → 42, 48'] },
     { title:'Level 5: First Five Terms',    desc:'You are given a starting value and a rule in words. Write down the first five terms.', examples:['Start at 5, add 3 → 5, 8, 11, 14, 17'] },
-    { title:'Level 6: Two-Step Rules', desc:'The rule takes TWO steps \u2014 multiply, then add or subtract. These patterns are neither arithmetic nor geometric, so look at what happens between each pair of terms.', examples:['3, 7, 15, 31, 63 (\u00d72 + 1)', '2, 7, 22, 67 (\u00d73 + 1)'] },
+    { title:'Level 6: Two-Step Rules', desc:'The rule takes TWO steps: multiply, then add or subtract. These patterns are neither arithmetic nor geometric, so look at what happens between each pair of terms.', examples:['3, 7, 15, 31, 63 (\u00d72 + 1)', '2, 7, 22, 67 (\u00d73 + 1)'] },
   ],
   ase: [
     { title:'Level 1: Common Difference (d)', desc:'Subtract any term from the one after it to find the common difference d.', examples:['5, 8, 11, 14 → d = 3'] },
     { title:'Level 2: Next Three Terms',      desc:'Keep adding the common difference to find the next three terms.', examples:['5, 8, 11, 14 → 17, 20, 23'] },
     { title:'Level 3: Write the nth Term Rule', desc:'Fill in the boxes for aₙ = a₁ + (n − 1)d.', examples:['5, 8, 11 → aₙ = 5 + (n − 1) × 3'] },
     { title:'Level 4: Find a Required Term',  desc:'Use aₙ = a₁ + (n − 1)d to find the term the question asks for.', examples:['a₁ = 5, d = 3 → a₁₂ = 5 + 11 × 3 = 38'] },
-    { title:'Level 5: Find the Term Number', desc:'You are told a number IS in the sequence \u2014 work out which term it is. Put the value into the rule and solve for n.', examples:['3, 7, 11, \u2026 and 488 \u2192 n = 123'] },
+    { title:'Level 5: Find the Term Number', desc:'You are told a number IS in the sequence: work out which term it is. Put the value into the rule and solve for n.', examples:['3, 7, 11, \u2026 and 488 \u2192 n = 123'] },
   ],
   gse: [
     { title:'Level 1: Common Ratio (r)',      desc:'Divide any term by the one before it to find the common ratio r.', examples:['2, 6, 18, 54 → r = 3'] },
@@ -3543,7 +3544,7 @@ const LEVEL_DEFS = {
     { title:'Level 1: Divide by 1–5',   desc:'Division facts using divisors up to 5. Ideal for building the basics.', examples:['20 ÷ 4', '15 ÷ 3', '18 ÷ 2'] },
     { title:'Level 2: Divide by 1–12',  desc:'Division facts using divisors up to 12, matching the full times tables.', examples:['72 ÷ 9', '48 ÷ 6', '132 ÷ 11'] },
     { title:'Level 3: Divide by 1–20',  desc:'Division facts using divisors up to 20 for a demanding challenge.', examples:['119 ÷ 17', '260 ÷ 13', '360 ÷ 18'] },
-    { title:'Level 4: How Many Are Needed?', desc:'Divide, then round UP \u2014 leftovers still need one more box, tray or bus. Rounding the ordinary way gets these wrong every time.', examples:['152 \u00f7 36 = 4 r 8 \u2192 5 trays', '50 people, 12 per bus \u2192 5 buses'] },
+    { title:'Level 4: How Many Are Needed?', desc:'Divide, then round UP: leftovers still need one more box, tray or bus. Rounding the ordinary way gets these wrong every time.', examples:['152 \u00f7 36 = 4 r 8 \u2192 5 trays', '50 people, 12 per bus \u2192 5 buses'] },
     { title:'Level 5: Long Division', desc:'Four digits divided by one, set out as a long division. Work left to right, carrying each remainder into the next digit. Every one divides exactly.', examples:["5932 ÷ 4 = 1483"] },
   ],
   as: [
@@ -3561,7 +3562,7 @@ const LEVEL_DEFS = {
     { title:'Level 1: Range ±10',   desc:'Integers from −10 to +10. Covers basic negative number operations.', examples:['−6 + 4', '3 − (−2)', '−5 + 8'] },
     { title:'Level 2: Range ±20',   desc:'Integers from −20 to +20 for a more demanding range.', examples:['−14 + 9', '7 − (−11)', '−18 + 5'] },
     { title:'Level 3: Range ±50',   desc:'Integers from −50 to +50. Builds strong mental number line skills.', examples:['−37 + 24', '−45 − (−18)', '29 − 41'] },
-    { title:'Level 4: Word Problems', desc:'Real-life negative numbers \u2014 temperatures, lifts below ground, overdrawn accounts and divers. Decide whether to add or subtract, and remember the answer can be negative.', examples:['\u22125\u00b0C rises 8 degrees \u2192 3\u00b0C', 'floor 4, down 9 \u2192 \u22125', 'overdrawn $30, deposit $50 \u2192 20'] },
+    { title:'Level 4: Word Problems', desc:'Real-life negative numbers: temperatures, lifts below ground, overdrawn accounts and divers. Decide whether to add or subtract, and remember the answer can be negative.', examples:['\u22125\u00b0C rises 8 degrees \u2192 3\u00b0C', 'floor 4, down 9 \u2192 \u22125', 'overdrawn $30, deposit $50 \u2192 20'] },
   ],
   /* v45: dedicated levels for Multiply / Divide Integers (was sharing the
      add/sub 'int' levels, which showed the wrong examples). Ranges match the
@@ -3819,14 +3820,14 @@ const LEVEL_DEFS = {
     { title:'Level 1: Friendly Percentages', desc:'Find 10%, 20%, 25%, 50% and other easy percentages of an amount.', examples:['10% of 80 → 8', '25% of 60 → 15', '20% of 45 → 9'] },
     { title:'Level 2: Any Whole Percent', desc:'Find trickier whole-number percentages such as 11% or 18% of an amount.', examples:['11% of 200 → 22', '18% of 50 → 9', '35% of 80 → 28'] },
     { title:'Level 3: Decimals &amp; Over 100%', desc:'Percentages like 12.5%, or more than 100% of an amount.', examples:['12.5% of 80 → 10', '150% of 40 → 60', '7.5% of 200 → 15'] },
-    { title:'Level 4: Word Problems', desc:'Find a percentage of an amount from a story \u2014 savings, discounts and how many out of a group.', examples:['25% off an $80 jacket \u2192 saves $20', '15% of 60 students \u2192 9', '30% of $140 saved \u2192 $42'] },
+    { title:'Level 4: Word Problems', desc:'Find a percentage of an amount from a story: savings, discounts and how many out of a group.', examples:['25% off an $80 jacket \u2192 saves $20', '15% of 60 students \u2192 9', '30% of $140 saved \u2192 $42'] },
   ],
   pcd: [
     { title:'Level 1: Friendly Increase / Decrease', desc:'Increase or decrease an amount by an easy percentage (10%, 20%, 25%, …).', examples:['Increase 80 by 10% → 88', 'Decrease 60 by 25% → 45', 'Increase 50 by 20% → 60'] },
     { title:'Level 2: Any Whole Percent', desc:'Increase or decrease an amount by a trickier whole percentage (11%, 18%, …).', examples:['Increase 200 by 11% → 222', 'Decrease 50 by 18% → 41', 'Increase 80 by 35% → 108'] },
     { title:'Level 3: Real-World Words', desc:'Spot the change word: marked up, inflated, appreciation and rise all mean increase; discount, reduction, depreciated and decline all mean decrease.', examples:['$60 marked up 20% → $72', '$80 discounted 25% → $60', '$50 depreciated 10% → $45'] },
-    { title:'Level 4: Percentage Error', desc:'Percentage error = (size of the error \u00f7 the TRUE value) \u00d7 100. Compare a measurement or estimate with the true value. Answers are exact whole percentages \u2014 type the number without the % sign.', examples:['true 200, measured 210 \u2192 5', 'true 50, measured 48 \u2192 4', 'true 80, estimate 100 \u2192 25'] },
-    { title:'Level 5: Word Problems', desc:'Increase or decrease an amount by a percentage in a real context \u2014 sale prices and price rises. Work out the new total, not the change.', examples:['$40 shirt up 15% \u2192 $46', '$80 bike, 25% off \u2192 $60', '$60 plan up 10% \u2192 $66'] },
+    { title:'Level 4: Percentage Error', desc:'Percentage error = (size of the error \u00f7 the TRUE value) \u00d7 100. Compare a measurement or estimate with the true value. Answers are exact whole percentages: type the number without the % sign.', examples:['true 200, measured 210 \u2192 5', 'true 50, measured 48 \u2192 4', 'true 80, estimate 100 \u2192 25'] },
+    { title:'Level 5: Word Problems', desc:'Increase or decrease an amount by a percentage in a real context: sale prices and price rises. Work out the new total, not the change.', examples:['$40 shirt up 15% \u2192 $46', '$80 bike, 25% off \u2192 $60', '$60 plan up 10% \u2192 $66'] },
   ],
   ppl: [
     { title:'Level 1: Profit or Loss', desc:'An item is bought and sold: work out the profit or loss in dollars, then tap Profit or Loss.', examples:['Buy $60, sell $25 → $35 loss', 'Buy $40, sell $70 → $30 profit', 'Buy $18, sell $30 → $12 profit'] },
@@ -3909,7 +3910,7 @@ const LEVEL_DEFS = {
     { title:'Level 1: Recognise It', desc:'Tap the correct prime factorisation (in index form) of the number.', examples:['36 → 2² × 3²', '60 → 2² × 3 × 5', '72 → 2³ × 3²'] },
     { title:'Level 2: Missing Power', desc:'The prime factorisation is given with one power missing: type it in.', examples:['72 = 2^▢ × 3² → 3', '48 = 2^▢ × 3 → 4', '200 = 2³ × 5^▢ → 2'] },
     { title:'Level 3: Count the Factors', desc:'How many prime factors does the number have, counting repeats?', examples:['120 = 2³×3×5 → 5', '36 = 2²×3² → 4', '90 = 2×3²×5 → 4'] },
-    { title:'Level 4: Write in Prime Factor Form', desc:'Tap the number written as a product of primes, with repeats collected as powers \u2014 the answer a factor tree is built to give.', examples:['60 = 2\u00b2 \u00d7 3 \u00d7 5', '72 = 2\u00b3 \u00d7 3\u00b2', '45 = 3\u00b2 \u00d7 5'] },
+    { title:'Level 4: Write in Prime Factor Form', desc:'Tap the number written as a product of primes, with repeats collected as powers: the answer a factor tree is built to give.', examples:['60 = 2\u00b2 \u00d7 3 \u00d7 5', '72 = 2\u00b3 \u00d7 3\u00b2', '45 = 3\u00b2 \u00d7 5'] },
   ],
   rear: [
     { title:'Level 1: One Step', desc:'Rearrange a one-step formula to make the named letter the subject. Tap the correct new formula.', examples:['P = 4s → s = P/4', 'A = lw → w = A/l', 'C = πd → d = C/π'] },
@@ -3966,7 +3967,7 @@ const LEVEL_DEFS = {
   rtcv: [
     { title:'Level 1: Whole-Number Answers', desc:'Convert between metric units (km/h ↔ m/s, m/s ↔ km/h, $/kg ↔ cents/g). Numbers chosen so answers are whole.', examples:['72 km/h → ?m/s (= 20)', '15 m/s → ?km/h (= 54)', '$3/kg → ?c/g (= 0.3)'] },
     { title:'Level 2: Decimal Answers',      desc:'Convert rates including dollars per litre to cents per millilitre. Answers may be decimals to 2 d.p.', examples:['$1.20/L → ?c/mL (= 0.12)', '54 km/h → ?m/s (= 15)', '$2.50/kg → ?c/g (= 0.25)'] },
-    { title:'Level 3: Word Problems', desc:'Rates in context \u2014 speed, price per kilogram and litres per minute. Decide whether to multiply or divide, then answer in the unit asked for.', examples:['240 km in 3 h \u2192 80 km/h', '$18 for 6 kg \u2192 $3/kg', '7 L/min for 5 min \u2192 35 L'] },
+    { title:'Level 3: Word Problems', desc:'Rates in context: speed, price per kilogram and litres per minute. Decide whether to multiply or divide, then answer in the unit asked for.', examples:['240 km in 3 h \u2192 80 km/h', '$18 for 6 kg \u2192 $3/kg', '7 L/min for 5 min \u2192 35 L'] },
     { title:'Level 4: Currency Conversion', desc:'One Australian dollar buys a fixed amount of the other currency. Multiply going out, divide coming back: the direction is the whole question.', examples:["A$1 = US$0.7370; A$50 → US$36.85"] },
   ],
   /* ── ALGEBRA LEVELS ── */
@@ -4029,7 +4030,7 @@ const LEVEL_DEFS = {
     { title:'Level 1: Whole-Number Answers', desc:'Two steps: undo the + or − first, then the × or ÷. Positive whole-number solutions.', examples:['2x + 3 = 11', '5x − 4 = 21', '3x + 7 = 19'] },
     { title:'Level 2: Negative Answers', desc:'Two-step equations with negative coefficients or negative solutions.', examples:['3x − 7 = −1', '4 − 3x = 19', '6x + 14 = 2'] },
     { title:'Level 3: Fraction Answers', desc:'Two steps where the solution is a fraction in simplest form.', examples:['4x + 1 = 8  (x = 7/4)', '6x + 5 = 1', '3x − 2 = 6'] },
-    { title:'Level 4: Word Problems', desc:'Form the equation from the story, then solve it. Every answer is a whole number \u2014 type it in the single box.', examples:['\u00d74 then +7 gives 35 \u2192 7', '$5 flagfall + $3/km, trip $26 \u2192 7 km', '8 per box + 5 loose = 61 \u2192 7 boxes'] },
+    { title:'Level 4: Word Problems', desc:'Form the equation from the story, then solve it. Every answer is a whole number: type it in the single box.', examples:['\u00d74 then +7 gives 35 \u2192 7', '$5 flagfall + $3/km, trip $26 \u2192 7 km', '8 per box + 5 loose = 61 \u2192 7 boxes'] },
   ],
   eq4: [
     { title:'Level 1: Whole-Number Answers', desc:'The variable is inside a fraction. Undo the + or − first, then multiply both sides by the denominator. Positive whole-number solutions.', examples:['x/3 + 5 = 8', '(x − 2)/3 = 12', 'x/4 + 1 = 6'] },
@@ -5382,6 +5383,8 @@ function mixEligible(c) {
   return false;
 }
 function buildDailyMix() {
+  const byCourse = v118CourseMix();   /* v118 */
+  if (byCourse) { try { localStorage.setItem(mixKey(), JSON.stringify(byCourse)); } catch (e) {} return byCourse; }
   const cand = allCandidates().filter(mixEligible);
   const now = Date.now();
   const recentCats = new Set();
@@ -5568,6 +5571,7 @@ function saveProfile() {
 function goHome() {
   clearInterval(timer);
   if (newYearDue()) return openNewYear();   /* v114 */
+  if (v118OpenLink()) return;               /* v118: a homework link */
   show('s-home');
   const p = ap();
   const av = document.getElementById('homeAv');
@@ -5663,7 +5667,7 @@ function renderMix() {
     row.innerHTML = `
       <div class="mix-info">
         <div class="mix-name">${meta.name.replace(/&amp;/g,'&')}</div>
-        <div class="mix-meta">Level ${m.level} · ${kind === 'recall' ? 'speed' : 'method'}${isDone ? ' · ✓ done today' : ''}</div>
+        <div class="mix-meta">Level ${m.level} · ${m.why || (kind === 'recall' ? 'speed' : 'method')}${isDone ? ' · ✓ done today' : ''}</div>
       </div>
       <button class="mix-go">${isDone ? 'Again' : 'Start'}</button>`;
     row.querySelector('.mix-go').onclick = () => startMixItem(m.skill, m.level);
@@ -5674,6 +5678,7 @@ function startMixItem(sid, lv) {
   const meta = findSkillMeta(sid);
   if (!meta) return;
   skill = sid; skillMeta = meta; lvKey = meta.lvKey; level = lv;
+  if (getCourse()) return chooseMode('mix');   /* v118: these can be long levels, so the mode is chosen */
   if (!sessionMode) sessionMode = 'fluency';
   beginGame();
 }
@@ -11694,7 +11699,7 @@ function chooseMode(from) {
   const defs = LEVEL_DEFS[lvKey] || [];
   const d = defs[level - 1];
   setText('modeSub', d ? d.title.replace(/^Level \d+: /, '') : '');
-  id('modeBackBtn').textContent = modeFrom === 'alt' ? '← Back to the ALT' : '← Back to levels';
+  id('modeBackBtn').textContent = modeFrom === 'mix' ? '← Back to the Daily Mix' : modeFrom === 'alt' ? '← Back to the ALT' : '← Back to levels';
 
   const rec = recommendMode();
   ['fluency', 'challenge', 'practice'].forEach(m => {
@@ -11723,8 +11728,8 @@ function recommendMode() {
   if (getFluent(skill, level)) return { mode: 'challenge', why: 'you are already fluent here, stretch it.' };
   return { mode: 'fluency', why: 'you were ' + acc + '% accurate last time, you are ready for the clock.' };
 }
-function pickMode(m) { setMode(m); beginGame(); }
-function modeGoBack() { if (modeFrom === 'alt') openAlt(altCtx ? altCtx.altN : 0); else show('s-levels'); }
+function pickMode(m) { if (modeFrom === 'alt') v118NoteAlt(); setMode(m); beginGame(); }   /* v118 */
+function modeGoBack() { if (modeFrom === 'mix') return openDailyMix(); if (modeFrom === 'alt') openAlt(altCtx ? altCtx.altN : 0); else show('s-levels'); }
 
 /* ═══════════════════════════════════════════════════════════════════
    v92 — MIXED PRACTICE
@@ -11735,6 +11740,124 @@ function modeGoBack() { if (modeFrom === 'alt') openAlt(altCtx ? altCtx.altN : 0
 ═══════════════════════════════════════════════════════════════════ */
 let mixQueue = null, mixStats = null, mixLabel = '';
 
+/* ═══════════════════════════════════════════════════════════════════
+   v118 (Laura, 22 Dec 2026) · MUST-KNOW LEVELS, HOMEWORK LINKS, DAILY MIX BY COURSE
+   -------------------------------------------------------------------
+   V118_CORE lists the must-know levels of each ALT in CARD numbers (what the
+   student sees), from the booklet worked examples. In Mixed Practice about
+   3 questions in 4 come from this list and the rest from every other level.
+   A course with no list here mixes exactly as before.
+═══════════════════════════════════════════════════════════════════ */
+const V118_CORE = {
+  y9c: {
+    1: { intAddSub:[2], intMultDiv:[2], intSquareCube:[3], intOrderOps:[1,4], decRound:[2], sigFigs:[2], numClass:[1], mixedToImp:[2], impToMixed:[2], fracToDec:[2], fracAddSub:[3,4], fracMultiply:[2,4], fracDivide:[2,4], ratioSimplify:[1,4,5], ratioShare:[2], bestBuy:[2], algParts:[2], algWords:[3], algSub:[2,4,7], algLikeTerms:[1,3,4,5], algMultiply:[2,4], algDivide:[2,4], algExpand:[2,4], algExpandTwo:[2], eqOneStepAddSub:[1], eqOneStepMulDiv:[1], eqTwoStep:[1,2,4], eqTwoStepFrac:[1], eqBothSides:[1], eqMulti:[1,2] },
+    2: { pythagoras:[1,4], pythApply:[1,2,3], pythShapes:[2], trigRatios:[2,4,5], trigCalc:[2,3,4], trigDeg:[2,3], elevDep:[1,3], measLength:[4], measPerim:[5], perimComp:[1], measCirc:[5], measArc:[2], measAreaUnits:[2,4], measArea:[4], measQuad:[2], measCircArea:[2], sectorDp:[1,2], measComposite:[1,4], perimOrArea:[3], measSA:[2,5,7], measSACyl:[3,5], squarePyr:[2], measVolUnits:[4,5], measVolRect:[2], measVolPrism:[2,3], measVolCyl:[3], measCap:[5] },
+    3: { cartesian:[2], tableValues:[1], lineRule:[3], eqnGraph:[3], intercepts:[1,3,4,5], sketchLinear:[1,2,3], specialLines:[1,2], gradientSeg:[2,3,4], directProp:[1,3], gradEqn:[1,2,3], writeLine:[1,2,3], lineEqn:[3,4], distMid:[1,2,3], linReal:[2,3], indexExpand:[1,3], primeFactor:[4], algSub:[3], indexMult:[4], indexDiv:[2,4], indexCombine:[2,3], indexPow:[3,4], powBrackets:[1,3], negIndices:[2], posIndices:[2], sciTo:[3], sciFrom:[3], sigFigs:[1,2] },
+    4: { probSample:[5], probTheory:[1,2], probComp:[1,4], probVenn:[2], vennMissing:[2], probTwoWay:[3,5], probMutEx:[1,3], probTwoStep:[2], probTree:[3,4,5], bagLeft:[2], dataClassify:[4], dataMean:[1], dataMedian:[1,2,4], dataMode:[1], dataRange:[1], outlierEffect:[3], summaryStats:[1], dataShape:[2,3], dataRead:[3,4], tablesLines:[3], misleading:[1], stemBuild:[2], groupedData:[1,2,3,4], compareDisp:[3,4], dataQuartiles:[4], boxBuild:[3] },
+    5: { fracPctConv:[1,2], pctDecConv:[2], pctExpress:[2,5], pctOfAmount:[1,2,5], pctChange:[2,3,5], pctMult:[1], pctReverse:[3], pctProfitLoss:[2], wages:[1,2], overtime:[2,3], commission:[1,2], netPay:[3], incomeTax:[3], taxTable:[2,3], simpleInterest:[2,4,6,7], simpleProb:[1,2,4], compoundInt:[2,3,4], flatDep:[6] }
+  }
+};
+const V118_CORE_SHARE = 0.75;   /* Laura: 3 in 4 */
+function v118IsCore(ck, n, sid, lv){ const c = V118_CORE[ck] && V118_CORE[ck][n]; return !!(c && c[sid] && c[sid].indexOf(lv) >= 0); }
+
+/* ── Mixed Practice ── each queue item carries where it lives: a = its ALTs, core = its must-know ALTs */
+let v118Recent = [];
+function v118TagQueue(pairs, c, n){
+  v118Recent = [];
+  const ck = getCourseKey(); if (!V118_CORE[ck]) return;
+  const alts = (n === 0 ? examAlts(c) : c.alts.filter(function(a){ return a.n === n; }));
+  pairs.forEach(function(p){ p.a = []; p.core = []; });
+  alts.forEach(function(a){ altPairs(a).forEach(function(q){
+    const p = pairs.find(function(z){ return z.s === q.s && z.lv === q.lv; }); if (!p) return;
+    p.a.push(a.n); if (v118IsCore(ck, a.n, q.s, q.lv)) p.core.push(a.n); }); });
+}
+/* ALT first (evenly), then must-know or not, then the usual 3 to 1 for levels that are not green yet.
+   A level does not come back within the last eight questions unless there is nothing else. */
+function v118MixPick(){
+  if (!mixQueue || !mixQueue[0] || !mixQueue[0].a) return null;
+  const ns = []; mixQueue.forEach(function(p){ p.a.forEach(function(n){ if (ns.indexOf(n) < 0) ns.push(n); }); });
+  const n = ns[ri(ns.length)], inAlt = mixQueue.filter(function(p){ return p.a.indexOf(n) >= 0; });
+  const must = inAlt.filter(function(p){ return p.core.indexOf(n) >= 0; }), rest = inAlt.filter(function(p){ return p.core.indexOf(n) < 0; });
+  let pool = (!rest.length || (must.length && Math.random() < V118_CORE_SHARE)) ? must : rest;
+  const fresh = pool.filter(function(p){ return v118Recent.indexOf(p.s + '_' + p.lv) < 0; }); if (fresh.length) pool = fresh;
+  const bag = []; pool.forEach(function(p){ const w = levelReadiness(p.s, p.lv) === 'green' ? 1 : 3; for (let i = 0; i < w; i++) bag.push(p); });
+  const pick = bag[ri(bag.length)];
+  v118Recent.push(pick.s + '_' + pick.lv); if (v118Recent.length > 8) v118Recent.shift();
+  return pick;
+}
+
+/* ── the ALT a student practised last ── new key ff_alt_<profile>, value "y9c.3" */
+function v118AltKey(){ return 'ff_alt_' + pidx; }
+function v118NoteAlt(){ if (altCtx && altCtx.altN > 0) { try { localStorage.setItem(v118AltKey(), altCtx.courseKey + '.' + altCtx.altN); } catch (e) {} } }
+function v118LastAlt(c){
+  const has = function(n){ return c.alts.find(function(a){ return a.n === n && a.skills.length; }); };
+  const v = (localStorage.getItem(v118AltKey()) || '').split('.');
+  if (v[0] === getCourseKey() && has(+v[1])) return has(+v[1]);
+  /* nothing noted yet: the ALT holding the most recently practised level */
+  let best = null, t = 0;
+  c.alts.forEach(function(a){ altPairs(a).forEach(function(p){ const x = getLast(p.s, p.lv); if (x > t) { t = x; best = a; } }); });
+  return best || c.alts.find(function(a){ return a.skills.length; });
+}
+/* ── Daily Mix by course ── two must-knows from that ALT, one prerequisite, one from an earlier ALT.
+   Laura's v74.1 rule stands: nothing advanced a student has never met. So from an ALT only levels they
+   have tried, the next step up from one, or the first level of the next two untried skills in teaching order can appear. */
+function v118Allowed(pairs, picks){
+  const met = [];
+  return pairs.filter(function(p){
+    if (picks.some(function(q){ return q.skill === p.s; })) return false;
+    if (mixEligible({ skill: p.s, level: p.lv })) return true;
+    if (met.indexOf(p.s) >= 0 || met.length >= 2) return false;
+    met.push(p.s); return true; });
+}
+function v118CourseMix(){
+  const c = getCourse(); if (!c) return null;
+  const ck = getCourseKey(), cur = v118LastAlt(c); if (!cur) return null;
+  const picks = [], now = Date.now();
+  const mustOf = function(a){ const all = altPairs(a), m = all.filter(function(p){ return v118IsCore(ck, a.n, p.s, p.lv); }); return m.length ? m : all; };
+  const take = function(pairs, why){
+    const pool = pairs.filter(function(p){ return findSkillMeta(p.s) && !picks.some(function(q){ return q.skill === p.s; }); }).map(function(p){
+      const last = getLast(p.s, p.lv), r = levelReadiness(p.s, p.lv);
+      return { p: p, w: (r === 'amber' ? 5 : r === 'grey' ? 3 : 1 + Math.min(4, (now - last) / 6048e5)) * (playedToday(p.s, p.lv) ? 0.15 : 1) }; });
+    let r = Math.random() * pool.reduce(function(s, x){ return s + x.w; }, 0);
+    for (let i = 0; i < pool.length; i++) { r -= pool[i].w; if (r <= 0 || i === pool.length - 1) { picks.push({ skill: pool[i].p.s, level: pool[i].p.lv, why: why }); return true; } }
+    return false;
+  };
+  const here = 'ALT ' + cur.n;
+  take(v118Allowed(mustOf(cur), picks), here); take(v118Allowed(mustOf(cur), picks), here);
+  const pre = []; (cur.prereq || c.prereq || []).forEach(function(r){ r[1].forEach(function(lv){ pre.push({ s: r[0], lv: lv }); }); });
+  take(pre, 'Prerequisite');
+  const before = c.alts.filter(function(a){ return a.n < cur.n && a.skills.length; });
+  if (!before.length || !take(v118Allowed(mustOf(before[ri(before.length)]), picks), 'From an earlier ALT')) take(v118Allowed(mustOf(cur), picks), here);
+  while (picks.length < 4 && take(v118Allowed(altPairs(cur), picks), here)) { /* fills any gap in a short ALT */ }
+  return picks.length ? picks : null;
+}
+
+/* ── Homework links ── ?go=y9c-2 opens an ALT (y9c-0 is Exam Practice), ?go=trigCalc-3 opens a level.
+   Level numbers are card numbers. The link waits while a new student makes a profile. */
+let v118Ready = false;
+let v118Go = (function(){ try { const m = /[?&#]go=([A-Za-z0-9]+)-(\d+)/.exec(location.search + location.hash); return m ? { id: m[1], n: +m[2] } : null; } catch (e) { return null; } })();
+function v118OpenLink(){
+  if (!v118Go || !v118Ready) return false;
+  const g = v118Go; v118Go = null;
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  if (courseKeys().indexOf(g.id) >= 0) {
+    const c = COURSES[g.id];
+    if (g.n !== 0 && !c.alts.some(function(a){ return a.n === g.n && a.skills.length; })) return false;
+    if (getCourseKey() !== g.id) {
+      if (getCourseKey() && !confirm('This homework is for ' + c.label + '. Change your maths class to ' + c.label + '? Your scores are kept.')) return false;
+      setCourseKey(g.id);
+    }
+    openAlt(g.n); return true;
+  }
+  const meta = findSkillMeta(g.id);
+  if (!meta || g.n < 1 || g.n > LEVEL_DEFS[meta.lvKey].length) return false;
+  for (const ck in CATS) if (CATS[ck].skills.indexOf(meta) >= 0) currentCat = ck;
+  selectSkill(meta); setSkillLevel(meta.id, g.n); chooseMode('levels');
+  return true;
+}
+/* ═══ end v118 ═══ */
+
+
 function startAltMix() {
   const c = getCourse();
   if (!c || !altCtx) return;
@@ -11743,6 +11866,7 @@ function startAltMix() {
   const pairs = [];
   groups.forEach(([sid, lvs]) => lvs.forEach(lv => { if (findSkillMeta(sid)) pairs.push({ s: sid, lv }); }));
   if (!pairs.length) return;
+  v118TagQueue(pairs, c, n); v118NoteAlt();   /* v118 */
   mixQueue = pairs;
   mixStats = {};
   mixLabel = c.short + ' · ' + (n === 0 ? 'Exam Practice' : 'ALT ' + n);
@@ -11756,6 +11880,8 @@ function startAltMix() {
 /* Weighting: a level that is not green yet is three times as likely to come
    up as one that is. Still random, so a green level is never dropped. */
 function mixAdvance() {
+  const v = v118MixPick();   /* v118: must-know levels come up most */
+  if (v) { setSkillLevel(v.s, v.lv); resetAnswerInputs(); return; }
   const bag = [];
   mixQueue.forEach(pr => {
     const w = levelReadiness(pr.s, pr.lv) === 'green' ? 1 : 3;
@@ -12753,6 +12879,7 @@ function abortGame() {
   if (wasMix || modeFrom === 'alt') { if (altCtx) return openAlt(altCtx.altN || 0); return goHome(); }
   // v69 (Laura): the in-game Back returns to THIS skill's level list, not the
   // category menu. Keep skill/skillMeta so selectSkill rebuilds the level cards.
+  if (modeFrom === 'mix') return openDailyMix();   /* v118 */
   if (skillMeta) selectSkill(skillMeta);
   else goHome();
 }
@@ -31787,6 +31914,10 @@ function genMeasCompSolid(el){
     msPrismSVG(S.pts, R.D, { smooth: S.smooth, lbl: [{ p: [0, 0], q: [R.l, 0], t: msU(R.l, u) }, { p: [0, R.h], q: [0, 0], t: msU(R.h, u) }], depthLbl: msU(R.D, u) }));
 }
 
+/* v118: everything above is loaded, so a homework link can open now. On a shared device, ask who it is first. */
+v118Ready = true;
+if (v118Go && profiles.length === 1) goHome();
+else if (v118Go && profiles.length > 1) goWelcome();
 </script>
 </body>
 </html>
