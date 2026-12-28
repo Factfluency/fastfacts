@@ -1,4 +1,6 @@
-<!-- Sandy Fast Facts · v118.1 (Laura, 22 Dec 2026). ⭐ MUST-KNOW LEVELS (Year 9 Core): 216 levels from the booklet worked examples make up about 3 in 4 Mixed Practice questions, every other level still comes up occasionally, Exam Practice is shared evenly across the five ALTs, and a level does not repeat within eight questions. 🔗 HOMEWORK LINKS: ?go=y9c-2 opens an ALT, ?go=trigCalc-3 opens a level. 🎲 DAILY MIX BY COURSE: two levels from the ALT practised last, one prerequisite, one from an earlier ALT; students with no course keep the old mix. New key ff_alt_<profile> (last ALT). No level, level number, band, existing ff_ key, share-line, id or lvKey changed. The v117 .bas still matches. v118.1: the last em dashes (16 level descriptions) removed. -->
+<!-- Sandy Fast Facts · v120 (Laura, 28 Dec 2026). 📮 NEW 2027 RESULTS FORM: results now go to the form "Sandy Fast Facts Online Results". One address changed (FORM_BASE_URL), nothing else. Goes with teacher.html, the page where teachers see their classes. The v117 .bas still matches. -->
+<!-- Sandy Fast Facts · v119 (Laura, 28 Dec 2026). 📚 HOMEWORK PROGRESS: add &rounds=2 to a homework link and the student sees how many rounds are left (new key ff_hw_<profile>). 🧭 WHAT TO DO NEXT: every ALT names three levels. 🔎 MIXED PRACTICE BREAKDOWN: the results screen lists the skills that went wrong. 🚫 EMPTY ROUNDS are not saved, counted or shared. 🏫 2027 CLASS LIST: from 27 January 2027 students choose their class from a list and the class sets their maths course (V119_CLASSES). No level, band, question, existing ff_ key, share-line, id or lvKey changed. The v117 .bas still matches. -->
+<!-- Sandy Fast Facts · v118.2 (Laura, 28 Dec 2026). ⭐ MUST-KNOW LEVELS (Year 9 Core): 216 levels from the booklet worked examples make up about 3 in 4 Mixed Practice questions, every other level still comes up occasionally, Exam Practice is shared evenly across the five ALTs, and a level does not repeat within eight questions. 🔗 HOMEWORK LINKS: ?go=y9c-2 opens an ALT, ?go=trigCalc-3 opens a level. 🎲 DAILY MIX BY COURSE: two levels from the ALT practised last, one prerequisite, one from an earlier ALT; students with no course keep the old mix. New key ff_alt_<profile> (last ALT). No level, level number, band, existing ff_ key, share-line, id or lvKey changed. The v117 .bas still matches. v118.1: the last em dashes (16 level descriptions) removed. v118.2, three small faults fixed: the "No, not yet" button on the share screen kept its own label and stays tappable; the Train and Bus Timetables table fits inside the card on phones; stopping a round before answering anything no longer overwrites a level's saved accuracy with 0%. -->
 <!-- Sandy Fast Facts · v117 (Laura, 22 Dec 2026). 📊💰 YEAR 9 CORE TOPICS 4 AND 5 GAP LEVELS: 42 new levels in 15 new skills, one map (V117_SKILLS) and one dispatcher (genV117Level), added to 9 Core ALTs 4 and 5. With these, every Year 9 Core exam topic has its gap levels. Statistics: Venn missing values, with and without replacement, grouped data and histograms, tables and line graphs, misleading graphs, building stem plots and boxplots, the effect of an extra value. Finance: multipliers, wages and salaries, overtime, net pay, tax table, simple interest problems, compound interest. No existing level, level number, band, ff_ key, share-line, id or lvKey changed. The .bas MUST be redeployed. -->
 <!-- Sandy Fast Facts · v116 (Laura, 22 Dec 2026). 📈 YEAR 9 CORE TOPIC 3 GAP LEVELS: 23 new levels in 8 new skills, one map (V116_SKILLS) and one dispatcher (genV116Level), all added to 9 Core ALT 3. Points and rules of a line, equations of special lines, writing the equation of a line, using direct proportion, linear rules in real life, combining index laws, powers with brackets and fractions, writing with positive indices. No existing level, level number, band, ff_ key, share-line, id or lvKey changed. The .bas MUST be redeployed. -->
 <!-- Sandy Fast Facts · v115 (Laura, 22 Dec 2026). 📐 YEAR 9 CORE TOPIC 2 GAP LEVELS: 23 new levels (8 new skills and Units of Area L4), one map (V115_SKILLS, V115_APPEND) and one dispatcher (genV115Level), all added to 9 Core ALT 2. Right triangles inside shapes, trigonometry on the calculator, angles to the nearest degree, elevation and depression diagrams, perimeter of composite shapes, sectors to 2 d.p., perimeter or area problems, square pyramids from the slant height. No existing level number moves. 🎚️ BANDS LOWERED on 40 levels Laura asked to be reviewed (V115_LOWER). No ff_ key, share-line, id or lvKey changed. The .bas MUST be redeployed. -->
@@ -583,6 +585,7 @@ body {
   border: 1px solid var(--border); padding: var(--qtblpad, 4px 7px); text-align: center;
   font-size: var(--qtbl, 0.86rem); white-space: nowrap;
 }
+@media (max-width: 480px) { .tt-table th, .tt-table td { padding: 5px 3px; font-size: 0.74rem; } }   /* v118.2: fits the card on phones */
 .tt-table th { background: var(--border); color: var(--text); font-weight: 900; }
 .tt-table td.tt-stop { text-align: left; font-weight: 900; }
 .tt-table td.tt-hi { background: var(--accent); color: #fff; }
@@ -1017,6 +1020,7 @@ body {
 .mix-name { font-weight: 800; font-size: 0.98rem; color: var(--text); }
 .mix-meta { font-size: 0.76rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
 .mix-go { background: var(--accent); color: #fff; border: none; border-radius: var(--r-sm); font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.9rem; padding: 9px 18px; cursor: pointer; flex-shrink: 0; }
+.hw-card { border-color: var(--accent); } .hw-ok { color: var(--green); font-weight: 900; white-space: nowrap; } #rHw { font-weight: 800; font-size: 0.9rem; margin-top: 10px; } #rMix, #altNext { margin-top: 18px; }
 .mix-card.done .mix-go { background: var(--surface2); color: var(--muted); }
 
 /* ── v27: backup / restore ── */
@@ -2038,6 +2042,7 @@ body {
       <input id="nameInputFirst" class="txt-input" type="text" placeholder="First name" maxlength="18" autocomplete="given-name" autocapitalize="words">
       <input id="nameInputLast"  class="txt-input" type="text" placeholder="Last name"  maxlength="24" autocomplete="family-name" autocapitalize="words">
       <input id="classCodeInput" class="txt-input" type="text" placeholder="Class code from your teacher (e.g. 7A-MATHS)" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <select id="classPick" class="txt-input" style="display:none" aria-label="Your class" onchange="document.getElementById('classCodeInput').value = this.value === '?' ? '' : this.value"></select>
       <div class="slabel">Pick a colour</div>
       <div class="color-row" id="colorRow"></div>
       <button class="btn-primary" onclick="saveProfile()">Save Profile</button>
@@ -2084,6 +2089,7 @@ body {
     </div>
   </div>
 
+  <div id="hwCards"></div>
   <div class="home-top">
     <div class="habit-card" id="habitCard"></div>
     <button class="mix-btn" onclick="openDailyMix()">
@@ -2251,6 +2257,8 @@ body {
   <div class="slabel" id="altSkillsLabel"></div>
   <div id="altReadyBar" class="alt-ready-bar"></div>
   <button class="btn-primary" id="altMixBtn" onclick="startAltMix()">∞ Mixed Practice: every skill in this ALT</button>
+  <div id="altNext"></div>
+  <div class="slabel">Every skill</div>
   <div id="altSkillList" class="alt-skill-list"></div>
   <div id="altPrereq"></div>
 </div>
@@ -2765,6 +2773,7 @@ body {
     <div class="res-formula" id="rFormula" style="display:none"></div>
     <div class="res-verdict" id="rVerdict"></div>
     <div class="pb-banner" id="rPbBanner"></div>
+    <div id="rHw"></div>
     <div id="rSparkWrap">
       <div class="sl-label">Recent scores: <span id="rSparkSkill"></span></div>
       <div class="sparkline" id="rSpark"></div>
@@ -2778,6 +2787,7 @@ body {
   <button class="btn-ghost" onclick="goToday()" id="resultsShareBtn" style="font-size:0.88rem;padding:10px;border-color:var(--accent);color:var(--accent)">
     📤 Share today's sessions with teacher
   </button>
+  <div id="rMix"></div>
   <div id="reviewWrap" style="display:none">
     <div class="review-hdr" id="reviewHdr"></div>
     <div id="reviewList"></div>
@@ -2832,10 +2842,12 @@ body {
   <div class="name-form" style="margin-top:28px">
     <h2 id="nyTitle">New school year</h2>
     <p style="font-weight:700;color:var(--muted);margin-bottom:18px">Check your class so your results go to the right teacher. Your Personal Bests are kept.</p>
-    <div class="slabel">Your class code</div>
+    <div class="slabel">Your class</div>
     <div id="nyClassWrap"></div>
-    <div class="slabel">Your maths class</div>
+    <div id="nyCourseWrap">
+    <div class="slabel">Your maths course</div>
     <div id="nyCourses"></div>
+    </div>
     <div id="nyMsg" style="font-weight:800;color:var(--red);min-height:22px;margin:10px 0"></div>
     <button class="btn-primary" onclick="saveNewYear()">Save and start</button>
   </div>
@@ -5492,6 +5504,7 @@ function showNameForm() {
   document.getElementById('nameInputFirst').value = '';
   document.getElementById('nameInputLast').value = '';
   document.getElementById('classCodeInput').value = '';
+  v119ClassField();   /* v119 */
   document.getElementById('nameFormWrap').classList.remove('hide');
   renderSwatches();
   document.getElementById('nameInputFirst').focus();
@@ -5508,6 +5521,7 @@ function editCurrentProfile() {
   document.getElementById('nameInputFirst').value = p.firstName || p.name || '';
   document.getElementById('nameInputLast').value  = p.lastName  || '';
   document.getElementById('classCodeInput').value = p.classCode || '';
+  v119ClassField();   /* v119 */
   // Navigate to welcome screen so nameFormWrap is visible, then show it
   show('s-welcome');
   document.getElementById('profileGrid').style.display = 'none';
@@ -5544,6 +5558,8 @@ function saveProfile() {
   const profileData = { name: displayName, firstName, lastName, classCode, color: selColor };
   if (V114_NEW_YEAR.on && editPidx === null) profileData.schoolYear = V114_NEW_YEAR.year;   /* v114: new profiles are already up to date */
 
+  /* v119: a class from the list sets the maths course, when the class is new or has changed */
+  if (V114_NEW_YEAR.on && v119Course(classCode) !== undefined && classCode !== 'OTHER' && (editPidx === null || profiles[editPidx].classCode !== classCode)) profileData.course = v119Course(classCode);
   if (editPidx !== null) {
     profiles[editPidx] = { ...profiles[editPidx], ...profileData };
   } else {
@@ -5596,6 +5612,7 @@ function goHome() {
   }
 
   syncModeUI();
+  v119RenderHw();   /* v119 */
   renderHabitCard();
   syncBackupNudge();
   mixQueue = null;
@@ -11610,6 +11627,7 @@ function openAlt(n) {
   id('altMixBtn').innerHTML = '∞ Mixed Practice: all ' + pairs.length + ' levels in ' +
     (n === 0 ? 'the exam' : 'this ALT');
   id('altMixBtn').style.display = pairs.length ? 'block' : 'none';
+  v119RenderNext(pairs, n);   /* v119 */
   renderAltSkillRows(id('altSkillList'), groups, false);
 
   /* Prerequisites (Laura): times tables and division underpin every level in
@@ -11835,7 +11853,7 @@ function v118CourseMix(){
 /* ── Homework links ── ?go=y9c-2 opens an ALT (y9c-0 is Exam Practice), ?go=trigCalc-3 opens a level.
    Level numbers are card numbers. The link waits while a new student makes a profile. */
 let v118Ready = false;
-let v118Go = (function(){ try { const m = /[?&#]go=([A-Za-z0-9]+)-(\d+)/.exec(location.search + location.hash); return m ? { id: m[1], n: +m[2] } : null; } catch (e) { return null; } })();
+let v118Go = (function(){ try { const m = /[?&#]go=([A-Za-z0-9]+)-(\d+)/.exec(location.search + location.hash); const r = /[?&#]rounds=(\d{1,2})(?!\d)/.exec(location.search + location.hash); return m ? { id: m[1], n: +m[2], rounds: r ? +r[1] : 0 } : null; } catch (e) { return null; } })();
 function v118OpenLink(){
   if (!v118Go || !v118Ready) return false;
   const g = v118Go; v118Go = null;
@@ -11847,15 +11865,131 @@ function v118OpenLink(){
       if (getCourseKey() && !confirm('This homework is for ' + c.label + '. Change your maths class to ' + c.label + '? Your scores are kept.')) return false;
       setCourseKey(g.id);
     }
-    openAlt(g.n); return true;
+    v119AddHw(g); openAlt(g.n); return true;
   }
   const meta = findSkillMeta(g.id);
   if (!meta || g.n < 1 || g.n > LEVEL_DEFS[meta.lvKey].length) return false;
   for (const ck in CATS) if (CATS[ck].skills.indexOf(meta) >= 0) currentCat = ck;
-  selectSkill(meta); setSkillLevel(meta.id, g.n); chooseMode('levels');
+  selectSkill(meta); v119AddHw(g); setSkillLevel(meta.id, g.n); chooseMode('levels');
   return true;
 }
 /* ═══ end v118 ═══ */
+
+/* ═══════════════════════════════════════════════════════════════════
+   v119 (Laura, 28 Dec 2026) · HOMEWORK PROGRESS, WHAT TO DO NEXT, MIXED PRACTICE BREAKDOWN,
+   NO EMPTY ROUNDS, 2027 CLASS LIST. Behaviour only: no level, band, question or share-line change.
+═══════════════════════════════════════════════════════════════════ */
+
+/* ── 2027 classes ── the class decides the maths course. null = no ALT course in the app for that class. */
+const V119_CLASSES = [
+  ['Year 7', [['7A','y7'],['7B','y7'],['7C','y7'],['7D','y7seal'],['7E','y7'],['7F','y7'],['7G','y7'],['7H','y7']]],
+  ['Year 8', [['8A','y8'],['8B','y8'],['8C','y8'],['8D','y8seal'],['8E','y8'],['8F','y8'],['8G','y8'],['8H','y8']]],
+  ['Year 9', [['9MATC','y9c'],['9MATE','y9c'],['9MATG','y9c'],['9MASD','y9seal'],['9MAPA','y9p'],['9MAPD','y9p'],['9MAPF','y9p'],['9MAPH','y9p']]],
+  ['Year 10', ['10MAF5A','10MGE3A','10MGE3B','10MGE4D','10MGE6C','10MGE6E','10MME2B','10MME5C','10MME6A','10MSP6A'].map(function(c){ return [c, null]; })],
+  ['Other classes', [['VCE MATHS', null], ['OTHER', null]]]
+];
+const V119_LABEL = { 'VCE MATHS': 'VCE Maths', 'OTHER': 'Other' };
+function v119Course(code){ for (const g of V119_CLASSES) for (const c of g[1]) if (c[0] === code) return c[1]; return undefined; }
+function v119ClassOptions(cur){
+  return '<option value="">Choose your class</option>' + V119_CLASSES.map(function(g){
+    return '<optgroup label="' + g[0] + '">' + g[1].map(function(c){ return '<option value="' + c[0] + '"' + (c[0] === cur ? ' selected' : '') + '>' + (V119_LABEL[c[0]] || c[0]) + '</option>'; }).join('') + '</optgroup>'; }).join('')
+    + '<option value="?">I don’t know yet</option>';
+}
+/* profile form: from the first day of the year the typed code becomes a list (the box stays, hidden, and still holds the value) */
+function v119ClassField(){
+  const inp = id('classCodeInput'), sel = id('classPick');
+  sel.style.display = V114_NEW_YEAR.on ? '' : 'none'; inp.style.display = V114_NEW_YEAR.on ? 'none' : '';
+  if (V114_NEW_YEAR.on) sel.innerHTML = v119ClassOptions(inp.value.trim().toUpperCase());
+}
+
+/* ── Homework progress ── ?go=trigCalc-3&rounds=2. New key ff_hw_<profile>: a list of
+   { id, n, need, done, at, end }, id and n exactly as in the link (level numbers are card numbers). */
+const V119_MIN = 5;   /* an untimed round needs five answers to count as a round */
+function v119HwKey(){ return 'ff_hw_' + pidx; }
+function v119Hw(){
+  let a; try { a = JSON.parse(localStorage.getItem(v119HwKey()) || '[]'); } catch (e) { a = []; }
+  const now = Date.now(), day = 864e5;
+  return (Array.isArray(a) ? a : []).filter(function(h){ return h && h.need && (h.end ? now - h.end < 7 * day : now - h.at < 28 * day); });
+}
+function v119SaveHw(a){ try { localStorage.setItem(v119HwKey(), JSON.stringify(a.slice(-6))); } catch (e) {} }
+function v119AddHw(g){
+  const need = Math.min(10, g.rounds || 0); if (!need) return;
+  const a = v119Hw(), old = a.find(function(h){ return h.id === g.id && h.n === g.n; });
+  if (old && !(old.end && Date.now() - old.end > 5 * 864e5)) { old.need = need; if (old.done >= need) old.end = old.end || Date.now(); else old.end = 0; v119SaveHw(a); return; }
+  v119SaveHw(a.filter(function(h){ return h !== old; }).concat([{ id: g.id, n: g.n, need: need, done: 0, at: Date.now(), end: 0 }]));
+}
+function v119HwName(h){
+  if (COURSES[h.id]) return COURSES[h.id].short + (h.n ? ', ALT ' + h.n : ', Exam Practice');
+  const m = findSkillMeta(h.id); return (m ? m.name : 'Homework') + ': Level ' + h.n;
+}
+let v119Hit = [];
+function v119CountHw(mixed){
+  v119Hit = [];
+  if (sessionMode === 'practice' && attempts < V119_MIN) return;
+  const a = v119Hw();
+  a.forEach(function(h){
+    if (h.done >= h.need) return;
+    let ok;
+    if (COURSES[h.id]) {
+      const c = COURSES[h.id], alt = c.alts.find(function(x){ return x.n === h.n; });
+      ok = mixed ? !!(altCtx && altCtx.courseKey === h.id && altCtx.altN === h.n)
+        : (h.n ? (alt ? altPairs(alt) : []) : examPairs(c)).some(function(p){ return p.s === skill && p.lv === level; });
+    } else ok = !mixed && h.id === skill && h.n === level;
+    if (ok) { h.done++; if (h.done >= h.need) h.end = Date.now(); v119Hit.push(h); }
+  });
+  if (v119Hit.length) v119SaveHw(a);
+}
+function v119HwText(h){ return h.done >= h.need ? 'All ' + h.need + (h.need === 1 ? ' round' : ' rounds') + ' done' : h.done + ' of ' + h.need + ' rounds done, ' + (h.need - h.done) + ' to go'; }
+function v119HwBar(h){ return '<div class="hb-bar"><div class="hb-fill" style="width:' + Math.min(100, h.done / h.need * 100) + '%"></div></div>'; }
+function v119RenderHw(){
+  const el = id('hwCards'); if (!el) return;
+  const unsent = unsentLastWeek();
+  el.innerHTML = v119Hw().map(function(h){
+    const fin = h.done >= h.need;
+    return '<div class="mix-card hw-card"><div class="mix-info" style="flex:1;min-width:0"><div class="mix-meta">Homework</div><div class="mix-name">' + v119HwName(h) + '</div><div class="mix-meta">' + v119HwText(h) + '</div>' + v119HwBar(h) + '</div>'
+      + (fin ? (unsent ? '<button class="mix-go" onclick="goToday()">Share</button>' : '<span class="hw-ok">✓ Done</span>') : '<button class="mix-go" onclick="v119OpenHw(\'' + h.id + '\',' + h.n + ')">' + (h.done ? 'Next round' : 'Start') + '</button>') + '</div>';
+  }).join('');
+}
+function v119OpenHw(i, n){ v118Go = { id: i, n: n }; if (!v118OpenLink()) goHome(); }
+
+/* ── What to do next ── three different skills: levels under 85% first, then new ones in teaching order
+   (the Daily Mix rule: nothing far ahead of what has been tried). Must-knows come first where a course has a list. */
+function v119Next(pairs, n){
+  const c = getCourse(), ck = getCourseKey(), picks = [];
+  const must = function(p){ return (n ? [n] : examAlts(c).map(function(a){ return a.n; })).some(function(k){ return v118IsCore(ck, k, p.s, p.lv); }); };
+  const add = function(list){ list.forEach(function(p){ if (picks.length < 3 && !picks.some(function(q){ return q.skill === p.s; })) picks.push({ skill: p.s, level: p.lv, acc: getLastAcc(p.s, p.lv) }); }); };
+  const amber = pairs.filter(function(p){ return levelReadiness(p.s, p.lv) === 'amber'; }).sort(function(a, b){ return getLastAcc(a.s, a.lv) - getLastAcc(b.s, b.lv); });
+  add(amber.filter(must)); add(amber);
+  const fresh = pairs.filter(function(p){ return levelReadiness(p.s, p.lv) === 'grey'; });
+  [fresh.filter(must), fresh].forEach(function(list){ for (let i = 0; i < 3 && picks.length < 3; i++) add(v118Allowed(list, picks).slice(0, 1)); });
+  return picks;
+}
+function v119RenderNext(pairs, n){
+  const el = id('altNext'), a = v119Next(pairs, n);
+  el.innerHTML = '<div class="slabel">What to do next</div>' + (a.length ? a.map(function(p){
+    return '<div class="mix-card"><div class="mix-info"><div class="mix-name">' + findSkillMeta(p.skill).name + '</div><div class="mix-meta">Level ' + p.level + ' · ' + (p.acc >= 0 ? 'last time ' + p.acc + '%' : 'not tried yet') + '</div></div><button class="mix-go" onclick="startAltLevel(\'' + p.skill + '\',' + p.level + ')">Start</button></div>'; }).join('')
+    : '<p class="mix-intro">Every level here is green. Use Mixed Practice to keep it that way.</p>');
+}
+
+/* ── Mixed Practice breakdown ── on the student's results screen only; nothing extra is shared */
+function v119MixBreakdown(){
+  const by = {};
+  Object.keys(mixStats || {}).forEach(function(k){ const t = mixStats[k], b = by[t.s] = by[t.s] || { s: t.s, a: 0, c: 0, lv: t.lv, low: 2 }; b.a += t.a; b.c += t.c; if (t.c / t.a < b.low) { b.low = t.c / t.a; b.lv = t.lv; } });
+  const list = Object.keys(by).map(function(k){ return by[k]; }).sort(function(x, y){ return x.c / x.a - y.c / y.a || y.a - x.a; });
+  if (!list.length) return;
+  const wrong = list.filter(function(b){ return b.c < b.a; }), right = list.filter(function(b){ return b.c === b.a; });
+  const row = function(b){ return '<div class="mix-card"><div class="mix-info"><div class="mix-name">' + findSkillMeta(b.s).name + '</div><div class="mix-meta">' + b.c + ' of ' + b.a + ' right</div></div>' + (b.c < b.a ? '<button class="mix-go" onclick="startAltLevel(\'' + b.s + '\',' + b.lv + ')">Practise L' + b.lv + '</button>' : '<span class="hw-ok">✓</span>') + '</div>'; };
+  id('rMix').innerHTML = (wrong.length ? '<div class="slabel">Skills to work on</div>' + wrong.map(row).join('') : '') + (right.length ? '<div class="slabel">All correct</div>' + right.map(row).join('') : '');
+}
+
+/* ── Empty rounds ── nothing answered: nothing saved, counted or shared */
+function v119Empty(){
+  const m = sessionMode; sessionBandUp = false; v119Hit = [];
+  sessionMode = 'practice'; showResults(0, 0, 0, 0, 'practice', 0, []); sessionMode = m;
+  setText('rLabel', 'No questions answered'); id('rPbBanner').textContent = 'This round was not saved and will not go to your teacher.';
+  id('rVerdict').innerHTML = ''; id('resultsShareBtn').style.display = 'none';
+}
+/* ═══ end v119 ═══ */
 
 
 function startAltMix() {
@@ -11906,6 +12040,7 @@ function stopMixedPractice() {
     const el = document.getElementById(i); if (el) el.disabled = true;
   });
   kbHide();
+  if (!attempts) return v119Empty();   /* v119 */
   const acc = attempts > 0 ? score / attempts : 0;
   const secs = startTime ? (Date.now() - startTime) / 1000 : 0;
   const mins = secs / 60;
@@ -11921,7 +12056,9 @@ function stopMixedPractice() {
   recordDayActivity(secs);
   recordSession('Mixed Practice · ' + mixLabel, 0, practiceScore, score, Math.round(acc * 100), cpm, false);
   sessionBandUp = false;
+  v119CountHw(true);   /* v119 */
   showResults(practiceScore, score, acc, cpm, 'practice', 0, []);
+  v119MixBreakdown();   /* v119 */
   setText('rSparkSkill', 'Mixed Practice · ' + mixLabel);
 }
 
@@ -12847,6 +12984,7 @@ function stopPractice() {
   });
   kbHide();
 
+  if (!attempts) return v119Empty();   /* v119 */
   // Show full results screen for practice mode
   const acc = attempts > 0 ? score / attempts : 0;
   const mins = startTime ? (Date.now() - startTime) / 60000 : 0;
@@ -12858,13 +12996,14 @@ function stopPractice() {
   const trend = getTrend(skill, level);
 
   // v27: stamp session history for practice sessions too
-  recordActivity(skill, level, Math.round(acc * 100), startTime ? (Date.now() - startTime) / 1000 : 0);
+  recordActivity(skill, level, attempts ? Math.round(acc * 100) : null, startTime ? (Date.now() - startTime) / 1000 : 0);
 
   // v30: queue practice sessions for the teacher share too, flagged as Practice
   // (the dashboard Mode column will read "Practice"). Practice never sets a PB.
   recordSession(skill, level, practiceScore, score, Math.round(acc * 100), cpm, false);
 
   sessionBandUp = false;   // v43: practice never shows an animal band
+  v119CountHw(false);   /* v119 */
   showResults(practiceScore, score, acc, cpm, 'practice', 0, trend);
 }
 
@@ -17765,6 +17904,7 @@ function endSession() {
     if (el) el.disabled = true;
   });
 
+  if (!attempts) return v119Empty();   /* v119 */
   const acc  = attempts > 0 ? score / attempts : 0;
   const mins = (Date.now() - startTime) / 60000;
   const cpm  = mins > 0 ? Math.round(score / mins) : 0;
@@ -17795,8 +17935,9 @@ function endSession() {
   }
 
   // v27: stamp session history (last-played, accuracy, daily tally, streak)
-  recordActivity(skill, level, Math.round(acc * 100), (Date.now() - startTime) / 1000);
+  recordActivity(skill, level, attempts ? Math.round(acc * 100) : null, (Date.now() - startTime) / 1000);
 
+  v119CountHw(false);   /* v119 */
   showResults(fluency, score, acc, cpm, pbResult, newPB, trend);
 }
 
@@ -17805,6 +17946,8 @@ function endSession() {
 ═══════════════════════════════════════════════ */
 function showResults(fluency, correct, acc, cpm, pbResult, pb, trend) {
   show('s-results');
+  id('rMix').innerHTML = '';   /* v119 */
+  id('rHw').innerHTML = v119Hit.map(function(h){ return '📚 Homework, ' + v119HwName(h) + ': ' + v119HwText(h) + (h.done >= h.need ? '. Now share it with your teacher.' : ''); }).join('<br>');
   const scoredTop = sessionMode === 'fluency' || sessionMode === 'challenge';
   const formula = sessionMode === 'fluency'
     ? 'Fluency Score = correct per minute × accuracy²'
@@ -23908,7 +24051,7 @@ function renderTodayScreen() {
   // Share card — show differently if nothing new to send
   const shareCard = document.getElementById('todayShareCard');
   const shareBtn  = document.getElementById('shareFormBtn');
-  const copyBtn   = document.querySelector('.btn-copy');
+  const copyBtn   = document.querySelector('#todayShareCard .btn-copy');   /* v118.2: not the "No, not yet" button above it */
   const desc      = document.getElementById('shareCardDesc');
 
   if (unsent.length === 0) {
@@ -23952,7 +24095,7 @@ function buildSharePreview(sessions, day) {   /* v114: day = a past Date; today 
 }
 
 /* ── MICROSOFT FORM — pre-fill field IDs from the form's prefill URL ── */
-const FORM_BASE_URL    = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=N7Ns2Ycaz0S2mzzsM0pMH2FahnKfjQJIu_YVhXpJk7lUMzkxQktVOExKNlJNSFQ5QVpMVFo1OEc3Ty4u';
+const FORM_BASE_URL    = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=N7Ns2Ycaz0S2mzzsM0pMHwZ3xqhtY8JHpizRwfz6nN1UNUpTVk43Q0VCNDFUWTM0MlZWR1g5NksyQyQlQCN0PWcu';   /* v120: Laura's 2027 form (28 Dec 2026). A copy of the 2026 form, so the four field ids are the same. */
 const FORM_FIELD_NAME    = 'r87e90b847e1d47a0bcca4268c36c1b0b';
 const FORM_FIELD_CLASS   = 'r06adcb36c26c4e8d87c49926e4ef0f03';
 const FORM_FIELD_RESULTS = 'rdc803dec9ae34877855096d3eb02dea1';
@@ -24051,7 +24194,7 @@ function renderShareExtras() {
    To switch it on in January: set on:true and fill classes with the 2027 codes. Each
    profile sees the screen once (p.schoolYear, inside ff_profiles), confirms its class
    and course, and keeps every score. With no list, students type the code as before. */
-const V114_NEW_YEAR = { on: false, year: 2027, classes: [] };
+const V114_NEW_YEAR = { on: Date.now() >= new Date(2027, 0, 27).getTime(), year: 2027, classes: [].concat(...V119_CLASSES.map(g => g[1].map(c => c[0]))) };   /* v119: switches itself on, on the first day of Term 1 */
 let nyCourse = null;
 function newYearDue() { const p = ap(); return !!(V114_NEW_YEAR.on && p && p.schoolYear !== V114_NEW_YEAR.year); }
 function openNewYear() {
@@ -24059,10 +24202,15 @@ function openNewYear() {
   setText('nyTitle', 'Welcome to ' + V114_NEW_YEAR.year);
   setText('nyMsg', '');
   nyCourse = null;
-  const L = V114_NEW_YEAR.classes;
-  id('nyClassWrap').innerHTML = L.length
-    ? '<select id="nyClass" class="txt-input"><option value="">Choose your class</option>' + L.map(c => '<option>' + c + '</option>').join('') + '<option value="?">I don’t know yet</option></select>'
-    : '<input id="nyClass" class="txt-input" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Leave blank if you don’t know it yet">';
+  id('nyClassWrap').innerHTML = '<select id="nyClass" class="txt-input" aria-label="Your class">' + v119ClassOptions('') + '</select>';
+  /* v119: a class with its own course needs no second question */
+  id('nyClass').onchange = () => {
+    const k = v119Course(id('nyClass').value), known = k !== undefined && id('nyClass').value !== 'OTHER';
+    nyCourse = known ? (k || 'none') : null;
+    id('nyCourseWrap').style.display = known ? 'none' : '';
+    setText('nyMsg', '');
+  };
+  id('nyCourseWrap').style.display = 'none';
   const box = id('nyCourses'); box.innerHTML = '';
   courseKeys().map(k => [k, COURSES[k].label]).concat([['none', 'My class is not listed']]).forEach(r => {
     const b = document.createElement('button');
@@ -24073,8 +24221,8 @@ function openNewYear() {
 }
 function saveNewYear() {
   const v = id('nyClass').value.trim().toUpperCase();
-  if (V114_NEW_YEAR.classes.length && !v) { setText('nyMsg', 'Choose your class code first.'); return; }
-  if (!nyCourse) { setText('nyMsg', 'Choose your maths class first.'); return; }
+  if (V114_NEW_YEAR.classes.length && !v) { setText('nyMsg', 'Choose your class first.'); return; }
+  if (!nyCourse) { setText('nyMsg', 'Choose your maths course first.'); return; }
   const p = ap();
   p.classCode = v === '?' ? '' : v;
   p.course = nyCourse === 'none' ? null : nyCourse;
@@ -24087,7 +24235,7 @@ function copyShareText() {
   const sessions = getTodaySessions();
   const preview = buildSharePreview(sessions);
   copyToClipboard(preview);
-  const btn = document.querySelector('.btn-copy');
+  const btn = document.querySelector('#todayShareCard .btn-copy');   /* v118.2 */
   btn.textContent = '✓ Copied!';
   setTimeout(() => { btn.textContent = '📋 Copy results text instead'; }, 2000);
 }
