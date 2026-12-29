@@ -1,3 +1,5 @@
+<!-- Sandy Fast Facts · v122 (Laura, 29 Dec 2026). 🔑 SIGN-IN REMINDER above every share button (the 2027 form only takes school accounts). Wording only: no level, band, ff_ key, share-line, id or lvKey changed. teacher.html and the v117 .bas still match. -->
+<!-- Sandy Fast Facts · v121 (Laura, 29 Dec 2026). 📮 RESULTS FORM CHANGED AGAIN: results go to Laura's replacement 2027 form. One address changed (FORM_BASE_URL), nothing else. teacher.html and the v117 .bas still match. -->
 <!-- Sandy Fast Facts · v120 (Laura, 28 Dec 2026). 📮 NEW 2027 RESULTS FORM: results now go to the form "Sandy Fast Facts Online Results". One address changed (FORM_BASE_URL), nothing else. Goes with teacher.html, the page where teachers see their classes. The v117 .bas still matches. -->
 <!-- Sandy Fast Facts · v119 (Laura, 28 Dec 2026). 📚 HOMEWORK PROGRESS: add &rounds=2 to a homework link and the student sees how many rounds are left (new key ff_hw_<profile>). 🧭 WHAT TO DO NEXT: every ALT names three levels. 🔎 MIXED PRACTICE BREAKDOWN: the results screen lists the skills that went wrong. 🚫 EMPTY ROUNDS are not saved, counted or shared. 🏫 2027 CLASS LIST: from 27 January 2027 students choose their class from a list and the class sets their maths course (V119_CLASSES). No level, band, question, existing ff_ key, share-line, id or lvKey changed. The v117 .bas still matches. -->
 <!-- Sandy Fast Facts · v118.2 (Laura, 28 Dec 2026). ⭐ MUST-KNOW LEVELS (Year 9 Core): 216 levels from the booklet worked examples make up about 3 in 4 Mixed Practice questions, every other level still comes up occasionally, Exam Practice is shared evenly across the five ALTs, and a level does not repeat within eight questions. 🔗 HOMEWORK LINKS: ?go=y9c-2 opens an ALT, ?go=trigCalc-3 opens a level. 🎲 DAILY MIX BY COURSE: two levels from the ALT practised last, one prerequisite, one from an earlier ALT; students with no course keep the old mix. New key ff_alt_<profile> (last ALT). No level, level number, band, existing ff_ key, share-line, id or lvKey changed. The v117 .bas still matches. v118.1: the last em dashes (16 level descriptions) removed. v118.2, three small faults fixed: the "No, not yet" button on the share screen kept its own label and stays tappable; the Train and Bus Timetables table fits inside the card on phones; stopping a round before answering anything no longer overwrites a level's saved accuracy with 0%. -->
@@ -1020,6 +1022,7 @@ body {
 .mix-name { font-weight: 800; font-size: 0.98rem; color: var(--text); }
 .mix-meta { font-size: 0.76rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
 .mix-go { background: var(--accent); color: #fff; border: none; border-radius: var(--r-sm); font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.9rem; padding: 9px 18px; cursor: pointer; flex-shrink: 0; }
+.share-card p.share-hint { color: var(--text); font-size: 0.92rem; font-weight: 700; margin: 10px 0; }   /* v122 */
 .hw-card { border-color: var(--accent); } .hw-ok { color: var(--green); font-weight: 900; white-space: nowrap; } #rHw { font-weight: 800; font-size: 0.9rem; margin-top: 10px; } #rMix, #altNext { margin-top: 18px; }
 .mix-card.done .mix-go { background: var(--surface2); color: var(--muted); }
 
@@ -2821,6 +2824,7 @@ body {
       <h3>📤 Share with your teacher</h3>
       <p id="shareCardDesc">Sends your new sessions to your teacher. You can share multiple times. Only unsent sessions are included each time.</p>
       <div class="share-preview" id="sharePreview"></div>
+      <p class="share-hint" id="shareHint">Sign in with your <b>school account</b> if asked, then press <b>Submit</b>.</p>
       <button class="btn-share" id="shareFormBtn" onclick="openShareForm()">
         <span>Open Microsoft Form</span>
         <span style="font-size:1.1rem">→</span>
@@ -24060,7 +24064,9 @@ function renderTodayScreen() {
     shareBtn.style.pointerEvents = 'none';
     if (copyBtn) { copyBtn.style.opacity = '0.4'; copyBtn.style.pointerEvents = 'none'; }
     document.getElementById('sharePreview').textContent = 'Nothing new to send';
+    id('shareHint').style.display = 'none';   /* v122 */
   } else {
+    id('shareHint').style.display = '';   /* v122 */
     desc.textContent = `${unsent.length} unsent session${unsent.length !== 1 ? 's' : ''} ready to share. Only these will be sent.`;
     shareBtn.style.opacity = '';
     shareBtn.style.pointerEvents = '';
@@ -24095,7 +24101,7 @@ function buildSharePreview(sessions, day) {   /* v114: day = a past Date; today 
 }
 
 /* ── MICROSOFT FORM — pre-fill field IDs from the form's prefill URL ── */
-const FORM_BASE_URL    = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=N7Ns2Ycaz0S2mzzsM0pMHwZ3xqhtY8JHpizRwfz6nN1UNUpTVk43Q0VCNDFUWTM0MlZWR1g5NksyQyQlQCN0PWcu';   /* v120: Laura's 2027 form (28 Dec 2026). A copy of the 2026 form, so the four field ids are the same. */
+const FORM_BASE_URL    = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=N7Ns2Ycaz0S2mzzsM0pMHwZ3xqhtY8JHpizRwfz6nN1UMlE0MDg5RDY1TjVQSVgzMldPQ044WkZKTSQlQCN0PWcu';   /* v121: Laura's second 2027 form (29 Dec 2026), replacing the v120 one. A copy of the 2026 form, so the four field ids are the same. */
 const FORM_FIELD_NAME    = 'r87e90b847e1d47a0bcca4268c36c1b0b';
 const FORM_FIELD_CLASS   = 'r06adcb36c26c4e8d87c49926e4ef0f03';
 const FORM_FIELD_RESULTS = 'rdc803dec9ae34877855096d3eb02dea1';
@@ -24183,6 +24189,7 @@ function renderShareExtras() {
       + '<button class="btn-copy" onclick="answerSubmitted(\'' + d + '\', false)">No, not yet</button></div>';
     if (left && d !== ymd()) early += '<div class="share-card"><h3>Not sent yet: ' + shareDayName(d) + '</h3>'
       + '<p>' + n(left) + ' your teacher has not seen.</p>'
+      + '<p class="share-hint">Sign in with your <b>school account</b> if asked, then press <b>Submit</b>.</p>'
       + '<button class="btn-share" onclick="sendDay(\'' + d + '\')"><span>Open Microsoft Form</span><span style="font-size:1.1rem">→</span></button></div>';
     if (list.length && list.every(s => s.sent)) again += '<button class="btn-copy" style="font-size:0.8rem;padding:10px" onclick="resendDay(\'' + d + '\')">↻ Send ' + shareDayName(d) + '’s results again</button>';
   });
