@@ -1,3 +1,4 @@
+<!-- Sandy Fast Facts · v123 (Laura, 29 Dec 2026). 🔧 FORM PRE-FILL FIXED: the replacement 2027 form has its own four field ids (FORM_FIELD_*), now in place. Nothing else changed. teacher.html and the v117 .bas still match. -->
 <!-- Sandy Fast Facts · v122 (Laura, 29 Dec 2026). 🔑 SIGN-IN REMINDER above every share button (the 2027 form only takes school accounts). Wording only: no level, band, ff_ key, share-line, id or lvKey changed. teacher.html and the v117 .bas still match. -->
 <!-- Sandy Fast Facts · v121 (Laura, 29 Dec 2026). 📮 RESULTS FORM CHANGED AGAIN: results go to Laura's replacement 2027 form. One address changed (FORM_BASE_URL), nothing else. teacher.html and the v117 .bas still match. -->
 <!-- Sandy Fast Facts · v120 (Laura, 28 Dec 2026). 📮 NEW 2027 RESULTS FORM: results now go to the form "Sandy Fast Facts Online Results". One address changed (FORM_BASE_URL), nothing else. Goes with teacher.html, the page where teachers see their classes. The v117 .bas still matches. -->
@@ -24101,11 +24102,11 @@ function buildSharePreview(sessions, day) {   /* v114: day = a past Date; today 
 }
 
 /* ── MICROSOFT FORM — pre-fill field IDs from the form's prefill URL ── */
-const FORM_BASE_URL    = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=N7Ns2Ycaz0S2mzzsM0pMHwZ3xqhtY8JHpizRwfz6nN1UMlE0MDg5RDY1TjVQSVgzMldPQ044WkZKTSQlQCN0PWcu';   /* v121: Laura's second 2027 form (29 Dec 2026), replacing the v120 one. A copy of the 2026 form, so the four field ids are the same. */
-const FORM_FIELD_NAME    = 'r87e90b847e1d47a0bcca4268c36c1b0b';
-const FORM_FIELD_CLASS   = 'r06adcb36c26c4e8d87c49926e4ef0f03';
-const FORM_FIELD_RESULTS = 'rdc803dec9ae34877855096d3eb02dea1';
-const FORM_FIELD_DATE    = 'r6ea45923690b4806ac2a2569edfc7b1d';
+const FORM_BASE_URL    = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=N7Ns2Ycaz0S2mzzsM0pMHwZ3xqhtY8JHpizRwfz6nN1UMlE0MDg5RDY1TjVQSVgzMldPQ044WkZKTSQlQCN0PWcu';   /* v121: Laura's second 2027 form (29 Dec 2026), replacing the v120 one. v123: its four field ids below are its own, not the 2026 ones. */
+const FORM_FIELD_NAME    = 'r57f1b1b6fe2f4f8389ff941ac6d56387';
+const FORM_FIELD_CLASS   = 'r1ced7f6b37104df5b631dd28e3a0f012';
+const FORM_FIELD_RESULTS = 'r8af3c6e4f7f941a3ae413f428252a591';
+const FORM_FIELD_DATE    = 'r83864f704d21432594d61eca18b69e34';
 
 function buildFormURL(previewText, day) {
   const p = ap();
