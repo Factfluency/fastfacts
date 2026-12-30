@@ -1,3 +1,6 @@
+<!-- Sandy Fast Facts · v132 (Laura, 30 Dec 2026). TEACHER TOOLS: teacher.html is now the hub, and opens this app for Board view, Question preview and Print (?teach=). HOMEWORK SETS: one link can hold several levels with a title and due date (?hw=). Old ?go= links still work. No level, number, band, question, id, lvKey, share-line format or ff_ key changed. FastFactsBands_v127.bas still matches; upload the v132 teacher.html with it. -->
+<!-- Sandy Fast Facts · v131 (Laura, 30 Dec 2026). READY NEEDS 10 ANSWERS at 85% or better (new key ff_rec_). Practice: a wrong answer stays, with Show me how, until Next, and the same kind of question comes back later. Results offer the next level. The phone's Back button stays inside the app and warns before a round is lost. Home: the student's course first, and a search box. No level, number, band, question, id, lvKey, share-line format or existing ff_ key changed. FastFactsBands_v127.bas still matches; upload the v131 teacher.html with it. -->
+<!-- Sandy Fast Facts · v130 (Laura, 30 Dec 2026). FAULT FIXES ONLY. Phone keypad: the minus and point keys are on for every number answer except times tables (36 levels had questions a phone could not answer), two-letter factorising shows both letters, and fraction, index and scientific notation boxes keep a minus or point as it is typed (they used to drop it, so 5.7 became 57). One answer is marked once, however often the tick is pressed. Index Law (Division Law) L4 divides to whole numbers. Small wording faults. No level, number, band, id, lvKey, share-line format or ff_ key changed. FastFactsBands_v127.bas and the v127 teacher.html still match. -->
 <!-- Sandy Fast Facts · v129 (Laura, 30 Dec 2026). ⭐ YEAR 9 SEAL MUST-KNOW LEVELS (V118_CORE.y9seal), chosen from the worked examples in the 2027 booklets: about 3 questions in 4 in Mixed Practice and on printed ALT sheets. No level, number, band, question, id, lvKey, share-line format or ff_ key changed. FastFactsBands_v127.bas and the v127 teacher.html still match. -->
 <!-- Sandy Fast Facts · v128 (Laura, 30 Dec 2026). 🖨 PRINT: a fourth choice beside Fluency, Challenge and Practice, and a button on every ALT page. Print one level, a mix of chosen levels, or a whole ALT, with an answer page. Nothing printed is scored, saved or shared. No level, number, band, question, id, lvKey, share-line format or ff_ key changed. FastFactsBands_v127.bas and the v127 teacher.html still match. -->
 <!-- Sandy Fast Facts · v127 (Laura, 30 Dec 2026). 🌐 YEAR 9 SEAL COMPLETE: ALTs 1 to 5, all on the exam, from the five 2027 booklets. 58 new skills, 187 new levels, 1178 to 1365 levels (V127_SKILLS). No older level, number, band, question, id, lvKey, share-line format or ff_ key changed. Deploy with FastFactsBands_v127.bas and the new teacher.html. -->
@@ -2090,6 +2093,51 @@ body {
   html.pr-on #prRoot { position: static; visibility: visible; height: auto; overflow: visible; }
   html.pr-on #prRoot .pr-page { break-after: page; page-break-after: always; break-inside: avoid; } html.pr-on #prRoot .pr-page:last-child { break-after: auto; page-break-after: auto; }
 }
+/* ── v131 ── */
+.hold { margin: 6px 0 4px; } .hold .rv-how { display: block; margin: 0 auto 6px; font-size: 0.95rem; min-height: 40px; }
+.hold .rv-work { margin: 0 0 12px; overflow-x: auto; }
+#s-game.holding .feedback { font-size: 1.15rem; }
+#v131Toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); background: var(--text); color: var(--bg); font-weight: 800; font-size: 0.95rem; line-height: 1.35; text-align: center; padding: 12px 18px; border-radius: var(--r); z-index: 9999; display: none; }
+body.kb-open #v131Toast { bottom: auto; top: 12px; }
+#rReady { font-weight: 800; font-size: 0.9rem; color: var(--muted); margin-top: 10px; } #rReady.yes { color: var(--green); }
+#rNextWrap:not(:empty) { margin: 14px 0 0; }
+.ready-note { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin: -4px 0 12px; }
+.hc { background: var(--surface); border: 2px solid var(--amber); border-radius: var(--r); padding: 14px; margin-bottom: 14px; }
+.hc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; } .hc-top b { font-weight: 900; font-size: 1.05rem; }
+.hc-all { background: none; border: none; color: var(--accent); font: 800 0.88rem 'Nunito', sans-serif; padding: 8px 0; cursor: pointer; white-space: nowrap; }
+.hc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; }
+.hc-alt { background: var(--surface2); border: 1.5px solid var(--border); border-radius: var(--r-sm); color: var(--text); font-family: 'Nunito', sans-serif; text-align: left; padding: 9px 11px; cursor: pointer; min-height: 44px; }
+.hc-alt b { display: block; font-weight: 900; font-size: 0.9rem; } .hc-alt span { display: block; font-weight: 700; font-size: 0.76rem; line-height: 1.25; color: var(--muted); margin-top: 1px; }
+.hc-alt.on { border-color: var(--accent); background: var(--accent-bg); } .hc-alt.on b { color: var(--accent); }
+.find { margin-bottom: 16px; } .find .txt-input { margin: 0; }
+#findList:not(:empty) { margin-top: 10px; display: grid; gap: 8px; } #findList .slabel { margin: 6px 0 0; }
+.find-row small { display: block; font-weight: 700; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+#s-home.finding #hwCards, #s-home.finding #homeCourse, #s-home.finding .home-top, #s-home.finding .cat-grid, #s-home.finding #catLabel, #s-home.finding .home-foot { display: none; }
+#rSparkWrap .sparkline { margin-top: 18px; }
+@media (min-width: 900px) { .home-top.two { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } .hold { max-width: 640px; margin-left: auto; margin-right: auto; } }
+/* ── v132: teacher tools (board, preview) and homework sets ── */
+body.teach .app { max-width: 1400px; } body.teach .back-btn { font-size: 1rem; }
+.bd-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 12px 0; }
+.bd-pick label { font-weight: 800; font-size: 0.85rem; color: var(--muted); min-width: 0; } .bd-pick select { display: block; width: 100%; min-height: 46px; margin-top: 3px; border-radius: 12px; border: 2px solid var(--border); background: var(--surface); color: var(--text); font: 800 1rem Nunito, sans-serif; padding: 0 10px; }
+.bd-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .bd-row > .sp { flex: 1; }
+.bd-row button { min-height: 46px; padding: 6px 16px; border-radius: 12px; border: 2px solid var(--border); background: var(--surface); color: var(--text); font: 800 1rem Nunito, sans-serif; cursor: pointer; }
+.bd-row button[aria-pressed=true], .bd-row button.go { background: var(--accent); border-color: var(--accent); color: #fff; } .bd-row button:focus-visible, .bd-pick select:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+#bdStage { background: #fff; color: #111; border: 2px solid var(--border); border-radius: 16px; padding: clamp(14px, 2vw, 30px); margin: 12px 0; } #bdStage .bd-row button:not(.go):not([aria-pressed=true]) { background: #fff; color: #1a1a2e; border-color: #c9cbd8; }
+#bdStage:fullscreen { margin: 0; border: 0; border-radius: 0; overflow: auto; display: flex; flex-direction: column; } #bdStage:fullscreen #bdBody { flex: 1; }
+#bdBody { min-height: 38vh; padding: 14px 0 20px; } .bd-lv { font: 800 1rem Nunito, sans-serif; color: #555870; } .bd-time { font: 900 1.6rem Nunito, sans-serif; color: #1B3A6B; min-width: 3.2em; text-align: right; }
+.bd.pr { font-size: clamp(24px, 3.1vw, 46px); line-height: 1.35; } .bd .pr-i { font-size: 0.8em; font-weight: bold; color: #1B3A6B; margin-bottom: 0.35em; } .bd .pr-q, .bd .pr-q div { text-align: left !important; justify-content: flex-start !important; } .bd .pr-q { overflow-x: auto; }
+.bd .pr-q svg { width: auto; height: auto; max-width: 100% !important; max-height: 46vh; min-height: 150px; margin: 0.2em 0 0 !important; } .bd u { width: 2.4em; } .bd .pr-a { text-align: left; margin-top: 0.4em; } .bd .pr-a u { width: 2.6em; } .bd .pr-ch { gap: 0.35em 1em; max-width: 26em; } .bd .pr-ch li { gap: 0.5em; } .bd .pr-ch li.yes { color: #0b6b34; font-weight: bold; }
+.bd .pr-ch svg { max-height: 24vh; min-height: 0; } .bd .pr-q table { margin: 0.2em 0; } .bd .fdp-table td { height: 1.7em !important; }
+.bd-steps { margin-top: 0.6em; border-top: 2px solid #d5d6e2; padding-top: 0.5em; font-size: 0.8em; } .bd-steps > div { margin: 0.3em 0; } .bd-steps b { color: #1B3A6B; } .bd-ans { font-weight: bold; color: #C85A0E; margin-top: 0.4em; } .bd-ans * { font-weight: bold !important; }
+.bd-set { display: grid; gap: 12px; } .bd-set.n4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); } .bd-set.n6, .bd-set.n9 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.bd-set > button { text-align: left; border: 2px solid #c9cbd8; border-radius: 12px; background: #fff; color: #111; padding: 10px 14px 12px; font: inherit; font-size: clamp(18px, 1.75vw, 28px); cursor: pointer; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; } .bd-set.n9 > button { font-size: clamp(17px, 1.5vw, 24px); }
+.bd-set i { font: 800 0.65em Nunito, sans-serif; color: #555870; } .bd-set .pr-q svg { max-height: 30vh; min-height: 0; width: 100%; }
+.bd-pv { border: 2px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; background: #fff; } .bd-pv.bd.pr { font-size: 19px; } .bd-pv h3 { font: 900 1.1rem Nunito, sans-serif; margin: 0 0 2px; color: #1a1a2e; } .bd-pv .meta { font: 700 0.88rem Nunito, sans-serif; color: #555870; margin-bottom: 10px; } .bd-pv .pr-q svg { max-height: 210px; min-height: 0; }
+.bd-pv .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px 24px; } .bd-pv .bd-steps { margin: 0; border: 0; padding: 0; font-size: 0.92em; }
+.hw-set { margin: 0 0 14px; } .hw-set .slabel { margin-bottom: 8px; font-size: 0.82rem; letter-spacing: 0.03em; text-transform: none; color: var(--text); } .hw-late { color: var(--red); }
+@media (min-width: 900px) { .bd-set.n6, .bd-set.n9 { grid-template-columns: repeat(3, minmax(0, 1fr)); } body.teach #s-print { max-width: 900px; margin: 0 auto; } }
+body.teach .level-screen-header { margin-bottom: 4px; }
+.bd.bd-set .pr-q table { font-size: 0.7em !important; } .bd.bd-set .pr-q td, .bd.bd-set .pr-q th { padding: 0.12em 0.4em !important; }
 </style>
 </head>
 <body>
@@ -2156,7 +2204,12 @@ body {
     </div>
   </div>
 
+  <div class="find">
+    <input id="findBox" class="txt-input" type="search" placeholder="🔍 Find a skill, such as fractions" aria-label="Find a skill" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" oninput="v131Find()">
+    <div id="findList"></div>
+  </div>
   <div id="hwCards"></div>
+  <div id="homeCourse"></div>
   <div class="home-top">
     <div class="habit-card" id="habitCard"></div>
     <button class="mix-btn" onclick="openDailyMix()">
@@ -2171,7 +2224,7 @@ body {
     </button>
   </div>
 
-  <div class="slabel">Choose a Category</div>
+  <div class="slabel" id="catLabel">Choose a Category</div>
   <div class="cat-grid">
     <div class="cat-card" onclick="openCat('number')">
       <span class="cat-icon">🔢</span>
@@ -2316,6 +2369,15 @@ body {
   <div class="pr-view" id="prView"></div>
 </div>
 
+<!-- ══════════════ v132: TEACHER, BOARD AND PREVIEW (opened from teacher.html) ══════════════ -->
+<div id="s-board" class="screen">
+  <button class="back-btn" onclick="v132Exit()">← Teacher page</button>
+  <div class="level-screen-header"><h2 id="bdTitle">Board view</h2><p id="bdSub"></p></div>
+  <div class="bd-pick" id="bdPick"></div>
+  <div class="bd-row" id="bdTabs"></div>
+  <div id="bdStage"><div class="bd-row" id="bdTop"></div><div class="bd-row" id="bdCtl" style="margin-top:12px"></div><div id="bdBody"></div></div>
+</div>
+
 <!-- ══════════════ v92 — EXAM / ALT TRAINING ══════════════ -->
 <div id="s-course" class="screen">
   <button class="back-btn" onclick="goHome()">← Back home</button>
@@ -2396,7 +2458,7 @@ body {
 
 <!-- ══════════════ GAME ══════════════ -->
 <div id="s-game" class="screen">
-  <button class="back-btn" onclick="abortGame()">← Back</button>
+  <button class="back-btn" onclick="v131GameBack()">← Back</button>
   <div class="game-stats">
     <div class="stat-pill"><span class="lbl">Score</span><b id="gScore">0</b></div>
     <div class="stat-pill"><span class="lbl" id="gTimeLbl">Time</span><b id="gTime">∞</b></div>
@@ -2453,7 +2515,7 @@ body {
     <div id="idxPowerOnlyRow" style="display:none; align-items:center; gap:6px; font-family:Nunito,sans-serif; font-weight:900; font-size:2rem;">
       <span id="idxBaseLabel" style="color:var(--text)"></span>
       <sup style="font-size:1rem;color:var(--accent);padding-bottom:8px">
-        <input id="idxExp" class="idx-exp-input" type="number" disabled placeholder="?">
+        <input id="idxExp" class="idx-exp-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
       </sup>
     </div>
 
@@ -2464,7 +2526,7 @@ body {
       <!-- Coefficient -->
       <div class="idx-field-group">
         <span class="idx-field-lbl">Coefficient</span>
-        <input id="idxCoeff" class="idx-input" type="number" disabled placeholder="?">
+        <input id="idxCoeff" class="idx-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
       </div>
 
       <!-- x^[power] group -->
@@ -2472,7 +2534,7 @@ body {
         <span class="idx-var-letter" id="idxVarDisplay">x</span>
         <div class="idx-superscript-box">
           <span class="idx-field-lbl">x power</span>
-          <input id="idxExpB" class="idx-exp-input" type="number" disabled placeholder="?">
+          <input id="idxExpB" class="idx-exp-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
         </div>
       </div>
 
@@ -2481,7 +2543,7 @@ body {
         <span class="idx-var-letter" id="idxVarYDisplay">y</span>
         <div class="idx-superscript-box">
           <span class="idx-field-lbl">y power</span>
-          <input id="idxExpC" class="idx-exp-input" type="number" disabled placeholder="?">
+          <input id="idxExpC" class="idx-exp-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
         </div>
       </div>
 
@@ -2494,7 +2556,7 @@ body {
       <!-- Coefficient a -->
       <div class="idx-field-group">
         <span class="idx-field-lbl">a (e.g. 3.2)</span>
-        <input id="sciCoeff" class="idx-input wide" type="number" step="0.01" disabled placeholder="?">
+        <input id="sciCoeff" class="idx-input wide" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
       </div>
 
       <!-- × symbol -->
@@ -2505,7 +2567,7 @@ body {
         <span class="idx-var-letter" style="font-family:'Nunito',sans-serif;font-style:normal;font-size:2rem;padding-bottom:4px;">10</span>
         <div class="idx-superscript-box">
           <span class="idx-field-lbl">Power</span>
-          <input id="sciExp" class="idx-exp-input" type="number" disabled placeholder="?">
+          <input id="sciExp" class="idx-exp-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
         </div>
       </div>
 
@@ -2521,13 +2583,13 @@ body {
 
       <div class="idx-field-group" id="algCoeffGroup0">
         <span class="idx-field-lbl">Coefficient</span>
-        <input id="algC0" class="idx-input" type="number" disabled placeholder="?">
+        <input id="algC0" class="idx-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
       </div>
       <div class="idx-var-group" id="algVarGroup0">
         <span class="idx-var-letter" id="algV0">x</span>
         <div class="idx-superscript-box" id="algPowBox0">
           <span class="idx-field-lbl">power</span>
-          <input id="algP0" class="idx-exp-input" type="number" disabled placeholder="?">
+          <input id="algP0" class="idx-exp-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
         </div>
       </div>
 
@@ -2535,13 +2597,13 @@ body {
 
       <div class="idx-field-group" id="algCoeffGroup1" style="display:none">
         <span class="idx-field-lbl">Coefficient</span>
-        <input id="algC1" class="idx-input" type="number" disabled placeholder="?">
+        <input id="algC1" class="idx-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
       </div>
       <div class="idx-var-group" id="algVarGroup1" style="display:none">
         <span class="idx-var-letter" id="algV1">y</span>
         <div class="idx-superscript-box" id="algPowBox1">
           <span class="idx-field-lbl">power</span>
-          <input id="algP1" class="idx-exp-input" type="number" disabled placeholder="?">
+          <input id="algP1" class="idx-exp-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
         </div>
       </div>
 
@@ -2549,13 +2611,13 @@ body {
 
       <div class="idx-field-group" id="algCoeffGroup2" style="display:none">
         <span class="idx-field-lbl">Coefficient</span>
-        <input id="algC2" class="idx-input" type="number" disabled placeholder="?">
+        <input id="algC2" class="idx-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
       </div>
       <div class="idx-var-group" id="algVarGroup2" style="display:none">
         <span class="idx-var-letter" id="algV2"></span>
         <div class="idx-superscript-box" id="algPowBox2">
           <span class="idx-field-lbl">power</span>
-          <input id="algP2" class="idx-exp-input" type="number" disabled placeholder="?">
+          <input id="algP2" class="idx-exp-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
         </div>
       </div>
 
@@ -2581,30 +2643,30 @@ body {
     <div id="fracAlgLabel" class="frac-alg-label hide"></div>
     <span class="eq-prefix" id="eqFracPrefix"></span>
     <div class="frac-box">
-      <input id="fracNum" class="frac-num-input" type="number" disabled placeholder="?">
+      <input id="fracNum" class="frac-num-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
       <div class="frac-line-bar"></div>
-      <input id="fracDen" class="frac-den-input" type="number" disabled placeholder="?">
+      <input id="fracDen" class="frac-den-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
     </div>
   </div>
 
   <!-- Mixed number answer: whole + fraction -->
   <div class="mixed-input-wrap" id="mixedAnsWrap">
     <div>
-      <input id="mixedWhole" class="whole-input" type="number" disabled placeholder="0">
+      <input id="mixedWhole" class="whole-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="0">
       <div class="whole-label">Whole</div>
     </div>
     <div class="mixed-frac-col">
-      <input id="mixedNum" class="frac-num-input" type="number" disabled placeholder="?">
+      <input id="mixedNum" class="frac-num-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
       <div class="frac-line-bar"></div>
-      <input id="mixedDen" class="frac-den-input" type="number" disabled placeholder="?">
+      <input id="mixedDen" class="frac-den-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
     </div>
   </div>
 
   <!-- Ratio answer: two number boxes with colon between (v22) -->
   <div class="ratio-input-wrap" id="ratioAnsWrap">
-    <input id="ratioA" class="ratio-input" type="number" disabled placeholder="?">
+    <input id="ratioA" class="ratio-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
     <span class="ratio-colon">:</span>
-    <input id="ratioB" class="ratio-input" type="number" disabled placeholder="?">
+    <input id="ratioB" class="ratio-input" type="text" inputmode="decimal" autocomplete="off" disabled placeholder="?">
   </div>
 
   <!-- Multiple-choice answer: tap an option (v37) -->
@@ -2735,7 +2797,12 @@ body {
     <div class="acc-track"><div class="acc-fill" id="accFill" style="width:0%"></div></div>
     <div class="acc-pct" id="accPct">–</div>
   </div>
-  <div class="feedback" id="feedback"></div>
+  <div class="feedback" id="feedback" role="status"></div>
+  <div class="hold" id="holdBox" style="display:none">
+    <button class="rv-how" id="holdHow" onclick="v131HoldHow()">Show me how ▾</button>
+    <div class="rv-work" id="holdWork" style="display:none"></div>
+    <button class="btn-primary" id="holdNext" onclick="v131Next()">Next question →</button>
+  </div>
 
   <div class="ctrl-row">
     <button class="btn-primary" id="gameStartBtn" onclick="launchSession()">Start</button>
@@ -2855,14 +2922,16 @@ body {
     <div class="res-formula" id="rFormula" style="display:none"></div>
     <div class="res-verdict" id="rVerdict"></div>
     <div class="pb-banner" id="rPbBanner"></div>
+    <div id="rReady"></div>
     <div id="rHw"></div>
     <div id="rSparkWrap">
       <div class="sl-label">Recent scores: <span id="rSparkSkill"></span></div>
       <div class="sparkline" id="rSpark"></div>
     </div>
   </div>
+  <div id="rNextWrap"></div>
   <div class="ctrl-row">
-    <button class="btn-primary" onclick="tryAgain()">↻ Try Again</button>
+    <button class="btn-primary" id="rTryAgain" onclick="tryAgain()">↻ Try Again</button>
     <button class="btn-ghost" onclick="goHome()">Home</button>
   </div>
   <div style="height:8px"></div>
@@ -2936,6 +3005,7 @@ body {
   </div>
 </div>
 
+<div id="v131Toast" role="status"></div>
 </div><!-- /app -->
 
 <script>
@@ -5351,6 +5421,7 @@ let startTime = null;
 let timer = null;
 let timeLeft = 60, elapsedSec = 0;
 let gameOver = false;
+let ansLocked = false, advTimer = 0, v131HeldAt = 0, v131HeldMs = 0;   /* v130: a question is marked once; the pause before the next one can be cancelled */
 
 // Question state
 let qData = {}; // stores answer details for fraction questions
@@ -5523,7 +5594,7 @@ function show(screenId) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(screenId).classList.add('active');
   // Hide the mobile keypad on any screen except the game screen
-  if (screenId !== 's-game') kbHide();
+  if (screenId !== 's-game') { kbHide(); clearTimeout(advTimer); if (v131HeldAt) v131Unhold(); }   /* v130: no question arrives after leaving */
 }
 
 /* ═══════════════════════════════════════════════
@@ -12335,7 +12406,7 @@ let v118Go = (function(){ try { const m = /[?&#]go=([A-Za-z0-9]+)-(\d+)/.exec(lo
 function v118OpenLink(){
   if (!v118Go || !v118Ready) return false;
   const g = v118Go; v118Go = null;
-  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  try { history.replaceState(history.state, '', location.pathname); } catch (e) {}
   if (courseKeys().indexOf(g.id) >= 0) {
     const c = COURSES[g.id];
     if (g.n !== 0 && !c.alts.some(function(a){ return a.n === g.n && a.skills.length; })) return false;
@@ -12389,7 +12460,7 @@ function v119Hw(){
   const now = Date.now(), day = 864e5;
   return (Array.isArray(a) ? a : []).filter(function(h){ return h && h.need && (h.end ? now - h.end < 7 * day : now - h.at < 28 * day); });
 }
-function v119SaveHw(a){ try { localStorage.setItem(v119HwKey(), JSON.stringify(a.slice(-6))); } catch (e) {} }
+function v119SaveHw(a){ try { localStorage.setItem(v119HwKey(), JSON.stringify(a.slice(-20))); } catch (e) {} }
 function v119AddHw(g){
   const need = Math.min(10, g.rounds || 0); if (!need) return;
   const a = v119Hw(), old = a.find(function(h){ return h.id === g.id && h.n === g.n; });
@@ -12435,8 +12506,8 @@ function v119OpenHw(i, n){ v118Go = { id: i, n: n }; if (!v118OpenLink()) goHome
 function v119Next(pairs, n){
   const c = getCourse(), ck = getCourseKey(), picks = [];
   const must = function(p){ return (n ? [n] : examAlts(c).map(function(a){ return a.n; })).some(function(k){ return v118IsCore(ck, k, p.s, p.lv); }); };
-  const add = function(list){ list.forEach(function(p){ if (picks.length < 3 && !picks.some(function(q){ return q.skill === p.s; })) picks.push({ skill: p.s, level: p.lv, acc: getLastAcc(p.s, p.lv) }); }); };
-  const amber = pairs.filter(function(p){ return levelReadiness(p.s, p.lv) === 'amber'; }).sort(function(a, b){ return getLastAcc(a.s, a.lv) - getLastAcc(b.s, b.lv); });
+  const add = function(list){ list.forEach(function(p){ if (picks.length < 3 && !picks.some(function(q){ return q.skill === p.s; })) picks.push({ skill: p.s, level: p.lv, acc: v131Acc(p.s, p.lv) }); }); };
+  const amber = pairs.filter(function(p){ return levelReadiness(p.s, p.lv) === 'amber'; }).sort(function(a, b){ return v131Acc(a.s, a.lv) - v131Acc(b.s, b.lv); });
   add(amber.filter(must)); add(amber);
   const fresh = pairs.filter(function(p){ return levelReadiness(p.s, p.lv) === 'grey'; });
   [fresh.filter(must), fresh].forEach(function(list){ for (let i = 0; i < 3 && picks.length < 3; i++) add(v118Allowed(list, picks).slice(0, 1)); });
@@ -12445,7 +12516,7 @@ function v119Next(pairs, n){
 function v119RenderNext(pairs, n){
   const el = id('altNext'), a = v119Next(pairs, n);
   el.innerHTML = '<div class="slabel">What to do next</div>' + (a.length ? a.map(function(p){
-    return '<div class="mix-card"><div class="mix-info"><div class="mix-name">' + findSkillMeta(p.skill).name + '</div><div class="mix-meta">Level ' + p.level + ' · ' + (p.acc >= 0 ? 'last time ' + p.acc + '%' : 'not tried yet') + '</div></div><button class="mix-go" onclick="startAltLevel(\'' + p.skill + '\',' + p.level + ')">Start</button></div>'; }).join('')
+    return '<div class="mix-card"><div class="mix-info"><div class="mix-name">' + findSkillMeta(p.skill).name + '</div><div class="mix-meta">Level ' + p.level + ' · ' + v131Say(p.skill, p.level) + '</div></div><button class="mix-go" onclick="startAltLevel(\'' + p.skill + '\',' + p.level + ')">Start</button></div>'; }).join('')
     : '<p class="mix-intro">Every level here is green. Use Mixed Practice to keep it that way.</p>');
 }
 
@@ -13315,7 +13386,7 @@ function stopMixedPractice() {
   if (!attempts) return v119Empty();   /* v119 */
   const acc = attempts > 0 ? score / attempts : 0;
   const secs = startTime ? (Date.now() - startTime) / 1000 : 0;
-  const mins = secs / 60;
+  const mins = secs / 60 - v131Held() / 60000;   /* v131 */
   const cpm = mins > 0 ? Math.round(score / mins) : 0;
   const practiceScore = Math.round(score * acc);
 
@@ -13323,6 +13394,7 @@ function stopMixedPractice() {
      round — one lucky or unlucky question should not flip a colour. */
   Object.keys(mixStats).forEach(k => {
     const t = mixStats[k];
+    v131Add(t.s, t.lv, t.a, t.c);   /* v131 */
     if (t.a >= 3) recordLevelAcc(t.s, t.lv, t.c / t.a * 100);
   });
   recordDayActivity(secs);
@@ -14210,6 +14282,7 @@ function setupAlgInput() {
 ═══════════════════════════════════════════════ */
 function launchSession() {
   clearInterval(timer);
+  clearTimeout(advTimer);   /* v130 */
   gameOver = false; score = 0; attempts = 0; streak = 0; bestStreak = 0;
   missed = [];
   setText('gScore','0'); setText('feedback','');
@@ -14259,7 +14332,7 @@ function stopPractice() {
   if (!attempts) return v119Empty();   /* v119 */
   // Show full results screen for practice mode
   const acc = attempts > 0 ? score / attempts : 0;
-  const mins = startTime ? (Date.now() - startTime) / 60000 : 0;
+  const mins = startTime ? (Date.now() - startTime - v131Held()) / 60000 : 0;   /* v131: reading a wrong answer is not counted */
   const cpm = mins > 0 ? Math.round(score / mins) : 0;
   // Practice score = correct × accuracy (no time pressure so no ² penalty)
   const practiceScore = Math.round(score * acc);
@@ -14268,6 +14341,7 @@ function stopPractice() {
   const trend = getTrend(skill, level);
 
   // v27: stamp session history for practice sessions too
+  v131Add(skill, level, attempts, score);   /* v131 */
   recordActivity(skill, level, attempts ? Math.round(acc * 100) : null, startTime ? (Date.now() - startTime) / 1000 : 0);
 
   // v30: queue practice sessions for the teacher share too, flagged as Practice
@@ -16352,6 +16426,7 @@ function nextQ() {
   fitAnswerAboveKeypad();   /* v114 */
 }
 function nextQCore() {
+  ansLocked = false;   /* v130 */
   // Reset input state
   clearInputState();
   setText('feedback','');
@@ -16881,7 +16956,8 @@ function genIndexDiv() {
     qData.workSteps = `Divide the numbers in front: ${aFact} ÷ ${bFact} = ${mult}. Subtract the x powers: ${m} − ${n} = ${m-n}. Answer: <b>${mult===1?'':mult}${sup(vr('x'),m-n)}</b>.`;
     renderIdxQ(`${aFact}${sup(vr('x'),m)} ÷ ${bFact}${sup(vr('x'),n)} =`);
   } else {
-    const a=rr(2,6),b=rr(1,a),m=rr(2,5),n=rr(1,m-1),p=rr(2,4),q=rr(1,p-1);
+    const b=rr(2,5),a=b*rr(2,5),m=rr(2,5),n=rr(1,m-1),p=rr(2,4),q=rr(1,p-1);   /* v130: always divides exactly, as on the card */
+    const pw=(v,e)=>e===1?vr(v):sup(vr(v),e);
     qData.idxMode  = 'coeffXExp';
     qData.ansCoeff = a/b;
     qData.ansExp   = m-n;
@@ -16889,8 +16965,8 @@ function genIndexDiv() {
     qData.var1     = 'x';
     qData.var2     = 'y';
     qData.idxHint  = '';
-    qData.workSteps = `Numbers: ${a} ÷ ${b} = ${a/b}. x powers: ${m} − ${n} = ${m-n}. y powers: ${p} − ${q} = ${p-q}. Answer: <b>${(a/b)===1?'':a/b}${sup(vr('x'),m-n)}${sup(vr('y'),p-q)}</b>.`;
-    renderIdxQ(`${a}${sup(vr('x'),m)}${sup(vr('y'),p)} ÷ ${b}${sup(vr('x'),n)}${sup(vr('y'),q)}`);
+    qData.workSteps = `Numbers: ${a} ÷ ${b} = ${a/b}. x powers: ${m} − ${n} = ${m-n}. y powers: ${p} − ${q} = ${p-q}. Answer: <b>${a/b}${pw('x',m-n)}${pw('y',p-q)}</b>.`;
+    renderIdxQ(`${a}${sup(vr('x'),m)}${sup(vr('y'),p)} ÷ ${b}${pw('x',n)}${pw('y',q)}`);
   }
 }
 
@@ -18358,8 +18434,8 @@ function genAlgFactorHCF(el) {
     hcf = { '': k };
     target = multiplyPoly({ '': k }, { 'x^2': a, 'x': b, '': c });
     ansHcfTxt = `${k}`;
-    ansInnerTxt = `${a}x² ${b < 0 ? '− ' + Math.abs(b) : '+ ' + b}x ${c < 0 ? '− ' + Math.abs(c) : '+ ' + c}`;
-    qData.factorAnsHtml = `${k}(${a}${aPow('x', 2)} ${b < 0 ? '− ' + Math.abs(b) : '+ ' + b}${aVar('x')} ${c < 0 ? '− ' + Math.abs(c) : '+ ' + c})`;
+    ansInnerTxt = `${a}x² ${b < 0 ? '−' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}x ${c < 0 ? '− ' + Math.abs(c) : '+ ' + c}`;
+    qData.factorAnsHtml = `${k}(${a}${aPow('x', 2)} ${b < 0 ? '−' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}${aVar('x')} ${c < 0 ? '− ' + Math.abs(c) : '+ ' + c})`;
   }
   qData.hcf = hcf;
   qData.factorTarget = target;
@@ -18543,13 +18619,13 @@ function readUserAnswer(mode) {
 }
 
 function checkAns() {
-  if (mixQueue && mixQueue.length) {
-    const s0 = skill, l0 = level, sc0 = score, at0 = attempts;
-    checkAnsCore();
-    if (attempts > at0) mixTally(s0, l0, score > sc0);
-    return;
-  }
+  if (ansLocked) return;   /* v130: a second tap on the tick used to be marked again */
+  const s0 = skill, l0 = level, sc0 = score, at0 = attempts;
   checkAnsCore();
+  if (attempts > at0) {
+    ansLocked = true;
+    if (mixQueue && mixQueue.length) mixTally(s0, l0, score > sc0);
+  }
 }
 function checkAnsCore() {
   const mode = getInputMode();
@@ -19136,7 +19212,7 @@ function checkAnsCore() {
       q: id('qBox') ? id('qBox').innerHTML : '',
       you: readUserAnswer(mode),
       ans: feedbackStr.replace(/^[^:]*:\s*/, '').trim(),
-      worked: qData.workSteps || METHOD_TIP[skill] || ''
+      worked: noOneX(qData.workSteps) || METHOD_TIP[skill] || ''
     });
   }
 
@@ -19158,14 +19234,19 @@ function checkAnsCore() {
 
   // Pause before the next question: short when correct, longer when wrong so the
   // student actually reads the correct answer (v26).
-  setTimeout(() => {
+  clearTimeout(advTimer);
+  if (!correct && sessionMode === 'practice') return v131Hold();   /* v131: waits for Next */
+  advTimer = setTimeout(() => {
     if (!gameOver) { clearInputState(); nextQ(); }
   }, correct ? 420 : 1300);
 }
 
+/* v130: "1x" is written "x" in the working */
+function noOneX(h) { return h && String(h).replace(/(^|[^\d.,])1(?=<span class="idx-var">)/g, '$1').replace(/(^|[^\w.,^])1(?=[abkmnpxy](?!\w))/g, '$1'); }
+
 function tickCPM() {
   if (!startTime) return;
-  const m = (Date.now() - startTime) / 60000;
+  const m = (Date.now() - startTime - v131Held()) / 60000;
   setText('gCpm', m > 0.08 ? Math.round(score / m) : '–');
 }
 
@@ -19209,6 +19290,7 @@ function endSession() {
   }
 
   // v27: stamp session history (last-played, accuracy, daily tally, streak)
+  v131Add(skill, level, attempts, score);   /* v131 */
   recordActivity(skill, level, attempts ? Math.round(acc * 100) : null, (Date.now() - startTime) / 1000);
 
   v119CountHw(false);   /* v119 */
@@ -19221,7 +19303,8 @@ function endSession() {
 function showResults(fluency, correct, acc, cpm, pbResult, pb, trend) {
   show('s-results');
   id('rMix').innerHTML = '';   /* v119 */
-  id('rHw').innerHTML = v119Hit.map(function(h){ return '📚 Homework, ' + v119HwName(h) + ': ' + v119HwText(h) + (h.done >= h.need ? '. Now share it with your teacher.' : ''); }).join('<br>');
+  const accNow = Math.round(acc * 100);
+  id('rHw').innerHTML = v119Hit.map(function(h){ return '📚 Homework, ' + v119HwName(h) + ': ' + v119HwText(h) + (h.done >= h.need ? '. Now share it with your teacher.' + (accNow < 85 ? ' This round was ' + accNow + '%: your teacher is looking for 85% or better.' : '') : ''); }).join('<br>');
   const scoredTop = sessionMode === 'fluency' || sessionMode === 'challenge';
   const formula = sessionMode === 'fluency'
     ? 'Fluency Score = correct per minute × accuracy²'
@@ -24809,7 +24892,10 @@ function kbShow() {
     ['algType', 'algProd', 'algPoly', 'algFactored'].includes(mode));
 
   /* Decide which optional keys to show */
-  const showNeg = mode === 'gapFill' || ['intAddSub','intMultDiv','intSquareCube','indexDiv','indexMult','indexPow','sciTo','sciFrom',
+  /* v130: minus and point are ON for every number answer except times tables. The per-skill lists below missed 32 levels,
+     and a phone has no other way to type them. A new level now needs no entry here. */
+  const facts = /^(tfx|timesTables$)/.test(skillId);   /* whole-number facts: the two keys stay off */
+  const showNeg = (mode === 'number' && !facts) || mode === 'fraction' || mode === 'gapFill' || ['intAddSub','intMultDiv','intSquareCube','indexDiv','indexMult','indexPow','sciTo','sciFrom',
                    'eqOneStepAddSub','eqOneStepMulDiv','eqTwoStep',
                    'eqTwoStepFrac','eqVarDenom','eqBothSides'].includes(skillId)
                   || mode === 'index' || mode === 'sci' || mode === 'algebra' || mode === 'ineq'
@@ -24830,7 +24916,7 @@ function kbShow() {
                             'pctIdentify','pctExpress','pctOfAmount','pctChange','pctProfitLoss',
                             // v77 — money answers and half-solutions
                             'gst','simpleInterest','flatDep','intercepts','quadSolve'];
-  const showDot  = (mode === 'sci' || mode === 'pctTable' || mode === 'plToggle' || mode === 'decFrac' || mode === 'gapFill' || decSkillsWithDot.includes(skillId)
+  const showDot  = ((mode === 'number' && !facts) || mode === 'sci' || mode === 'pctTable' || mode === 'plToggle' || mode === 'decFrac' || mode === 'gapFill' || decSkillsWithDot.includes(skillId)
                    || isMeasSkill(skillId)    // v102: lengths and areas are decimals
                    || skillId === 'mapScale' || skillId === 'speedDistTime'   // v105: km, m and hours can be decimals
                    || (typeof v107NeedsDot === 'function' && v107NeedsDot(skillId))   // v107
@@ -24873,7 +24959,9 @@ function kbShow() {
         const p = (typeof qData !== 'undefined' && qData.prodAns) || { vars: {} };
         vars = Object.keys(p.vars || {}).filter(k => p.vars[k] !== 0).sort();
       } else if (mode === 'algFactored') {
-        vars = (typeof qData !== 'undefined' && qData.factorVars) || ['x'];
+        /* v130: the letters in the answer itself, so x and y (or m and n) are both there */
+        vars = [...new Set(String((qData && qData.factorAnsText) || '').replace(/<[^>]*>/g, '').match(/[a-z]/g) || [])].sort();
+        if (!vars.length || vars.length > 3) vars = (qData && qData.factorVars) || ['x'];
       } else {
         const slots = (typeof qData !== 'undefined' && qData.alg && qData.alg.slots) || [];
         vars = algVarsInSlots(slots);
@@ -25064,35 +25152,35 @@ const OB_SLIDES = [
       <div class="ob-row">
         <div class="ob-badge spark">📚</div>
         <div class="ob-row-text">
-          <div class="ob-row-title">Nine topics, multiple levels each</div>
-          <div class="ob-row-desc">Number, Integers, Exponents, Fractions, Decimals, Ratios &amp; Rates, Algebra, Equations, and Trig &amp; Pythagoras.</div>
+          <div class="ob-row-title">Every maths topic, several levels each</div>
+          <div class="ob-row-desc">Number, fractions, algebra, geometry, measurement, statistics, probability and more.</div>
         </div>
       </div>`
   },
   {
     icon: '⏱',
     title: 'Three ways to train',
-    body: 'Pick a mode before you choose a skill.',
+    body: 'Choose a skill and a level, then pick a mode.',
     card: `
       <div class="ob-row">
         <div class="ob-badge fluency">⏱</div>
         <div class="ob-row-text">
           <div class="ob-row-title">Fluency: 60 seconds</div>
-          <div class="ob-row-desc">A quick sprint for facts you want to make automatic. Scored and shared with your teacher.</div>
+          <div class="ob-row-desc">A quick sprint for facts you want to make automatic. Scored. Your teacher sees it once you share it and press Submit.</div>
         </div>
       </div>
       <div class="ob-row">
         <div class="ob-badge challenge">⚡</div>
         <div class="ob-row-text">
           <div class="ob-row-title">Challenge: 3 minutes</div>
-          <div class="ob-row-desc">More time for trickier, multi-step skills. Also scored and shared.</div>
+          <div class="ob-row-desc">More time for trickier, multi-step skills. Also scored.</div>
         </div>
       </div>
       <div class="ob-row">
         <div class="ob-badge practice">∞</div>
         <div class="ob-row-text">
           <div class="ob-row-title">Practice: no timer</div>
-          <div class="ob-row-desc">Learn a new method at your own pace. No speed pressure: your work still shows up for your teacher, marked as Practice.</div>
+          <div class="ob-row-desc">Learn a new method at your own pace. No speed pressure. You can share it too, marked as Practice.</div>
         </div>
       </div>`
   },
@@ -27106,7 +27194,7 @@ function genWordProblem(el) {
              `What is the total cost in dollars?`;
       work = `Write it as one calculation and do the multiplying first: ${np} × ${p} + ${nb} × ${b} = ${np*p} + ${nb*b} = <b>${ans}</b>.`;
     } else if (t === 1) {
-      const note = [50,100][ri(2)], c = rr(3,12), n = rr(2,6);
+      const c = rr(3,12), n = rr(2,6), note = c*n < 50 ? [50,100][ri(2)] : 100;   /* v130: the note always covers the tickets */
       ans = note - c*n;
       text = `${wpName()} pays with a $${note} note for ${n} tickets costing $${c} each. How much change do they get?`;
       work = `${note} − ${n} × ${c} = ${note} − ${n*c} = <b>${ans}</b>.`;
@@ -28557,8 +28645,8 @@ function genRatioAsFraction(el){
    engine before this stopped at three parts.
 ───────────────────────────────────────────────────────────────── */
 const V98_FOUR_CTX = [
-  { story: 'A relay team runs a total time of', unit: 'seconds', who: 'the four runners' },
-  { story: 'Four friends share', unit: 'dollars', who: 'the four friends' },
+  { story: 'A relay team’s total time of', unit: 'seconds', who: 'the four runners' },
+  { story: 'A prize of', unit: 'dollars', who: 'the four friends' },
   { story: 'A garden bed of', unit: 'plants', who: 'the four rows' },
   { story: 'A journey of', unit: 'kilometres', who: 'the four stages' },
 ];
@@ -30279,7 +30367,7 @@ function genProbTheory(el){
     qData.ansTol = 0.0005;
     qData.workSteps = 'P = ' + f + '/' + total + '. Divide to get a decimal: ' + f + ' ÷ ' + total
       + ' = <b>' + qData.ans + '</b>.';
-    el.innerHTML = '<div style="' + A_LBL + '">There are ' + f + ' winning tickets among ' + total
+    el.innerHTML = '<div style="' + A_LBL + '">There ' + (f === 1 ? 'is 1 winning ticket' : 'are ' + f + ' winning tickets') + ' among ' + total
       + ' tickets. One ticket is drawn at random.<br>Find the probability of winning, as a <b>decimal</b>.</div>';
     return;
   }
@@ -30479,7 +30567,7 @@ function genProbExp(el){
     const actual = Math.max(0, Math.min(trials, Math.round(expect + drift)));
     const right = actual > expect ? 'More often than expected' : 'Less often than expected';
     qData.workSteps = 'Theoretical: P = 1/' + theoryD + ', so in ' + trials + ' trials you would expect '
-      + trials + ' ÷ ' + theoryD + ' = ' + expect + '.<br>It actually happened ' + actual + ' times: <b>'
+      + trials + ' ÷ ' + theoryD + (expect % 1 ? ', about ' + expect.toFixed(1) : ' = ' + expect) + '.<br>It actually happened ' + actual + ' times: <b>'
       + right.toLowerCase() + '</b>. A difference like this is normal in a small number of trials.';
     return decSetChoice(el, '<div style="' + A_LBL + '">An event with theoretical probability <b>1/' + theoryD
       + '</b> was tried <b>' + trials + '</b> times and happened <b>' + actual + '</b> times.<br>'
@@ -30780,10 +30868,10 @@ function genProbTree(el){
    margins computed — so the totals can never disagree with the body. */
 function pbTwoWayData(){
   const ctx = ffPick([
-    { A:'Girls', notA:'Boys', B:'French', notB:'No French', rowLbl:'', who:'students' },
-    { A:'Bike', notA:'No bike', B:'Scooter', notB:'No scooter', who:'students' },
-    { A:'Year 7', notA:'Year 8', B:'Walks', notB:'Does not walk', who:'students' },
-    { A:'Cat', notA:'No cat', B:'Dog', notB:'No dog', who:'families' },
+    { A:'Girls', notA:'Boys', B:'French', notB:'No French', rowLbl:'', who:'students', say:['are girls','are boys','study French','do not study French'] },
+    { A:'Bike', notA:'No bike', B:'Scooter', notB:'No scooter', who:'students', say:['have a bike','do not have a bike','have a scooter','do not have a scooter'] },
+    { A:'Year 7', notA:'Year 8', B:'Walks', notB:'Does not walk', who:'students', say:['are in Year 7','are in Year 8','walk to school','do not walk to school'] },
+    { A:'Cat', notA:'No cat', B:'Dog', notB:'No dog', who:'families', say:['have a cat','do not have a cat','have a dog','do not have a dog'] },
   ]);
   const a = rr(3, 15), b = rr(3, 15), c = rr(3, 15), d = rr(3, 15);
   return { ctx:ctx, a:a, b:b, c:c, d:d,
@@ -30854,16 +30942,17 @@ function genProbTwoWay(el){
   }
   if (level === 4){
     const t = pbTwoWayData();
+    const y = t.ctx.say;   /* v130 */
     const ask = ffPick([
-      { w:'are ' + t.ctx.notA, n:t.rowT2, why:t.total + ' &minus; ' + t.rowT1 + ' = ' + t.rowT2 },
-      { w:'are ' + t.ctx.A + ' and ' + t.ctx.notB, n:t.b, why:t.rowT1 + ' &minus; ' + t.a + ' = ' + t.b },
-      { w:'are ' + t.ctx.notA + ' and ' + t.ctx.B, n:t.c, why:t.colT1 + ' &minus; ' + t.a + ' = ' + t.c },
+      { w:y[1], n:t.rowT2, why:t.total + ' &minus; ' + t.rowT1 + ' = ' + t.rowT2 },
+      { w:y[0] + ' and ' + y[3], n:t.b, why:t.rowT1 + ' &minus; ' + t.a + ' = ' + t.b },
+      { w:y[1] + ' and ' + y[2], n:t.c, why:t.colT1 + ' &minus; ' + t.a + ' = ' + t.c },
     ]);
     qData.ans = ask.n;
     qData.workSteps = 'Build the table from the words first, then read it: ' + ask.why + ' → <b>' + ask.n + '</b>.';
     el.innerHTML = '<div style="' + A_LBL + '">In a group of <b>' + t.total + '</b> ' + t.ctx.who + ', <b>'
-      + t.rowT1 + '</b> are ' + t.ctx.A + ' and <b>' + t.colT1 + '</b> are ' + t.ctx.B + '. Of the ' + t.ctx.A
-      + ', <b>' + t.a + '</b> are also ' + t.ctx.B + '.<br>How many ' + ask.w + '?</div>';
+      + t.rowT1 + '</b> ' + y[0] + ' and <b>' + t.colT1 + '</b> ' + y[2] + '. Of those who ' + y[0]
+      + ', <b>' + t.a + '</b> also ' + y[2] + '.<br>How many ' + ask.w + '?</div>';
     return;
   }
   /* L5 — given that … (conditional, Yr 9–10) */
@@ -33633,10 +33722,351 @@ function prPrint(){
 }
 /* ═══ end v128 ═══ */
 
+/* ═══ v131 (Laura, 30 Dec 2026) · READY NEEDS 10 ANSWERS, WRONG ANSWERS WAIT IN PRACTICE, NEXT LEVEL, BACK BUTTON, SEARCH, COURSE FIRST ═══
+   Behaviour only. One new key: ff_rec_<profile>_<skill>_L<level> = [[answers, correct], …], newest first, just enough rounds to reach
+   V131_NEED answers. Level numbers are card numbers, so a future re-order must move it. */
+
+/* ── 1. Ready ── 10 answers or more, over as many rounds as it takes, at 85% or better.
+   A level last played before v131 keeps its old colour; its old accuracy counts as one round of 10. */
+const V131_NEED = 10, V131_ACC = 85;
+function v131Key(s, lv){ return 'ff_rec_' + pidx + '_' + s + '_L' + lv; }
+function v131Rec(s, lv){
+  try { const a = JSON.parse(localStorage.getItem(v131Key(s, lv)) || 'null'); if (!Array.isArray(a) || !a.length) return null;
+    const n = a.reduce(function(t, r){ return t + r[0]; }, 0), c = a.reduce(function(t, r){ return t + r[1]; }, 0);
+    return { n: n, c: c, acc: Math.round(100 * c / n) }; } catch (e) { return null; }
+}
+function v131Add(s, lv, n, c){   /* call BEFORE the last accuracy is saved over */
+  if (!n) return;
+  let a; try { a = JSON.parse(localStorage.getItem(v131Key(s, lv)) || 'null'); } catch (e) { a = null; }
+  if (!Array.isArray(a)) { const old = getLastAcc(s, lv); a = old >= 0 ? [[V131_NEED, V131_NEED * old / 100]] : []; }
+  a.unshift([n, c]); let t = 0, k = 0; while (k < a.length && t < V131_NEED) t += a[k++][0];
+  try { localStorage.setItem(v131Key(s, lv), JSON.stringify(a.slice(0, k))); } catch (e) {}
+}
+function v131Acc(s, lv){ const r = v131Rec(s, lv); return r ? r.acc : getLastAcc(s, lv); }
+const v131OldReady = levelReadiness;
+levelReadiness = function(s, lv){ const r = v131Rec(s, lv); return r ? (r.n >= V131_NEED && r.acc >= V131_ACC ? 'green' : 'amber') : v131OldReady(s, lv); };
+function v131Say(s, lv){   /* where a level stands, in a few words */
+  const r = v131Rec(s, lv); if (!r) { const a = getLastAcc(s, lv); return a < 0 ? 'not tried yet' : 'last time ' + a + '%'; }
+  return r.n < V131_NEED ? r.n + ' of ' + V131_NEED + ' answers done, ' + r.acc + '% right' : r.acc + '% over your last ' + r.n + ' answers';
+}
+const v131OldRec = recommendMode;
+recommendMode = function(){
+  const r = v131Rec(skill, level); if (getLevelRec(lvKey, level) || !r) return v131OldRec();
+  if (r.n < V131_NEED) return { mode: 'practice', why: 'you have answered ' + r.n + ' here. Build to ' + V131_NEED + ' before adding a clock.' };
+  if (r.acc < V131_ACC) return { mode: 'practice', why: 'you are at ' + r.acc + '% over your last ' + r.n + ' answers. Another untimed run will pay off.' };
+  return v131OldRec();
+};
+
+/* ── 2. Practice: a wrong answer stays until Next, then the same kind of question comes back ── */
+let v131Miss = [], v131Asked = 0, v131Cur = null, v131Nudge = null;
+function v131Held(){ return v131HeldMs + (v131HeldAt ? Date.now() - v131HeldAt : 0); }   /* reading time is left out of correct per minute */
+function v131Hold(){
+  const w = noOneX(qData.workSteps) || METHOD_TIP[skill] || '';
+  v131HeldAt = Date.now(); id('s-game').classList.add('holding'); kbHide(); document.querySelectorAll('#s-game .kb-focused').forEach(function(e){ e.classList.remove('kb-focused'); });
+  id('holdHow').style.display = w ? '' : 'none'; id('holdHow').textContent = 'Show me how ▾'; id('holdWork').style.display = 'none'; id('holdWork').innerHTML = w;
+  id('holdBox').style.display = 'block';
+  if (v131Cur && v131Miss.length < 12) v131Miss.push(Object.assign({}, v131Cur, { due: v131Asked + 4 }));
+  id('holdNext').focus({ preventScroll: true });
+  if (id('holdNext').scrollIntoView) id('holdNext').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function v131HoldHow(){ const o = id('holdWork').style.display === 'none'; id('holdWork').style.display = o ? 'block' : 'none'; id('holdHow').textContent = o ? 'Hide ▴' : 'Show me how ▾'; if (o && id('holdNext').scrollIntoView) id('holdNext').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+function v131Unhold(){ v131HeldMs = v131Held(); v131HeldAt = 0; id('holdBox').style.display = 'none'; id('s-game').classList.remove('holding'); }
+function v131Next(){ if (!v131HeldAt || Date.now() - v131HeldAt < 500) return; v131Unhold(); clearInputState(); nextQ(); }   /* half a second, so a double tap on the tick cannot skip the answer */
+function v131Reset(){ v131Unhold(); v131HeldMs = 0; v131Miss = []; v131Asked = 0; v131Cur = null; v131Nudge = null; }
+function v131Look(){ const h = id('qBox').innerHTML, d = document.createElement('div'); d.innerHTML = h; return { txt: h, sig: d.textContent.replace(/[\d.,]+/g, '#').replace(/[+\-−–]/g, '±').replace(/\s+/g, ' ').trim() }; }
+/* Every random number a question uses is noted, so the very same question can be asked again. */
+function v131Run(tape){
+  const real = Math.random, used = []; let i = 0;
+  Math.random = function(){ const x = tape && i < tape.length ? tape[i++] : real(); used.push(x); return x; };
+  try { nextQCore(); } finally { Math.random = real; }
+  return Object.assign({ s: skill, lv: level, tape: used }, v131Look());
+}
+nextQ = function(){
+  if (sessionMode !== 'practice') { if (mixQueue && mixQueue.length) mixAdvance(); nextQCore(); fitAnswerAboveKeypad(); return; }
+  if (v131HeldAt) v131Unhold();
+  v131Asked++;
+  const k = v131Miss.findIndex(function(m){ return m.due <= v131Asked; }), m = k >= 0 ? v131Miss.splice(k, 1)[0] : null, nudge = id('pbNudge');
+  if (m) {
+    if (mixQueue && mixQueue.length) { setSkillLevel(m.s, m.lv); resetAnswerInputs(); }
+    let q = null;
+    /* a fact comes back exactly; a method comes back with new numbers when one of the same shape turns up */
+    if (getLevelKind(m.s, m.lv) !== 'recall') for (let i = 0, t0 = Date.now(); i < 12 && !q && Date.now() - t0 < 120; i++) { const t = v131Run(); if (t.sig === m.sig && t.txt !== m.txt) q = t; }
+    v131Cur = q || v131Run(m.tape);
+  } else { if (mixQueue && mixQueue.length) mixAdvance(); v131Cur = v131Run(); }
+  if (/^tfx\d+$/.test(skill) && level === 1) v131Cur = null;   /* In Order counts up by itself */
+  if (m) { if (v131Nudge === null) v131Nudge = nudge.innerHTML; nudge.innerHTML = '🔁 <strong>Another go</strong> at one you missed'; }
+  else if (v131Nudge !== null) { nudge.innerHTML = v131Nudge; v131Nudge = null; }
+  fitAnswerAboveKeypad();
+};
+const v131OldLaunch = launchSession;
+launchSession = function(){ v131Reset(); return v131OldLaunch.apply(this, arguments); };
+const v131OldPrep = prepGameScreen;
+prepGameScreen = function(){ v131Reset(); return v131OldPrep.apply(this, arguments); };
+
+/* ── 3. Results: is the level ready, and what comes next ── */
+function v131Step(){
+  const mixed = !!(mixQueue && mixQueue.length);
+  if (mixed || !attempts || levelReadiness(skill, level) !== 'green' || v119Hit.some(function(h){ return h.done < h.need; })) return null;
+  if (modeFrom === 'alt' && altCtx && getCourse()) {
+    const c = getCourse(), n = altCtx.altN || 0, groups = n ? (c.alts.find(function(a){ return a.n === n; }) || { skills: [] }).skills : examGroups(c);
+    const g = groups.find(function(x){ return x[0] === skill; }), up = g ? g[1].slice().sort(function(a, b){ return a - b; }).find(function(l){ return l > level; }) : 0;
+    if (up) return { s: skill, lv: up, alt: 1, t: 'Try Level ' + up };
+    const pairs = []; groups.forEach(function(x){ x[1].forEach(function(l){ pairs.push({ s: x[0], lv: l }); }); });
+    const p = v119Next(pairs, n)[0]; return p ? { s: p.skill, lv: p.level, alt: 1, t: 'Next: ' + findSkillMeta(p.skill).name + ', Level ' + p.level } : null;
+  }
+  return level < (LEVEL_DEFS[lvKey] || []).length ? { s: skill, lv: level + 1, t: 'Try Level ' + (level + 1) } : { top: 1, t: 'Top level done. Choose another skill' };
+}
+let v131Go = null;
+function v131Open(s, lv){   /* a skill's own screen, with a level already chosen when there is one */
+  const m = findSkillMeta(s); if (!m) return; for (const ck in CATS) if (CATS[ck].skills.indexOf(m) >= 0) currentCat = ck;
+  selectSkill(m); if (lv) { const c = id('lc' + lv); if (c) { c.onclick(); if (c.scrollIntoView) c.scrollIntoView({ block: 'center' }); } }
+}
+function v131GoNext(){
+  const g = v131Go; if (!g) return;
+  if (g.top) { for (const ck in CATS) if (CATS[ck].skills.indexOf(skillMeta) >= 0) currentCat = ck; openCat(currentCat); }
+  else if (g.alt) startAltLevel(g.s, g.lv);
+  else { v131Open(g.s); setSkillLevel(g.s, g.lv); chooseMode('levels'); }
+  window.scrollTo(0, 0);
+}
+const v131OldResults = showResults;
+showResults = function(){
+  v131OldResults.apply(this, arguments);
+  const el = id('rReady'), mixed = !!(mixQueue && mixQueue.length), r = !mixed && attempts ? v131Rec(skill, level) : null, left = r ? V131_NEED - r.n : 0;
+  el.className = r && levelReadiness(skill, level) === 'green' ? 'yes' : '';
+  el.textContent = !r ? '' : el.className ? '✓ Level ready: ' + v131Say(skill, level) + '.' : left > 0 ? v131Say(skill, level) + '. ' + left + ' more to go before this level can be ready.' : v131Say(skill, level) + '. Ready means ' + V131_ACC + '% or better.';
+  v131Go = v131Step();
+  id('rNextWrap').innerHTML = v131Go ? '<button class="btn-primary" onclick="v131GoNext()">' + v131Go.t + ' →</button>' : '';
+  id('rTryAgain').className = v131Go ? 'btn-ghost' : 'btn-primary';
+};
+const v131OldBar = readyDotsSummary;
+readyDotsSummary = function(){ return v131OldBar.apply(this, arguments) + '<div class="ready-note" style="flex-basis:100%;margin:6px 0 0">Ready means ' + V131_NEED + ' answers or more at ' + V131_ACC + '% or better.</div>'; };
+
+/* ── 4. The phone's Back button ── goes back one screen inside the app. In a round, the first press only warns.
+   Spare history steps are added on a tap (browsers skip steps added without one). */
+let v131Depth = (history.state && history.state.ff131) || 0, v131Skip = false, v131Warn = 0, v131ToastT = 0;
+const V131_SPARE = 3;
+function v131Toast(t){ const e = id('v131Toast'); e.textContent = t; e.style.display = t ? 'block' : 'none'; clearTimeout(v131ToastT); if (t) v131ToastT = setTimeout(function(){ e.style.display = 'none'; }, 3000); }
+function v131TopUp(){ try { while (v131Depth < V131_SPARE) history.pushState({ ff131: ++v131Depth }, ''); } catch (e) {} }
+function v131InRound(){ return id('s-game').classList.contains('active') && id('gameStartBtn').style.display === 'none' && !gameOver; }
+function v131Leave(){   /* true when it is fine to leave now */
+  if (!v131InRound() || !attempts) return true;
+  if (Date.now() - v131Warn < 3000) { v131Warn = 0; v131Toast(''); return true; }
+  v131Warn = Date.now(); v131Toast(sessionMode === 'practice' ? 'Press Back again to stop and see your results.' : 'Press Back again to leave. This round will not be saved.'); return false;
+}
+function v131GameBack(){ if (!v131Leave()) return; if (v131InRound() && attempts && sessionMode === 'practice') return stopPractice(); abortGame(); }
+function v131Back(){   /* false = already at the first screen */
+  const a = document.querySelector('.screen.active'), s = a ? a.id : '';
+  if (s === 's-game') { v131GameBack(); return true; }
+  if (s === 's-results') { abortGame(); return true; }
+  if (s === 's-onboard') { if (obSlide > 0) { obSlide--; obRender(); return true; } return false; }
+  if (s === 's-welcome') { if (!id('nameFormWrap').classList.contains('hide')) { cancelNameForm(); return true; } return false; }
+  if (s === 's-home' && id('findBox').value) { id('findBox').value = ''; v131Find(); return true; }
+  const b = a && a.querySelector('.back-btn'); if (b) { b.click(); return true; } return false;
+}
+window.addEventListener('popstate', function(e){
+  const n = (e.state && e.state.ff131) || 0, fwd = n > v131Depth; v131Depth = n;
+  if (v131Skip) { v131Skip = false; return; }
+  if (fwd) return;
+  if (!v131Back() && n > 0) { v131Skip = true; history.go(-n); }   /* first screen: the next press leaves the site */
+});
+document.addEventListener('click', function(){ v131TopUp(); }, true);
+window.addEventListener('beforeunload', function(e){ if (v131InRound() && attempts) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ── 6. Home: the student's course first, and a search box ── */
+function v131HomeCourse(){
+  const el = id('homeCourse'), c = getCourse(), ex = document.querySelector('.exam-btn'); ex.style.display = c ? 'none' : ''; ex.parentNode.classList.toggle('two', !!c);
+  if (!c) { el.innerHTML = ''; return; }
+  const last = (localStorage.getItem(v118AltKey()) || '').split('.'), on = last[0] === getCourseKey() ? +last[1] : 0, ready = function(p){ const r = readyCount(p); return r.green + ' of ' + r.total + ' ready'; };
+  el.innerHTML = '<div class="hc"><div class="hc-top"><b>🎯 ' + c.short + ' ALTs and exam</b><button class="hc-all" onclick="openAltList()">See all →</button></div><div class="hc-grid">' + c.alts.filter(function(a){ return a.skills.length; }).map(function(a){
+    return '<button class="hc-alt' + (a.n === on ? ' on' : '') + '" onclick="openAlt(' + a.n + ')"><b>ALT ' + a.n + (a.n === on ? ': continue' : '') + '</b><span>' + a.title + '</span><span>' + ready(altPairs(a)) + '</span></button>'; }).join('')
+    + '<button class="hc-alt" onclick="openAlt(0)"><b>Exam Practice</b><span>Every exam topic mixed</span><span>' + ready(examPairs(c)) + '</span></button></div></div>';
+}
+const V131_WORDS = [   /* other words students use: [skills, words] */
+  [/orderOps|OrderOps/i, 'bodmas bidmas pemdas brackets'], [/^(timesTables|tfx)/, 'multiplication multiply times facts'], [/^division$/, 'divide long short'], [/^hcfLcm$/, 'hcf lcm gcd gcf factor multiple'], [/^sci/, 'standard form'], [/^index|Indices|powBrackets/i, 'exponents powers index laws'],
+  [/^trig(Ratios|Calc|Angles|Deg)|solveTri/, 'sohcahtoa sin cos tan'], [/^pyth/, 'hypotenuse'], [/^alg(Factor|FactorMonic)|^factor/, 'factorise factorize quadratic trinomial'], [/^algExpand/, 'expand brackets foil distributive'], [/^algLikeTerms$/, 'simplify collect'], [/^eq|^simEq/, 'solve equation'],
+  [/^pct/, 'percent %'], [/^pctFDP$/, 'fdp'], [/^frac/, 'fraction'], [/^dec/, 'decimal'], [/^(gradientSeg|gradEqn)$/, 'slope rise run'], [/^(lineEqn|writeLine|gradEqn)$/, 'y = mx + c'], [/^data(Mean)$/, 'average'], [/^int/, 'negative numbers directed'], [/^meas/, 'measurement units'], [/^surd/, 'roots irrational'], [/^prob/, 'chance'], [/^quad(Solve|Formula)$/, 'null factor law nfl'], [/^simpleInterest|compoundInt|simpleProb/, 'finance bank interest'], [/^ratio/, 'ratios'], [/^dataQuartiles$|boxBuild/, 'iqr box plot'] ];
+const v131Norm = function(t){ return String(t).replace(/<[^>]*>/g, ' ').replace(/&amp;/g, ' and ').replace(/&/g, ' and ').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9%=+]+/g, ' ').trim(); };
+let v131Ix = null;
+function v131Index(){
+  if (v131Ix) return v131Ix; v131Ix = [];
+  for (const ck in CATS) CATS[ck].skills.forEach(function(s){ v131Ix.push({ s: s, cat: prTxt(CATS[ck].label), name: v131Norm(s.name), lv: (LEVEL_DEFS[s.lvKey] || []).map(function(d){ return v131Norm(d.title.replace(/^Level \d+: /, '')); }), more: v131Norm(CATS[ck].label) + ' ' + V131_WORDS.filter(function(w){ return w[0].test(s.id); }).map(function(w){ return v131Norm(w[1]); }).join(' ') }); });
+  return v131Ix;
+}
+function v131Search(q){
+  const words = v131Norm(q).split(' ').filter(function(w){ return w && w !== 'and'; }); if (!words.length) return [];
+  const has = function(t, w){ return (' ' + t).indexOf(' ' + w) >= 0 || (w.length > 3 && (' ' + t).indexOf(' ' + w.replace(/(ing|s)$/, '')) >= 0); }, all = function(t){ return words.every(function(w){ return has(t, w); }); };
+  const c = getCourse(), mine = {}; if (c) c.alts.forEach(function(a){ a.skills.forEach(function(x){ (mine[x[0]] = mine[x[0]] || []).push.apply(mine[x[0]], x[1]); }); });
+  const out = [];
+  v131Index().forEach(function(x, i){
+    let sc = 0, lv = 0;
+    if (all(x.name)) sc = 4; else { lv = x.lv.findIndex(function(t){ return all(t); }) + 1; if (lv) sc = 3; else { lv = x.lv.findIndex(function(t){ return all(x.name + ' ' + t); }) + 1; if (lv) sc = 2; else if (all(x.name + ' ' + x.more)) sc = 1; } }
+    if (sc) out.push({ s: x.s.id, name: x.s.name, cat: x.cat, lv: lv, sc: sc, i: i, mine: !!mine[x.s.id] && (!lv || mine[x.s.id].indexOf(lv) >= 0) });
+  });
+  return out.sort(function(a, b){ return b.mine - a.mine || b.sc - a.sc || a.i - b.i; });
+}
+function v131Find(){
+  const q = id('findBox').value, on = !!q.trim(), a = on ? v131Search(q) : [], el = id('findList'), top = a.slice(0, 20);
+  id('s-home').classList.toggle('finding', on);
+  const row = function(r){ return '<button class="skill-btn find-row" onclick="v131Open(\'' + r.s + '\',' + r.lv + ')"><span>' + r.name + '<small>' + (r.lv ? LEVEL_DEFS[findSkillMeta(r.s).lvKey][r.lv - 1].title : r.cat) + '</small></span></button>'; };
+  const mine = top.filter(function(r){ return r.mine; }), rest = top.filter(function(r){ return !r.mine; });
+  el.innerHTML = !on ? '' : !a.length ? '<p class="mix-intro">No skill found. Try one word, such as “fractions”.</p>' : (mine.length ? '<div class="slabel">In your course</div>' + mine.map(row).join('') : '') + (rest.length ? '<div class="slabel">' + (mine.length ? 'Other skills' : 'Skills') + '</div>' + rest.map(row).join('') : '') + (a.length > 20 ? '<p class="mix-intro">Showing 20 of ' + a.length + '. Add another word to narrow it down.</p>' : '');
+}
+const v131OldHome = goHome;
+goHome = function(){ v131OldHome.apply(this, arguments); if (!id('s-home').classList.contains('active')) return; id('findBox').value = ''; v131Find(); v131HomeCourse(); };
+if (id('s-home').classList.contains('active')) v131HomeCourse();   /* the app opened before this block was read */
+/* ═══ end v131 ═══ */
+
+/* ═══ v132 (Laura, 30 Dec 2026) · TEACHER TOOLS AND HOMEWORK SETS ═══
+   teacher.html is the teachers' hub. It opens this app for anything that needs real questions:
+     ?teach=board | preview | print, with &course=y9c&alt=3 and / or &s=indexDiv-2 (several levels: s=a-1.b-2)
+   In teacher mode nothing is scored, saved or shared, and no student profile is used.
+   Homework sets: ?hw=indexDiv-2.eqTwoStep-1.y9c-3&rounds=2&due=2027-02-12&t=Week%203 puts every part on the student's home screen.
+   Old ?go= links work as before. No level, band, id, share line or existing key changed: ff_hw_ items may also hold t (title) and due. */
+const V132_Q = (function(){ try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
+const V132_PARTS = function(v){ return String(v || '').split('.').map(function(p){ const m = /^([A-Za-z0-9]+)-(\d{1,2})$/.exec(p); return m ? { id: m[1], n: +m[2] } : null; }).filter(Boolean); };
+const v132IsLevel = function(p){ const m = findSkillMeta(p.id); return !!m && p.n >= 1 && p.n <= LEVEL_DEFS[m.lvKey].length; };
+if (location.hash === '#teacher') location.replace('teacher.html');
+
+/* ── Homework sets, for students ── */
+let v132Hw = V132_Q.get('hw') === null ? null : { parts: V132_PARTS(V132_Q.get('hw')), rounds: Math.max(1, Math.min(10, +V132_Q.get('rounds') || 1)), due: /^\d{4}-\d\d-\d\d$/.test(V132_Q.get('due') || '') ? V132_Q.get('due') : '', t: (V132_Q.get('t') || '').slice(0, 60) };
+const v132Esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return '&#' + c.charCodeAt(0) + ';'; }); };
+const v132Day = function(d){ const p = d.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 23, 59, 59); };
+function v132Take(){
+  const g = v132Hw; v132Hw = null;
+  try { history.replaceState(history.state, '', location.pathname); } catch (e) {}
+  const ok = g.parts.filter(function(p){ return v132IsLevel(p) || (COURSES[p.id] && (p.n === 0 || COURSES[p.id].alts.some(function(a){ return a.n === p.n && a.skills.length; }))); }).slice(0, 12);
+  if (!ok.length) return v131Toast('This homework link is not complete. Ask your teacher to send it again.');
+  ok.forEach(function(p){
+    if (COURSES[p.id] && !getCourseKey()) setCourseKey(p.id);
+    v119AddHw({ id: p.id, n: p.n, rounds: g.rounds });
+    const a = v119Hw(), h = a.find(function(x){ return x.id === p.id && x.n === p.n; }); if (h) { h.t = g.t; h.due = g.due; v119SaveHw(a); }
+  });
+}
+v119Hw = function(){   /* as v119, and homework with a due date stays until a week after it */
+  let a; try { a = JSON.parse(localStorage.getItem(v119HwKey()) || '[]'); } catch (e) { a = []; }
+  const now = Date.now(), day = 864e5;
+  return (Array.isArray(a) ? a : []).filter(function(h){ return h && h.need && (h.end ? now - h.end < 7 * day : h.due ? now - v132Day(h.due) < 7 * day : now - h.at < 28 * day); });
+};
+function v132DueText(d){ const t = v132Day(d), late = Date.now() > t, s = t.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }); return late ? '<span class="hw-late">was due ' + s + '</span>' : 'due ' + s; }
+v119RenderHw = function(){
+  const el = id('hwCards'); if (!el) return; const un = unsentLastWeek(), sets = [], by = {};
+  v119Hw().forEach(function(h){ const k = (h.t || '') + '|' + (h.due || ''); if (!by[k]) { by[k] = { t: h.t, due: h.due, a: [] }; sets.push(by[k]); } by[k].a.push(h); });
+  el.innerHTML = sets.map(function(g){
+    const left = g.a.filter(function(h){ return h.done < h.need; }).length;
+    return '<div class="hw-set">' + (g.t || g.due || g.a.length > 1 ? '<div class="slabel">📚 <b>' + v132Esc(g.t || 'Homework') + '</b>' + (g.due ? ', ' + v132DueText(g.due) : '') + (g.a.length > 1 ? ' · ' + (g.a.length - left) + ' of ' + g.a.length + ' parts done' : '') + '</div>' : '') + g.a.map(function(h){
+      const fin = h.done >= h.need;
+      return '<div class="mix-card hw-card"><div class="mix-info" style="flex:1;min-width:0"><div class="mix-meta">Homework</div><div class="mix-name">' + v119HwName(h) + '</div><div class="mix-meta">' + v119HwText(h) + '</div>' + v119HwBar(h) + '</div>'
+        + (fin ? (un && !left ? '<button class="mix-go" onclick="goToday()">Share</button>' : '<span class="hw-ok">✓ Done</span>') : '<button class="mix-go" onclick="v119OpenHw(\'' + h.id + '\',' + h.n + ')">' + (h.done ? 'Next round' : 'Start') + '</button>') + '</div>'; }).join('') + '</div>'; }).join('');
+};
+const v132OldStep = v131Step;
+v131Step = function(){   /* after homework: the next part, then sharing it */
+  if (attempts && v119Hit.length && v119Hit.every(function(h){ return h.done >= h.need; })) {
+    const nx = v119Hw().find(function(h){ return h.done < h.need; });
+    return nx ? { hw: nx, t: 'Next homework: ' + v119HwName(nx) } : { share: 1, t: 'Homework done. Share it with your teacher' };
+  }
+  return v132OldStep();
+};
+const v132OldGo = v131GoNext;
+v131GoNext = function(){ const g = v131Go; if (g && g.hw) { v119OpenHw(g.hw.id, g.hw.n); return window.scrollTo(0, 0); } if (g && g.share) { goToday(); return window.scrollTo(0, 0); } return v132OldGo(); };
+const v132OldHome = goHome;
+goHome = function(){ if (v132Hw && v118Ready && ap() && !newYearDue()) v132Take(); return v132OldHome.apply(this, arguments); };
+
+/* ── Teacher mode ── */
+const V132T = /^(board|preview|print)$/.test(V132_Q.get('teach') || '') ? { tool: V132_Q.get('teach'), course: COURSES[V132_Q.get('course')] ? V132_Q.get('course') : null, alt: +V132_Q.get('alt') || 0, s: V132_PARTS(V132_Q.get('s')).filter(v132IsLevel) } : null;
+const v132OldKey = getCourseKey;
+getCourseKey = function(){ return V132T ? V132T.course : v132OldKey(); };
+function v132Exit(){ location.href = 'teacher.html'; }
+let bd = null, bdTick = 0;
+const BD_HOW = { choice: 'tap one option', multiSel: 'tick boxes', gapFill: 'fill the boxes', arrange: 'tap in order', plotPts: 'tap points on a grid', pctTable: 'fill a table', gridFill: 'fill a table', plToggle: 'type an amount, then Profit or Loss', fraction: 'type a fraction', mixed: 'type a mixed number', ratio: 'type a ratio', sci: 'type scientific notation', index: 'type the coefficient and powers', ineq: 'type an inequality', surd: 'type an exact value', piExact: 'type an answer with π' };
+function bdGroups(){   /* [value, label, [[skill, levels], …]] for the second list */
+  const c = bd.course && COURSES[bd.course];
+  if (!c) return Object.keys(CATS).map(function(k){ return [k, prTxt(CATS[k].label), CATS[k].skills.map(function(s){ return [s.id, LEVEL_DEFS[s.lvKey].map(function(_, i){ return i + 1; })]; })]; });
+  return c.alts.filter(function(a){ return a.skills.length; }).map(function(a){ return ['a' + a.n, 'ALT ' + a.n + ': ' + a.title, a.skills]; }).concat(c.prereq && c.prereq.length ? [['pre', 'Prerequisites', c.prereq]] : []);
+}
+function bdSkills(){ const g = bdGroups(), x = g.find(function(r){ return r[0] === bd.grp; }) || g[0]; bd.grp = x[0]; const seen = {}, o = []; x[2].forEach(function(r){ if (!seen[r[0]]) { seen[r[0]] = [r[0], []]; o.push(seen[r[0]]); } r[1].forEach(function(l){ if (seen[r[0]][1].indexOf(l) < 0) seen[r[0]][1].push(l); }); }); o.forEach(function(r){ r[1].sort(function(a, b){ return a - b; }); }); return o; }
+function bdFix(){   /* keep the four lists agreeing with each other */
+  const sk = bdSkills(); let x = sk.find(function(r){ return r[0] === bd.s; });
+  if (bd.tool === 'preview' && bd.s === '*') return; if (!x) { x = sk[0]; bd.s = x[0]; bd.lv = x[1][0]; }
+  if (x[1].indexOf(bd.lv) < 0) bd.lv = x[1][0];
+}
+function v132Start(){
+  const T = V132T; document.body.classList.add('teach'); document.querySelector('#s-print .back-btn').textContent = '← Teacher page';
+  if (T.tool === 'print') {
+    const c = T.course && COURSES[T.course], a = c && c.alts.find(function(x){ return x.n === T.alt; });
+    if (T.s.length) return prOpen(T.s.map(function(p){ return { s: p.id, lv: p.n }; }), 'teach', c ? { scope: 'a' + ((a || c.alts[0]).n) } : null);
+    if (a) return prOpen(altPairs(a), 'teach', { altN: a.n, scope: 'a' + a.n });
+    return prOpen(c && V132_Q.get('alt') === '0' ? examPairs(c).slice() : [], 'teach', c ? (V132_Q.get('alt') === '0' ? { altN: 0, scope: 'a1' } : { scope: 'a1', pick: true }) : { pick: true });
+  }
+  bd = { tool: T.tool, course: T.course || '', grp: T.course && T.alt ? 'a' + T.alt : '', s: T.s[0] ? T.s[0].id : T.tool === 'preview' && T.alt ? '*' : '', lv: T.s[0] ? T.s[0].n : 1, tab: /^(one|4|6|9)$/.test(V132_Q.get('tab') || '') ? V132_Q.get('tab') : 'one' };
+  if (T.s[0] && !bd.grp) { const g = bdGroups().find(function(r){ return r[2].some(function(x){ return x[0] === bd.s && x[1].indexOf(bd.lv) >= 0; }); }); if (g) bd.grp = g[0]; else if (bd.course) { bd.course = ''; bd.grp = bdGroups().find(function(r){ return r[2].some(function(x){ return x[0] === bd.s; }); })[0]; } }
+  setText('bdTitle', bd.tool === 'board' ? 'Board view' : 'Question preview'); document.title = (bd.tool === 'board' ? 'Board view' : 'Question preview') + ': Sandy Fast Facts';
+  setText('bdSub', bd.tool === 'board' ? 'Show one question and its working a step at a time, or a set of questions for the class.' : 'One example of each level, with its answer and the working students see.');
+  show('s-board'); bdSet();
+}
+function bdSet(k, v){
+  if (k) { bd[k] = k === 'lv' ? +v : v; if (k === 'course') { bd.grp = ''; bd.s = ''; } if (k === 'grp') bd.s = bd.tool === 'preview' ? '*' : ''; if (k === 's') { const r = bdSkills().find(function(x){ return x[0] === v; }); bd.lv = r ? r[1][0] : 1; } }
+  bdFix(); const O = function(v, t, on){ return '<option value="' + v + '"' + (on ? ' selected' : '') + '>' + t + '</option>'; }, sk = bdSkills(), cur = sk.find(function(r){ return r[0] === bd.s; });
+  const S = function(key, label, h){ return '<label>' + label + '<select onchange="bdSet(\'' + key + '\',this.value)">' + h + '</select></label>'; };
+  id('bdPick').innerHTML = S('course', 'Course', O('', 'All skills', !bd.course) + courseKeys().map(function(c){ return O(c, COURSES[c].short, c === bd.course); }).join(''))
+    + S('grp', bd.course ? 'ALT' : 'Category', bdGroups().map(function(g){ return O(g[0], g[1], g[0] === bd.grp); }).join(''))
+    + S('s', 'Skill', (bd.tool === 'preview' ? O('*', 'Every skill here', bd.s === '*') : '') + sk.map(function(r){ return O(r[0], findSkillMeta(r[0]).name, r[0] === bd.s); }).join(''))
+    + (bd.tool === 'board' ? S('lv', 'Level', cur[1].map(function(l){ return O(l, 'Level ' + l + ': ' + prLvT({ s: bd.s, lv: l }), l === bd.lv); }).join('')) : '');
+  id('bdTabs').innerHTML = bd.tool === 'board' ? [['one', 'One question'], ['4', '4 questions'], ['6', '6 questions'], ['9', '9 questions']].map(function(t){ return '<button aria-pressed="' + (bd.tab === t[0]) + '" onclick="bdSet(\'tab\',\'' + t[0] + '\')">' + t[1] + '</button>'; }).join('') + '<span class="sp"></span><button id="bdCopy" onclick="bdCopy()">Copy a link to this board</button>' : '<button class="go" onclick="bdNew()">New examples</button>';
+  try { history.replaceState(history.state, '', location.pathname + '?teach=' + bd.tool + (bd.course ? '&course=' + bd.course : '') + (/^a\d/.test(bd.grp) ? '&alt=' + bd.grp.slice(1) : '') + (bd.s && bd.s !== '*' ? '&s=' + bd.s + '-' + bd.lv : '') + (bd.tool === 'board' ? '&tab=' + bd.tab : '')); } catch (e) {}
+  bdNew();
+}
+function bdCopy(){ copyToClipboard(location.href); setText('bdCopy', '✓ Copied'); setTimeout(function(){ if (id('bdCopy')) setText('bdCopy', 'Copy a link to this board'); }, 2000); }
+/* one question with everything the board needs */
+function bdAsk(seen, s, lv){ const o = prFresh(seen, s, lv); o.work = noOneX(qData.workSteps) || METHOD_TIP[s] || ''; o.steps = !o.work ? [] : /<(table|div|ul|ol)/i.test(o.work) ? [o.work] : o.work.split(/<br\s*\/?>/i).map(function(x){ return x.trim(); }).filter(Boolean); o.pick = o.m === 'choice' ? 'ABCDEFGH'.indexOf(prTxt(o.ans).charAt(0)) : -1; return o; }
+const bdQ = function(o, done){ let a = o.opts || o.gap ? o.a : ''; if (done && o.pick >= 0) { let i = 0; a = a.replace(/<li>/g, function(m){ return i++ === o.pick ? '<li class="yes">' : m; }); } return (o.ins ? '<div class="pr-i">' + o.ins + '</div>' : '') + '<div class="pr-q">' + o.q + '</div>' + (a ? (o.opts ? a : '<div class="pr-a pr-gp">' + a + '</div>') : ''); };
+const bdA = function(o){ return '<div class="bd-ans">Answer: ' + o.ans + '</div>'; };
+function bdNew(){
+  if (bd.tool === 'preview') return bdPreview();
+  bd.seen = bd.seenFor === bd.s + bd.lv ? bd.seen : {}; bd.seenFor = bd.s + bd.lv; bd.at = 0; bd.open = {};
+  const n = bd.tab === 'one' ? 1 : +bd.tab; bd.q = prAll(function(){ const a = []; while (a.length < n) a.push(bdAsk(bd.seen, bd.s, bd.lv)); return a; }); bdDraw();
+}
+function bdDraw(){
+  const one = bd.tab === 'one', o = bd.q[0], total = one ? o.steps.length + 1 : 0, done = one && bd.at >= total;
+  id('bdTop').innerHTML = '<span class="bd-lv">' + prSkill(bd) + ', Level ' + bd.lv + '</span><span class="sp"></span><span class="bd-time" id="bdTime" role="timer"></span>' + [1, 2, 3].map(function(m){ return '<button onclick="bdTimer(' + m + ')">' + m + ' min</button>'; }).join('') + '<button onclick="bdFull()">Full screen</button>'; bdShowTime();
+  id('bdBody').innerHTML = one ? '<div class="pr bd">' + bdQ(o, done) + (bd.at ? '<div class="bd-steps">' + o.steps.slice(0, bd.at).map(function(x){ return '<div>' + x + '</div>'; }).join('') + '</div>' : '') + (done ? bdA(o) : '') + '</div>'
+    : '<div class="pr bd bd-set n' + bd.tab + '">' + bd.q.map(function(q, i){ return '<button onclick="bdFlip(' + i + ')" aria-label="Question ' + (i + 1) + ', show or hide the answer"><i>' + (i + 1) + '</i>' + bdQ(q, bd.open[i]) + (bd.open[i] ? bdA(q) : '') + '</button>'; }).join('') + '</div>';
+  const all = !one && bd.q.every(function(_, i){ return bd.open[i]; });
+  id('bdCtl').innerHTML = one ? (done ? '' : '<button class="go" onclick="bdNext()">' + (bd.at < o.steps.length ? (bd.at ? 'Show the next step' : 'Show the first step') : 'Show the answer') + '</button>' + (bd.at < o.steps.length ? '<button onclick="bdAnswer()">Show all steps and the answer</button>' : '')) + '<button' + (done ? ' class="go"' : '') + ' onclick="bdNew()">New question</button><span class="bd-lv">Space bar: next. N: new question.</span>'
+    : '<button class="go" onclick="bdAll(' + !all + ')">' + (all ? 'Hide the answers' : 'Show the answers') + '</button><button onclick="bdNew()">New questions</button><span class="bd-lv">Tap a question for its own answer.</span>';
+}
+function bdNext(){ if (bd.at > bd.q[0].steps.length) return bdNew(); bd.at++; bdDraw(); }
+function bdAnswer(){ bd.at = bd.q[0].steps.length + 1; bdDraw(); }
+function bdFlip(i){ bd.open[i] = !bd.open[i]; bdDraw(); }
+function bdAll(on){ bd.q.forEach(function(_, i){ bd.open[i] = on; }); bdDraw(); }
+function bdFull(){ const e = id('bdStage'); if (document.fullscreenElement) document.exitFullscreen(); else if (e.requestFullscreen) e.requestFullscreen().catch(function(){}); }
+function bdTimer(m){ clearInterval(bdTick); bd.end = Date.now() + m * 60000; bdTick = setInterval(bdShowTime, 250); bdShowTime(); }
+function bdShowTime(){ const e = id('bdTime'); if (!e || !bd.end) return; const s = Math.max(0, Math.ceil((bd.end - Date.now()) / 1000)); e.textContent = s ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : 'Time'; if (!s) clearInterval(bdTick); }
+function bdPreview(){
+  const rows = []; bdSkills().filter(function(r){ return bd.s === '*' || r[0] === bd.s; }).forEach(function(r){ r[1].forEach(function(l){ rows.push([r[0], l]); }); });
+  const list = prAll(function(){ return rows.map(function(r){ return bdAsk({}, r[0], r[1]); }); });
+  id('bdTop').innerHTML = '<span class="bd-lv">' + rows.length + (rows.length === 1 ? ' level' : ' levels') + '</span>'; id('bdCtl').innerHTML = '';
+  id('bdBody').innerHTML = list.map(function(o){ const rec = getLevelRec(findSkillMeta(o.s).lvKey, o.lv), core = bd.course && COURSES[bd.course].alts.some(function(a){ return v118IsCore(bd.course, a.n, o.s, o.lv); });
+    return '<div class="bd-pv pr bd"><h3>' + findSkillMeta(o.s).name + ', Level ' + o.lv + ': ' + prLvT(o) + '</h3><div class="meta">Students ' + (BD_HOW[o.m] || (/^alg/.test(o.m) ? 'type the whole expression' : 'type the answer')) + '.' + (rec ? ' Best in ' + (rec === 'practice' ? 'Practice' : 'Challenge') + '.' : '') + (core ? ' Must-know.' : '') + '</div><div class="cols"><div>' + bdQ(o, 1) + bdA(o) + '</div><div class="bd-steps">' + (o.work || 'No working is shown for this fact.') + '</div></div></div>'; }).join('');
+}
+document.addEventListener('keydown', function(e){
+  if (!bd || bd.tool !== 'board' || !id('s-board').classList.contains('active') || e.ctrlKey || e.metaKey || e.altKey || /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  const nx = e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && e.target.tagName !== 'BUTTON');
+  if (nx) { e.preventDefault(); if (bd.tab === 'one') bdNext(); else if (bd.q.every(function(_, i){ return bd.open[i]; })) bdNew(); else bdAll(true); }
+  else if (/^n$/i.test(e.key)) bdNew();
+});
+if (V132T) {
+  v131TopUp = function(){};
+  const oldBack = prBack; prBack = function(){ if (pr && pr.from === 'teach') return v132Exit(); return oldBack(); };
+}
+/* ═══ end v132 ═══ */
+
 /* v118: everything above is loaded, so a homework link can open now. On a shared device, ask who it is first. */
 v118Ready = true;
 if (v118Go && profiles.length === 1) goHome();
 else if (v118Go && profiles.length > 1) goWelcome();
+if (V132T) document.addEventListener('DOMContentLoaded', v132Start);   /* v132: the print pages sit below this script */
+else if (v132Hw && profiles.length === 1) goHome();
+else if (v132Hw && profiles.length > 1) goWelcome();
 </script>
 <div id="prRoot" class="pr" aria-hidden="true"></div>
 </body>
