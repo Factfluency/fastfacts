@@ -1,3 +1,4 @@
+<!-- Sandy Fast Facts · v133 (Laura, 30 Dec 2026). A homework Practice round needs 10 answers to count (was 5), the same number as a ready level, and a shorter round says so. Nothing else changed from v132. Upload the v133 teacher.html with it. -->
 <!-- Sandy Fast Facts · v132 (Laura, 30 Dec 2026). TEACHER TOOLS: teacher.html is now the hub, and opens this app for Board view, Question preview and Print (?teach=). HOMEWORK SETS: one link can hold several levels with a title and due date (?hw=). Old ?go= links still work. No level, number, band, question, id, lvKey, share-line format or ff_ key changed. FastFactsBands_v127.bas still matches; upload the v132 teacher.html with it. -->
 <!-- Sandy Fast Facts · v131 (Laura, 30 Dec 2026). READY NEEDS 10 ANSWERS at 85% or better (new key ff_rec_). Practice: a wrong answer stays, with Show me how, until Next, and the same kind of question comes back later. Results offer the next level. The phone's Back button stays inside the app and warns before a round is lost. Home: the student's course first, and a search box. No level, number, band, question, id, lvKey, share-line format or existing ff_ key changed. FastFactsBands_v127.bas still matches; upload the v131 teacher.html with it. -->
 <!-- Sandy Fast Facts · v130 (Laura, 30 Dec 2026). FAULT FIXES ONLY. Phone keypad: the minus and point keys are on for every number answer except times tables (36 levels had questions a phone could not answer), two-letter factorising shows both letters, and fraction, index and scientific notation boxes keep a minus or point as it is typed (they used to drop it, so 5.7 became 57). One answer is marked once, however often the tick is pressed. Index Law (Division Law) L4 divides to whole numbers. Small wording faults. No level, number, band, id, lvKey, share-line format or ff_ key changed. FastFactsBands_v127.bas and the v127 teacher.html still match. -->
@@ -12453,7 +12454,7 @@ function v119ClassField(){
 
 /* ── Homework progress ── ?go=trigCalc-3&rounds=2. New key ff_hw_<profile>: a list of
    { id, n, need, done, at, end }, id and n exactly as in the link (level numbers are card numbers). */
-const V119_MIN = 5;   /* an untimed round needs five answers to count as a round */
+const V119_MIN = 10;   /* an untimed round needs ten answers to count as a round (v133, Laura: the same as ready) */
 function v119HwKey(){ return 'ff_hw_' + pidx; }
 function v119Hw(){
   let a; try { a = JSON.parse(localStorage.getItem(v119HwKey()) || '[]'); } catch (e) { a = []; }
@@ -12471,11 +12472,10 @@ function v119HwName(h){
   if (COURSES[h.id]) return COURSES[h.id].short + (h.n ? ', ALT ' + h.n : ', Exam Practice');
   const m = findSkillMeta(h.id); return (m ? m.name : 'Homework') + ': Level ' + h.n;
 }
-let v119Hit = [];
+let v119Hit = [], v133Short = '';
 function v119CountHw(mixed){
-  v119Hit = [];
-  if (sessionMode === 'practice' && attempts < V119_MIN) return;
-  const a = v119Hw();
+  v119Hit = []; v133Short = '';
+  const a = v119Hw(), short = sessionMode === 'practice' && attempts < V119_MIN;
   a.forEach(function(h){
     if (h.done >= h.need) return;
     let ok;
@@ -12484,6 +12484,7 @@ function v119CountHw(mixed){
       ok = mixed ? !!(altCtx && altCtx.courseKey === h.id && altCtx.altN === h.n)
         : (h.n ? (alt ? altPairs(alt) : []) : examPairs(c)).some(function(p){ return p.s === skill && p.lv === level; });
     } else ok = !mixed && h.id === skill && h.n === level;
+    if (ok && short) { v133Short = '📚 Homework: this round had ' + attempts + (attempts === 1 ? ' answer' : ' answers') + '. A Practice round needs ' + V119_MIN + ' to count.'; return; }
     if (ok) { h.done++; if (h.done >= h.need) h.end = Date.now(); v119Hit.push(h); }
   });
   if (v119Hit.length) v119SaveHw(a);
@@ -19305,6 +19306,7 @@ function showResults(fluency, correct, acc, cpm, pbResult, pb, trend) {
   id('rMix').innerHTML = '';   /* v119 */
   const accNow = Math.round(acc * 100);
   id('rHw').innerHTML = v119Hit.map(function(h){ return '📚 Homework, ' + v119HwName(h) + ': ' + v119HwText(h) + (h.done >= h.need ? '. Now share it with your teacher.' + (accNow < 85 ? ' This round was ' + accNow + '%: your teacher is looking for 85% or better.' : '') : ''); }).join('<br>');
+  if (v133Short && attempts) id('rHw').innerHTML = v133Short;   /* v133 */
   const scoredTop = sessionMode === 'fluency' || sessionMode === 'challenge';
   const formula = sessionMode === 'fluency'
     ? 'Fluency Score = correct per minute × accuracy²'
